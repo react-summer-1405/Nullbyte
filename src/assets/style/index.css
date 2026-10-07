@@ -10,3 +10,255 @@ body {
 @theme {
   --font-IranYekan: "IranYekan";
 }
+
+:root {
+  --default-primary-default: #0cbde2;
+  --default-primary-hover: #0bacce;
+  --default-primary-focus: #0986a0;
+  --default-primary-focus-stroke: #054f5f;
+  --default-primary-disabled: #8fe1f2;
+
+  --default-outlined-default: #0cbde2;
+  --default-outlined-hover: #0bacce;
+  --default-outlined-focus: #0986a0;
+  --default-outlined-focus-stroke: #054f5f;
+  --default-outlined-disabled: #8fe1f2;
+
+  --default-link-default: #0cbde2;
+  --default-link-hover: #0bacce;
+  --default-link-focus: #0986a0;
+  --default-link-focus-stroke: #054f5f;
+  --default-link-disabled: #8fe1f2;
+
+  --default-neutral-default: #dddddd;
+  --default-neutral-hover: #dddddd;
+  --default-neutral-focus: #dddddd;
+  --default-neutral-focus-stroke: #054f5f;
+  --default-neutral-disabled: #dddddd;
+  --default-neutral-disabled-stroke: #8fe1f2;
+
+  --default-text-default: #0cbde2;
+  --default-text-hover: #0bacce;
+  --default-text-focus: #0986a0;
+  --default-text-disabled: #8fe1f2;
+
+  --danger-primary-default: #ff1515;
+
+  --danger-outlined-default: #ff1515;
+
+  --danger-link-default: #ff1515;
+
+  --danger-neutral-default: #ff6262;
+
+  --danger-text-red: #ff1515;
+  --danger-text-white: #ffffff;
+
+  --danger-icon-white: #ffffff;
+  --danger-icon-red: #ff1515;
+
+  --warning-primary-default: #ffd133;
+
+  --warning-outlined-default: #ffd133;
+
+  --warning-link-default: #ffd133;
+
+  --warning-neutral-default: #ffd954;
+
+  --warning-text-yellow: #ffd954;
+  --warning-text-white: #ffffff;
+
+  --warning-icon-white: #ffffff;
+  --warning-icon-yellow: #ffd954;
+
+  --success-primary-default: #38fb00;
+
+  --success-outlined-default: #38fb00;
+
+  --success-link-default: #38fb00;
+
+  --success-neutral-default: #7afc54;
+
+  --success-text-green: #7afc54;
+  --success-text-white: #ffffff;
+
+  --success-icon-white: #ffffff;
+  --success-icon-green: #7afc54;
+
+  --text-white: #ffffff;
+
+  --border-radius-sm: 4px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-full: 999px;
+
+  --button-border-sm: 1.5px;
+  --button-border-md: 2px;
+  --button-border-lg: 3px;
+  --button-border-full: 4px;
+
+  --button-padding-x-sm: 8px;
+  --button-padding-y-sm: 8px;
+
+  --button-padding-x-md: 12px;
+  --button-padding-y-md: 12px;
+
+  --button-padding-x-lg: 16px;
+  --button-padding-y-lg: 16px;
+
+  --button-gap-sm: 8px;
+  --button-gap-md: 12px;
+  --button-gap-lg: 16px;
+
+  --button-height-sm: 40px;
+  --button-height-md: 48px;
+  --button-height-lg: 56px;
+
+  --button-width-sm: 180px;
+  --button-width-md: 188px;
+  --button-width-lg: 196px;
+
+  --button-font-family: IRANSansXV;
+  --button-font-size: 50px;
+  --button-line-height: 1.5;
+  --button-letter-spacing: 0%;
+  --button-border-sm: 1.5px;
+  --button-border-lg: 3px;
+}
+
+.dark {
+  --default-primary-default: #07687c;
+  --default-primary-hover: #054f5f;
+  --default-primary-focus: #054f5f;
+  --default-primary-focus-stroke: #054f5f;
+  --default-primary-disabled: #5cd3ec;
+
+  --default-outlined-default: #07687c;
+  --default-outlined-hover: #054f5f;
+  --default-outlined-focus: #054f5f;
+  --default-outlined-focus-stroke: #054f5f;
+  --default-outlined-disabled: #5cd3ec;
+
+  --default-link-default: #07687c;
+  --default-link-hover: #054f5f;
+  --default-link-focus: #054f5f;
+  --default-link-focus-stroke: #054f5f;
+  --default-link-disabled: #5cd3ec;
+
+  --default-neutral-default: #212139;
+  --default-neutral-hover: #212139;
+  --default-neutral-focus: #212139;
+  --default-neutral-focus-stroke: #054f5f;
+  --default-neutral-disabled: #4d4d61;
+  --default-neutral-disabled-stroke: #5cd3ec;
+
+  --default-text-white: #ffffff;
+  --default-text-default: #07687c;
+  --default-text-hover: #054f5f;
+  --default-text-focus: #054f5f;
+  --default-text-disabled: #5cd3ec;
+
+  --default-neutral-text-default: #0cbde2;
+
+  --default-icon-white: #ffffff;
+  --default-icon-default: #07687c;
+  --default-icon-hover: #054f5f;
+  --default-icon-focus: #054f5f;
+  --default-icon-disabled: #5cd3ec;
+
+  --default-neutral-icon-default: #0cbde2;
+
+  --danger-primary-default: #b50f0f;
+  --danger-primary-default-stroke: #e81313;
+
+  --danger-outlined-default: #b50f0f;
+
+  --danger-link-default: #ff1515;
+
+  --danger-neutral-default: #ff4444;
+
+  --danger-text-red: #ff1515;
+  --danger-text-white: #ff1515;
+
+  --danger-icon-white: #ffffff;
+  --danger-icon-red: #ff1515;
+
+  --warning-primary-default: #b58d00;
+
+  --warning-outlined-default: #b58d00;
+
+  --warning-link-default: #b58d00;
+
+  --warning-neutral-default: #ffd133;
+
+  --warning-text-yellow: #ffd133;
+  --warning-text-white: #ffffff;
+
+  --warning-icon-white: #ffffff;
+  --warning-icon-red: #ffd133;
+
+  --success-primary-default: #28b200;
+
+  --success-outlined-default: #28b200;
+
+  --success-link-default: #28b200;
+
+  --success-neutral-default: #60fc33;
+
+  --success-text-green: #28b200;
+  --success-text-white: #ffffff;
+
+  --success-icon-white: #ffffff;
+  --success-icon-green: #28b200;
+
+  --text-white: #ffffff;
+
+  --border-radius-sm: 4px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-full: 999px;
+
+  --button-border-sm: 1.5px;
+  --button-border-md: 2px;
+  --button-border-lg: 3px;
+  --button-border-full: 4px;
+
+  --button-padding-x-sm: 8px;
+  --button-padding-y-sm: 8px;
+
+  --button-padding-x-md: 12px;
+  --button-padding-y-md: 12px;
+
+  --button-padding-x-lg: 16px;
+  --button-padding-y-lg: 16px;
+
+  --button-gap-sm: 8px;
+  --button-gap-md: 12px;
+  --button-gap-lg: 16px;
+
+  --button-height-sm: 40px;
+  --button-height-md: 48px;
+  --button-height-lg: 56px;
+
+  --button-width-sm: 180px;
+  --button-width-md: 188px;
+  --button-width-lg: 196px;
+
+  --button-font-family: IRANSansXV;
+  --button-font-size: 16px;
+  --button-font-weight: 400;
+  --button-line-height: 100%;
+  --button-letter-spacing: 0%;
+  --button-border-sm: 1.5px;
+  --button-border-lg: 3px;
+}
+
+@theme inline {
+  --color-green-primary: var(--green-primary);
+  --color-primary-default: var(--default-primary-default);
+
+  --color-default-black: var(--default-black);
+  --color-default-light: var(--default-light);
+
+  --color-background-default: var(--background-default);
+  --color-light-gray: var(--light-gray);
+}
