@@ -255,7 +255,7 @@ body {
 @theme inline {
   --color-green-primary: var(--green-primary);
   --color-primary-default: var(--default-primary-default);
-
+  --color-outlined-default: var(--default-outlined-default);
   --color-default-black: var(--default-black);
   --color-default-light: var(--default-light);
 
