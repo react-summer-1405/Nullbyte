@@ -94,7 +94,7 @@ body {
   --header-icon-btn:#FFFFFF;
   --header-icon-btn-border:#B5B5B5;
   --header-icon:#272727;
-  --header-text-color:#000000;
+  --header-text-color:#272727;
 
 
 
@@ -340,6 +340,7 @@ body {
 }
 
 @theme inline {
+--color-header-text: var(--header-text-color);  
   --color-green-primary: var(--green-primary);
   --color-primary-default: var(--default-primary-default);
   --color-outlined-default: var(--default-outlined-default);
