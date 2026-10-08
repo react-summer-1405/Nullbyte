@@ -36,6 +36,8 @@ body {
   --default-neutral-focus-stroke: #054f5f;
   --default-neutral-disabled: #dddddd;
   --default-neutral-disabled-stroke: #8fe1f2;
+  --default-neutral-disabled-stroke: #8fe1f2;
+  --default-neutral-disabled-bg: #f4f4f4;
 
   --default-text-default: #0cbde2;
   --default-text-hover: #0bacce;
@@ -362,4 +364,5 @@ body {
   --color-landing-hero-text: var(--landing-hero-text);
   --color-landing-title-text-heading: var(--landing-title-text-heading);
   --color-landing-hero-bg-info: var(--landing-hero-bg-info);
+  --color-neutral-disabled-bg: var(--default-neutral-disabled-bg);
 }
