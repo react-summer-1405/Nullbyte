@@ -340,7 +340,19 @@ body {
   --color-outlined-default: var(--default-outlined-default);
   --color-default-black: var(--default-black);
   --color-default-light: var(--default-light);
-
+  --button-border-sm: var(--button-border-sm);
   --color-background-default: var(--background-default);
   --color-light-gray: var(--light-gray);
+  --color-neutral-focus: var(--default-neutral-focus);
+  --color-primary-hover: var(--default-primary-hover);
+  --color-outlined-hover: var(--default-outlined-hover);
+  --color-primary-focus-stroke: var(--default-primary-focus-stroke);
+  --color-primary-focus: var(--default-primary-focus);
+  --color-primary-disabled: var(--default-primary-disabled);
+  --color-danger-default: var(--danger-primary-default);
+  --color-danger-neutral: var(--danger-neutral-default);
+  --color-warning-default: var(--warning-primary-default);
+  --color-warning-neutral: var(--warning-neutral-default);
+  --color-success-default: var(--success-primary-default);
+  --color-success-neutral: var(--success-neutral-default);
 }
