@@ -1,146 +1,79 @@
+import Button from "../../../atom/button/Button";
+import HeroImage from "./HeroImage";
+import HeroInfo from "./HeroInfo";
+
 const HeroSection = () => {
   return (
-    <section dir="rtl" className="w-full py-20 sm:py-22 lg:py-24">
-      <div className="w-full flex flex-col items-center">
-        <div className="flex w-full max-w-[1000px] flex-col items-center text-center">
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-default-black leading-9 sm:leading-13 lg:leading-18"          >
+    <section className="w-full bg-background-default py-20 sm:py-22 lg:py-24">
+      <div className="w-full flex flex-col items-center px-4 lg:px-0 sm:px-4">
+        <div className="flex w-full flex-col items-center text-center">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-landing-title-text-heading leading-9 sm:leading-13 lg:leading-18 [word-spacing:4px] sm:[word-spacing:10px]">
             <span>آموزش </span>
-            <span className="inline-block rounded-full bg-[#5CD3EC] px-2 text-white lg:px-6 py-2">
+            <span className="w-fit inline-block rounded-[40px] bg-landing-hero-highlight px-2 text-white lg:px-2 py-2">
               برنامه‌نویسی
             </span>
-
             <span> آنلاین آسان</span>
-
-            <span className="mt-2 block">سریع و همیشه همراه شما</span>
           </h1>
-
-          <p
-            className="
-              mt-7 max-w-[700px]
-              text-sm leading-7 text-gray-500
-              sm:text-base
-              lg:mt-8 lg:text-base lg:leading-8
-            "
-          >
-            در وبسایت ما می‌توانید دوره‌ها و کلاس‌هایی را پیدا کنید که به شما
-            کمک می‌کنند مهارت بیاموزید، پیشرفت کنید و در مسیر رشد شخصی و حرفه‌ای
-            سرزنده بمانید.
+          <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-semibold lg:font-bold text-landing-title-text-heading leading-20 sm:leading-22 lg:leading-24">
+            سریع و همیشه همراه شما
+          </h2>
+          <p className="w-[99%] max-w-175 mt-4 text-landing-hero-text text-normal lg:text-lg">
+            در وب‌سایت ما می‌توانید دوره‌ها و کلاس‌هایی را پیدا کنید که به شما
+            کمک می‌کنند مهارت بیاموزید
+            <br />
+            پیشرفت کنید و در مسیر رشد شخصی و حرفه‌ای سرزنده بمانید.
           </p>
 
-          <button
-            className="
-              mt-7 rounded-full
-              bg-primary-default
-              px-8 py-3
-              text-base font-bold text-white
-              transition-all duration-200
-              hover:scale-105
-              hover:opacity-90
-              lg:mt-8
-            "
+          <Button
+            theme="light_default_primary"
+            className="mt-9 text-base hover:bg-primary-hover font-semibold lg:mt-8 px-9 py-3 text-[20px] "
+            width="auto"
+            height="auto"
+            radius="9999px"
           >
             آموزش رو شروع کنیم
-          </button>
+          </Button>
         </div>
 
-        {/* Statistics */}
         <div
-          className="
-            mt-10 grid w-full max-w-[1220px]
-            grid-cols-1
-            justify-items-center gap-10
-            lg:mt-5
-            lg:grid-cols-5
-            lg:items-center
-            lg:gap-5
-          "
-        >
-          {/* Image 1 */}
-          <div
-            className="
-              hidden h-[340px] w-[260px]
-              overflow-hidden rounded-[35px]
-              lg:block
-            "
-          >
-            <img
-              src="/images/hero-1.jpg"
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          </div>
+          className="mt-1 w-full max-w-350 px-11 grid grid-cols-1 min-[1024px]:grid-cols-2 min-[1250px]:grid-cols-3 min-[1353px]:grid-cols-5
 
-          {/* +20 */}
-          <div
-            className="
-              flex h-[240px] w-[210px]
-              flex-col items-center justify-center
-              rounded-[35px]
-              bg-[#dedede]
-              text-center
-              lg:h-[240px] lg:w-[210px]
-            "
-          >
-            <span className="text-3xl font-bold">+20</span>
+    gap-10
+    justify-items-center items-end" >
 
-            <p className="mt-5 text-sm font-bold leading-7">
-              سال سابقه آموزش
-              <br />
-              در برنامه نویسان
-            </p>
-          </div>
+          <HeroImage
+            src="/images/HeroLeftImage.jpg"
+            className=" h-[369px] w-[277px]  hidden
+      min-[1353px]:block"
+          />
 
-          {/* Image 2 */}
-          <div
-            className="
-              hidden h-[165px] w-[250px]
-              overflow-hidden rounded-[35px]
-              lg:block
-            "
-          >
-            <img
-              src="/images/hero-2.jpg"
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          </div>
-
-          {/* +1000 */}
-          <div
-            className="
-              order-first
-              flex h-[240px] w-[210px]
-              flex-col items-center justify-center
-              rounded-[35px]
-              bg-[#82d9e9]
-              text-center
-              lg:order-none
-              lg:h-[240px] lg:w-[210px]
-            "
-          >
-            <span className="text-3xl font-bold">+1000</span>
-
-            <p className="mt-5 text-sm font-bold leading-7">
+          <HeroInfo className="order-first bg-landing-hero-bg-info lg:order-none">
+            <span dir="ltr" className="text-3xl font-bold font-sans">+1000</span>
+            <p className="mt-5 text-lg font-extrabold leading-7">
               دانشجوی فعال و شاغل
               <br />
               در سراسر جهان
             </p>
-          </div>
+          </HeroInfo>
 
-          {/* Image 3 */}
-          <div
-            className="
-              hidden h-[340px] w-[260px]
-              overflow-hidden rounded-[35px]
-              lg:block
-            "
-          >
-            <img
-              src="/images/hero-3.jpg"
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <HeroImage
+            src="/images/HeroCenterImage.png"
+            className="hidden h-[175px] w-[262px] min-[1250px]:block"/>
+
+          <HeroInfo className="bg-[#dedede]">
+            <span dir="ltr" className="text-3xl font-bold font-sans">+20</span>
+            <p className="mt-5 text-lg font-extrabold leading-7">
+              سال سابقه آموزش
+              <br />
+              در برنامه نویسان
+            </p>
+          </HeroInfo>
+
+          <HeroImage
+            src="/images/HeroRightImage.png"
+            className=" h-[369px] w-[277px]  hidden
+      min-[1353px]:block"
+          />
         </div>
       </div>
     </section>

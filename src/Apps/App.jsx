@@ -1,12 +1,15 @@
-import Button from "../components/atom/button/Button";
- import Landing from "../pages/landing";
+import HeroSection from '../components/organism/landing/hero/HeroSection';
+import '../assets/style/font.css';
+import '../assets/style/index.css';
+
 
 function App() {
   return (
     <div>
-      <Landing />
+      <HeroSection />
     </div>
   );
 }
 
 export default App;
+
