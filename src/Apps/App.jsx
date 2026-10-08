@@ -1,11 +1,10 @@
 import Button from "../components/atom/button/Button";
+ import Landing from "../pages/landing";
 
 function App() {
   return (
     <div>
-      <Button className={"w-50 h-50 bg-red-500"} theme={"radius"}>
-        AAWDJKAWKDNJ
-      </Button>
+      <Landing />
     </div>
   );
 }

@@ -12,7 +12,7 @@ body {
 }
 
 :root {
-  --default-primary-default: #0cbde2;
+  --default-primary-default: #0cbde2;#5CD3EC
   --default-primary-hover: #0bacce;
   --default-primary-focus: #0986a0;
   --default-primary-focus-stroke: #054f5f;
