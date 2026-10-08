@@ -88,7 +88,7 @@ const Button = ({ children, theme, className, width, height, radius }) => {
   return (
     <button
       style={{ borderRadius: radius, width: width, height: height }}
-      className={`${buttonThemes[theme]}  m-10 flex justify-center dark p-3 gap-3    ${className}`}
+      className={`${buttonThemes[theme]}  m-10 flex justify-center p-3 gap-3    ${className}`}
     >
       {children}
     </button>

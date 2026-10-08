@@ -1,8 +1,13 @@
+import HeroSection from '../components/organism/landing/hero/HeroSection';
+import '../assets/style/font.css';
+import '../assets/style/index.css';
+
 import InputOrganism from "../components/atom/codeInput/InputOrganism";
 
 function App() {
   return (
     <div>
+      <HeroSection />
       <InputOrganism
         label={"klnvlkdn"}
         width={"272px"}
@@ -17,3 +22,4 @@ function App() {
 }
 
 export default App;
+
