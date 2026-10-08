@@ -36,6 +36,8 @@ body {
   --default-neutral-focus-stroke: #054f5f;
   --default-neutral-disabled: #dddddd;
   --default-neutral-disabled-stroke: #8fe1f2;
+  --default-neutral-disabled-stroke: #8fe1f2;
+  --default-neutral-disabled-bg: #f4f4f4;
 
   --default-text-default: #0cbde2;
   --default-text-hover: #0bacce;
@@ -148,8 +150,9 @@ body {
   --form-text-timer:#272727;
 
 
-
-
+  --landing-hero-highlight: #5CD3EC;
+  --landing-hero-text: #4F4F4F;
+  --landing-hero-bg-info: #8FE1F2;
   --landing-comment-background:#FFFFFF;
   --landing-comment-stars-background:#FFC600;
   --landing-comment-text:#272727;
@@ -312,7 +315,9 @@ body {
   --form-text-timer:#FFFFFF;
 
 
-
+  --landing-hero-highlight: #0986A0;
+  --landing-hero-text: #FFFFFF;
+    --landing-hero-bg-info: #3DCAE8;
   --landing-comment-background:#2E2E2E;
   --landing-comment-stars-background:#FFC600;
   --landing-comment-text:#FFFFFF;
@@ -356,4 +361,9 @@ body {
   --color-warning-neutral: var(--warning-neutral-default);
   --color-success-default: var(--success-primary-default);
   --color-success-neutral: var(--success-neutral-default);
+  --color-landing-hero-highlight: var(--landing-hero-highlight);
+  --color-landing-hero-text: var(--landing-hero-text);
+  --color-landing-title-text-heading: var(--landing-title-text-heading);
+  --color-landing-hero-bg-info: var(--landing-hero-bg-info);
+  --color-neutral-disabled-bg: var(--default-neutral-disabled-bg);
 }
