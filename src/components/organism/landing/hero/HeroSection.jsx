@@ -2,9 +2,10 @@ import Button from "../../../atom/button/Button";
 import HeroImage from "./HeroImage";
 import HeroInfo from "./HeroInfo";
 
+
 const HeroSection = () => {
   return (
-    <section className="w-full bg-background-default py-20 sm:py-22 lg:py-24">
+    <section className="w-full h-full bg-background-default pt-20 sm:pt-22 lg:pt-24">
       <div className="w-full flex flex-col items-center px-4 lg:px-0 sm:px-4">
         <div className="flex w-full flex-col items-center text-center">
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-landing-title-text-heading leading-9 sm:leading-13 lg:leading-18 [word-spacing:4px] sm:[word-spacing:10px]">
@@ -25,29 +26,25 @@ const HeroSection = () => {
           </p>
 
           <Button
-            theme="light_default_primary"
-            className="mt-9 text-base hover:bg-primary-hover font-semibold lg:mt-8 px-9 py-3 text-[20px] "
-            width="auto"
-            height="auto"
-            radius="9999px"
-          >
+           theme="light_default_primary" className="mt-9 text-base rounded-4xl hover:bg-primary-hover font-semibold lg:mt-8 px-9 py-3 text-[20px]">
             آموزش رو شروع کنیم
           </Button>
         </div>
 
         <div
-          className="mt-1 w-full max-w-350 px-11 grid grid-cols-1 min-[1024px]:grid-cols-2 min-[1250px]:grid-cols-3 min-[1353px]:grid-cols-5
-
-    gap-10
-    justify-items-center items-end" >
+          className=" w-full max-w-350 px-11 justify-items-center items-end grid grid-cols-1 min-[1024px]:grid-cols-2 min-[1170px]:grid-cols-4 min-[1300px]:grid-cols-5
+            gap-4 min-[1353px]:gap-10 " >
 
           <HeroImage
             src="/images/HeroLeftImage.jpg"
-            className=" h-[369px] w-[277px]  hidden
-      min-[1353px]:block"
+            className=" w-[clamp(120px,18vw,277px)]
+             min-[1353px]:w-[277px] 
+             min-[1353px]:h-[369px] 
+             max-[1352px]:w-[clamp(120px,15vw,240px)] 
+             max-[1170px]:hidden transition-all duration-300 ease-in-out"
           />
 
-          <HeroInfo className="order-first bg-landing-hero-bg-info lg:order-none">
+          <HeroInfo className="order-first bg-landing-hero-bg-info lg:order-0">
             <span dir="ltr" className="text-3xl font-bold font-sans">+1000</span>
             <p className="mt-5 text-lg font-extrabold leading-7">
               دانشجوی فعال و شاغل
@@ -58,10 +55,10 @@ const HeroSection = () => {
 
           <HeroImage
             src="/images/HeroCenterImage.png"
-            className="hidden h-[175px] w-[262px] min-[1250px]:block"/>
+            className="h-auto w-[clamp(120px,20vw,262px)] transition-all duration-300 ease-in-out hidden min-[1300px]:block max-[1352px]:scale-95"/>
 
-          <HeroInfo className="bg-[#dedede]">
-            <span dir="ltr" className="text-3xl font-bold font-sans">+20</span>
+          <HeroInfo className="bg-landing-hero-bg-info2">
+            <span dir="ltr" className="text-3xl font-bold font-sans ">+20</span>
             <p className="mt-5 text-lg font-extrabold leading-7">
               سال سابقه آموزش
               <br />
@@ -71,8 +68,11 @@ const HeroSection = () => {
 
           <HeroImage
             src="/images/HeroRightImage.png"
-            className=" h-[369px] w-[277px]  hidden
-      min-[1353px]:block"
+            className=" w-[clamp(120px,18vw,277px)]
+             min-[1353px]:w-[277px] 
+             min-[1353px]:h-[369px] 
+             max-[1352px]:w-[clamp(120px,15vw,240px)] 
+             max-[1170px]:hidden transition-all duration-300git status ease-in-out"
           />
         </div>
       </div>
