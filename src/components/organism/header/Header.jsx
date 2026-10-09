@@ -30,7 +30,6 @@ const Header = () => {
       className="flex relative z-50 w-full h-[80px] border-b border-black/10  sm:px-4 lg:px-8 rounded-2xl justify-between shadow-card"
     >
       <div className="mx-auto flex w-full max-w-350 items-center justify-between gap-4  ">
-        {/* Logo */}
             <img
                 src="/headerLogo.png"
                 alt="تغییر تم"
@@ -41,7 +40,6 @@ const Header = () => {
                 alt="تغییر تم"
                 className="block h-[40px] w-[42px] sm:hidden m-5"
             /> 
-        {/* Desktop navigation */}
         <nav className="hidden items-center gap-4  @[800px]:flex xl:gap-10  w-[300px]  justify-evenly  ">
           {navItems.map((item) => (
             <Link
@@ -54,7 +52,6 @@ const Header = () => {
           ))}
         </nav>
 
-        {/* Desktop actions */}
         <div className="flex shrink-0 items-center  ">
           
           <button
