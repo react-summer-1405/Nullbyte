@@ -1,16 +1,22 @@
 import { Field } from "formik";
-const InputAtom = ({ width, height, radius, type, them }) => {
+
+const InputAtom = ({ className, name, placeholder, children, type, them }) => {
   const borderColor = {
-    Error: "danger-default",
-    focus: "primary-default",
-    disabled: "neutral-disabled-bg",
+    Error: "outline-danger-default text-danger-default",
+
+    default:
+      "outline text-input-text focus:outline-primary-default disabled:bg-neutral-disabled-bg ",
   };
   return (
-    <Field
-      style={{ width: width, height: height }}
-      type={type}
-      className={`border-2 rounded-[${radius}] border-${borderColor[them]} bg-${borderColor["disabled"]}`}
-    ></Field>
+    <div className="relative flex">
+      {children && <span className="absolute top-3 right-2">{children}</span>}
+      <Field
+        name={name}
+        type={type}
+        placeholder={placeholder}
+        className={` ${className} bg-input-background  ${children ? "pr-10 w-5 h-5" : ""} ${borderColor[them]} `}
+      ></Field>
+    </div>
   );
 };
 
