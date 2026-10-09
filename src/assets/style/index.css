@@ -12,6 +12,17 @@ body {
 }
 
 :root {
+
+
+  --shadow-card:
+    0px 3px 8px 0px #0000000A,
+    0px 14px 14px 0px #0000000A,
+    0px 31px 19px 0px #00000005,
+    0px 56px 22px 0px #00000003,
+    0px 87px 24px 0px #00000000;
+
+
+  
   --default-primary-default: #0cbde2;
   --default-primary-hover: #0bacce;
   --default-primary-focus: #0986a0;
@@ -366,4 +377,5 @@ body {
   --color-landing-title-text-heading: var(--landing-title-text-heading);
   --color-landing-hero-bg-info: var(--landing-hero-bg-info);
   --color-neutral-disabled-bg: var(--default-neutral-disabled-bg);
+  --shadow-card: var(--shadow-card);
 }
