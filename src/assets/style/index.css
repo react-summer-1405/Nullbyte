@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "../../assets/style/font.css";
 
 html {
   font-family: IranYekan;
@@ -13,6 +12,17 @@ body {
 }
 
 :root {
+
+
+  --shadow-card:
+    0px 3px 8px 0px #0000000A,
+    0px 14px 14px 0px #0000000A,
+    0px 31px 19px 0px #00000005,
+    0px 56px 22px 0px #00000003,
+    0px 87px 24px 0px #00000000;
+
+
+  
   --default-primary-default: #0cbde2;
   --default-primary-hover: #0bacce;
   --default-primary-focus: #0986a0;
@@ -154,7 +164,6 @@ body {
   --landing-hero-highlight: #5CD3EC;
   --landing-hero-text: #4F4F4F;
   --landing-hero-bg-info: #8FE1F2;
-  --landing-hero-bg-info2: #DDDDDD;
   --landing-comment-background:#FFFFFF;
   --landing-comment-stars-background:#FFC600;
   --landing-comment-text:#272727;
@@ -319,8 +328,7 @@ body {
 
   --landing-hero-highlight: #0986A0;
   --landing-hero-text: #FFFFFF;
-  --landing-hero-bg-info: #3DCAE8;
-  --landing-hero-bg-info2: #CCCCCC;
+    --landing-hero-bg-info: #3DCAE8;
   --landing-comment-background:#2E2E2E;
   --landing-comment-stars-background:#FFC600;
   --landing-comment-text:#FFFFFF;
@@ -368,6 +376,6 @@ body {
   --color-landing-hero-text: var(--landing-hero-text);
   --color-landing-title-text-heading: var(--landing-title-text-heading);
   --color-landing-hero-bg-info: var(--landing-hero-bg-info);
-  --color-landing-hero-bg-info2: var(--landing-hero-bg-info2);
   --color-neutral-disabled-bg: var(--default-neutral-disabled-bg);
+  --shadow-card: var(--shadow-card);
 }
