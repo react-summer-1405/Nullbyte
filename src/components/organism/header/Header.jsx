@@ -29,11 +29,11 @@ const Header = () => {
       style={{ backgroundColor: "var(--header-background)" }}
       className="flex relative z-50 w-full h-[80px] border-b border-black/10  sm:px-4 lg:px-8 rounded-2xl justify-between shadow-card"
     >
-      <div className="mx-auto flex w-full max-w-350 items-center justify-between gap-4  ">
+      <div className="mx-auto flex w-full max-w-350 items-center justify-between   ">
             <img
                 src="/headerLogo.png"
                 alt="تغییر تم"
-                className="hidden h-[40px] w-[200px] sm:block m-5"
+                className="hidden h-[40px] w-[200px] sm:block m-1"
             /> 
             <img
                 src="/Logo.png"
@@ -76,7 +76,7 @@ const Header = () => {
             <Link to="/">
                 <Button
                     theme="light_default_primary"
-                    className="whitespace-nowrap px-10 py-3 text-sm font-bold hover:bg-primary-hover"
+                    className="whitespace-nowrap px-10 py-3 text-sm font-bold hover:bg-primary-hover rounded-2xl"
                 >
                     ورود یا ثبت‌ نام 
                 </Button>

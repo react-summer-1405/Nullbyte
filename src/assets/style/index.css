@@ -285,7 +285,7 @@ body {
 
   --footer-background:#2E2E2E;
   --footer-text-h4:#FFFFFF;
-  --footer-text-list:#CCCCCC;
+  --footer-text-list-color:#CCCCCC;
   --footer-text-introduction:#CCCCCC;
   --footer-icon-lift-btn:#0BACCE;
   --footer-icon-lift:#FFFFFF;
@@ -351,7 +351,12 @@ body {
 }
 
 @theme inline {
---color-header-text: var(--header-text-color);  
+  --color-header-text: var(--header-text-color); 
+  --color-footer-text: var(--footer-text-h4); 
+  --color-footer-text-list: var(--footer-text-list-color);
+  --color-footer-background: var(--footer-background); 
+  --color-footer-copyright-background: var(--footer-copyright-background); 
+  --color-footer-copyright-text: var(--footer-copyright-text);   
   --color-green-primary: var(--green-primary);
   --color-primary-default: var(--default-primary-default);
   --color-outlined-default: var(--default-outlined-default);

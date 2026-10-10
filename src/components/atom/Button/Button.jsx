@@ -27,7 +27,7 @@ const Button = ({ children, theme, className, onclick }) => {
   return (
     <button
       onClick={onclick}
-      className={`${buttonThemes[theme]}  m-10 flex justify-center dark p-3 gap-3    ${className}`}
+      className={`${buttonThemes[theme]}  m-2 flex justify-center  p-3 gap-3    ${className}`}
     >
       {children}
     </button>
