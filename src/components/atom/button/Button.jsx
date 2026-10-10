@@ -1,4 +1,4 @@
-const Button = ({ children, theme, className, onClick, type }) => {
+const Button = ({ children, theme, className, onClick, disabled, type }) => {
   const buttonThemes = {
     light_default_primary:
       "disabled:bg-primary-disabled  disabled:border-primary-disabled  disabled:text-white bg-primary-default text-white focus:bg-primary-focus  focus:border-primary-focus-stroke focus:text-white  hover:bg-primary-hover hover:text-white  ",
@@ -27,8 +27,9 @@ const Button = ({ children, theme, className, onClick, type }) => {
   return (
     <button
       type={type}
-      onClick={onClick}
       className={`${buttonThemes[theme]}  cursor-pointer flex justify-center  p-3 gap-3    ${className}`}
+      disabled={disabled}
+      onClick={onClick}
     >
       {children}
     </button>
