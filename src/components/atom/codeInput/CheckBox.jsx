@@ -1,9 +1,9 @@
 import { useState } from "react";
 import Check from "../../../assets/icon/check.png";
 const CheckBox = () => {
-  const [rememberMe, setrememberMe] = useState(true);
+  const [rememberMe, setrememberMe] = useState(false);
   return (
-    <div className="flex  justify-between">
+    <div className="flex w-[clamp(90px,70vw,370px)] my-5  justify-between">
       <div className="flex gap-2">
         <div
           onClick={() => {

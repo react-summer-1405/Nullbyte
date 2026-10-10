@@ -145,6 +145,7 @@ body {
   --form-rectangle-line: #b5b5b5;
   --form-text-timer: #272727;
 
+  --landing-background: #ffffff;
   --landing-hero-highlight: #5cd3ec;
   --landing-hero-text: #4f4f4f;
   --landing-hero-bg-info: #8fe1f2;
@@ -299,6 +300,7 @@ body {
   --form-rectangle-line: #b5b5b5;
   --form-text-timer: #ffffff;
 
+  --landing-background: #212121;
   --landing-hero-highlight: #0986a0;
   --landing-hero-text: #ffffff;
   --landing-hero-bg-info: #3dcae8;
@@ -357,4 +359,6 @@ body {
   --color-input-text: var(--form-input-text);
   --color-rectangle-border: var(--form-rectangle-border);
   --color-rectangle-border-focus: var(--form-rectangle-border-onclick);
+  --color-link-signup: var(--form-text-link-sign-up);
+  --color-landing-background: var(--landing-background);
 }

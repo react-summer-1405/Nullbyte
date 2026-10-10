@@ -8,13 +8,15 @@ const InputAtom = ({ className, name, placeholder, children, type, them }) => {
       "outline text-input-text focus:outline-primary-default disabled:bg-neutral-disabled-bg ",
   };
   return (
-    <div className="relative flex">
-      {children && <span className="absolute top-3 right-2">{children}</span>}
+    <div className="relative w-full flex">
+      {children && (
+        <span className="absolute right-2 top-3  z-1000">{children}</span>
+      )}
       <Field
         name={name}
         type={type}
         placeholder={placeholder}
-        className={` ${className} bg-input-background  ${children ? "pr-10 w-5 h-5" : ""} ${borderColor[them]} `}
+        className={` ${className} bg-input-background min-w-0 w-full  text[20px]  ${children ? "pr-10 w-5 h-5" : ""} ${borderColor[them]} `}
       ></Field>
     </div>
   );
