@@ -25,20 +25,20 @@ const Header = () => {
       <header
         dir="rtl"
         style={{ backgroundColor: "var(--header-background)" }}
-        className="flex relative z-50 w-full h-[80px] border-b border-black/10  sm:px-4 lg:px-8 rounded-2xl justify-between shadow-card"
+        className="flex relative z-50 w-full h-20 border-b border-black/10  sm:px-4 lg:px-8 rounded-2xl justify-between shadow-card"
       >
-        <div className="mx-auto flex w-full max-w-350 items-center justify-between gap-4  ">
+        <div className="mx-auto flex w-full max-w-350 items-center justify-between   ">
           <img
             src="/headerLogo.png"
             alt="تغییر تم"
-            className="hidden h-[40px] w-[200px] sm:block m-5"
+            className="hidden h-10 w-50 sm:block m-1"
           />
           <img
-            src="/Logo.png"
+            src="./Logo.png"
             alt="تغییر تم"
-            className="block h-[40px] w-[42px] sm:hidden m-5"
+            className="block h-10 w-10.5 sm:hidden m-5"
           />
-          <nav className="hidden items-center gap-4  @[800px]:flex xl:gap-10  w-[300px]  justify-evenly  ">
+          <nav className="hidden items-center gap-4  @[800px]:flex xl:gap-10  w-75  justify-evenly  ">
             {navItems.map((item) => (
               <Link
                 key={item.to}
@@ -71,10 +71,10 @@ const Header = () => {
                 />
               )}
             </button>
-            <Link to="/">
+            <Link>
               <Button
                 theme="light_default_primary"
-                className="whitespace-nowrap px-10 py-3 text-sm font-bold hover:bg-primary-hover"
+                className="whitespace-nowrap px-10 py-3 text-sm font-bold hover:bg-primary-hover rounded-2xl"
               >
                 ورود یا ثبت‌ نام
               </Button>
