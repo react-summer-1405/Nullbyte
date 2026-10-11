@@ -5,6 +5,7 @@ html {
 }
 body {
   margin: 0;
+  font-family: "IranYekan";
 }
 
 @theme {
@@ -12,11 +13,17 @@ body {
 }
 
 :root {
+  --shadow-card:
+    0px 3px 8px 0px #0000000a, 0px 14px 14px 0px #0000000a,
+    0px 31px 19px 0px #00000005, 0px 56px 22px 0px #00000003,
+    0px 87px 24px 0px #00000000;
+
   --default-primary-default: #0cbde2;
   --default-primary-hover: #0bacce;
   --default-primary-focus: #0986a0;
   --default-primary-focus-stroke: #054f5f;
   --default-primary-disabled: #8fe1f2;
+  --default-primary-check: #e7f8fc;
 
   --default-outlined-default: #0cbde2;
   --default-outlined-hover: #0bacce;
@@ -38,6 +45,7 @@ body {
   --default-neutral-disabled-stroke: #8fe1f2;
   --default-neutral-disabled-stroke: #8fe1f2;
   --default-neutral-disabled-bg: #f4f4f4;
+  --default-neutral-stroke: #a6a6a6;
 
   --default-text-default: #0cbde2;
   --default-text-hover: #0bacce;
@@ -45,6 +53,8 @@ body {
   --default-text-disabled: #8fe1f2;
 
   --danger-primary-default: #ff1515;
+  --danger-primary-stroke: #E81313;
+  --danger-neutral-light: #FFB6B6;
 
   --danger-outlined-default: #ff1515;
 
@@ -74,6 +84,9 @@ body {
 
   --success-primary-default: #38fb00;
 
+  --success-neutral-light: #C1FEB0;
+  --success-primary-strong: #28B200;
+
   --success-outlined-default: #38fb00;
 
   --success-link-default: #38fb00;
@@ -87,36 +100,78 @@ body {
   --success-icon-green: #7afc54;
 
   --text-white: #ffffff;
+  --text-form: #272727;
+  --form-text-neutral: #a6a6a6;
 
+  --header-background: #ffffff;
+  --header-icon-btn: #ffffff;
+  --header-icon-btn-border: #b5b5b5;
+  --header-icon: #272727;
+  --header-text-color: #272727;
 
+  --footer-background: #f4f4f4;
+  --footer-text-h4-color: #272727;
+  --footer-text-list-color: #838383;
+  --footer-text-introduction-color: #838383;
 
-  --header-background:#FFFFFF;
-  --header-icon-btn:#FFFFFF;
-  --header-icon-btn-border:#B5B5B5;
-  --header-icon:#272727;
-  --header-text-color:#272727;
+  --footer-icon-lift-btn: #5cd3ec;
+  --footer-icon-lift: #ffffff;
 
+  --footer-copyright-background: #6a6a7a;
+  --footer-copyright-text: #ffffff;
+  --footer-copyright-icon: #ffffff;
 
+  --footer-icon-linkedin-btn: #263238;
+  --footer-icon-linkedin: #ffffff;
 
+  --footer-icon-whatsapp-btn: #263238;
+  --footer-icon-whatsapp: #ffffff;
 
+  --footer-icon-facebook-btn: #263238;
+  --footer-icon-facebook: #ffffff;
 
-  --footer-background:#F4F4F4;
-  --footer-text-h4-color:#272727;
-  --footer-text-list-color:#838383;
-  --footer-text-introduction-color:#838383;
+  --footer-icon-twitter-btn: #263238;
+  --footer-icon-twitter: #ffffff;
 
-  --footer-icon-lift-btn:#5CD3EC;
-  --footer-icon-lift:#FFFFFF;
+  --footer-icon-instagram-btn: #2196f3;
+  --footer-icon-instagram: #ffffff;
 
-  --footer-copyright-background:#6A6A7A;
-  --footer-copyright-text:#FFFFFF;
-  --footer-copyright-icon:#FFFFFF;
+  --form-background: #ffffff;
+  --form-text-heading: #272727;
+  --form-text-caption: #a6a6a6;
+  --form-input-background: #f4f4f4;
+  --form-input-text: #909090;
+  --form-input-icon: #909090;
+  --form-checkbox-background: #e7f8fc;
+  --form-checkbox-border: #a6a6a6;
+  --form-text-remember: #272727;
+  --form-text-forgot-password: #a6a6a6;
+  --form-text-no-user-account: #272727;
+  --form-text-link-sign-up: #0cbde2;
+  --form-rectangle-background: #f4f4f4;
+  --form-rectangle-border: #dddddd;
+  --form-rectangle-border-onclick: #0cbde2;
+  --form-rectangle-text: #0986a0;
+  --form-rectangle-line: #b5b5b5;
+  --form-text-timer: #272727;
 
-  --footer-icon-linkedin-btn:#263238;
-  --footer-icon-linkedin:#FFFFFF;
+  --landing-background: #ffffff;
+  --landing-hero-highlight: #5cd3ec;
+  --landing-hero-text: #4f4f4f;
+  --landing-hero-bg-info: #8fe1f2;
+  --landing-comment-background: #ffffff;
+  --landing-comment-stars-background: #ffc600;
+  --landing-comment-text: #272727;
+  --landing-comment-profile-text-heading: #272727;
+  --landing-comment-profile-text-id: #b5b5b5;
 
-  --footer-icon-whatsapp-btn:#263238;
-  --footer-icon-whatsapp:#FFFFFF;
+  --landing-top-comment-text-headline: #0cbde2;
+  --landing-top-comment-text-bold: #272727;
+  --landing-top-comment-text-caption: #b5b5b5;
+  --landing-top-comment-stars-background: #0cbde2;
+  --landing-top-comment-stars-score: #272727;
+  --landing-top-comment-profile-btn: #5cd3ec;
+  --landing-top-comment-profile-btn-number: #054f5f;
 
   --footer-icon-facebook-btn:#263238;
   --footer-icon-facebook:#FFFFFF;
@@ -153,6 +208,7 @@ body {
   --landing-hero-highlight: #5CD3EC;
   --landing-hero-text: #4F4F4F;
   --landing-hero-bg-info: #8FE1F2;
+  --landing-hero-bg-info2: #DDDDDD;
   --landing-comment-background:#FFFFFF;
   --landing-comment-stars-background:#FFC600;
   --landing-comment-text:#272727;
@@ -171,6 +227,13 @@ body {
   --landing-title-text-heading:#272727;
   --landing-title-text-caption:#A6A6A6;
   --landing-title-line:#0CBDE2;
+
+
+  --SectionHeader-caption: #A6A6A6;
+  
+  --landing-title-text-heading: #272727;
+  --landing-title-text-caption: #a6a6a6;
+  --landing-title-line: #0cbde2;
 }
 
 .dark {
@@ -216,6 +279,9 @@ body {
   --default-neutral-icon-default: #0cbde2;
 
   --danger-primary-default: #b50f0f;
+  --danger-primary-stroke: #8C0C0C;
+  
+  --danger-neutral-light: #FF6262;
   --danger-primary-default-stroke: #e81313;
 
   --danger-outlined-default: #b50f0f;
@@ -246,6 +312,9 @@ body {
 
   --success-primary-default: #28b200;
 
+  --success-neutral-light: #A3FD8A;
+  --success-primary-strong: #186900;
+
   --success-outlined-default: #28b200;
 
   --success-link-default: #28b200;
@@ -260,15 +329,68 @@ body {
 
   --text-white: #ffffff;
 
+  --header-background: #2e2e2e;
+  --header-icon-btn: #3c3c3c;
+  --header-icon-btn-border: none;
+  --header-icon: #ffffff;
+  --header-text-color: #ffffff;
 
+  --footer-background: #2e2e2e;
+  --footer-text-h4: #ffffff;
+  --footer-text-list: #cccccc;
+  --footer-text-introduction: #cccccc;
+  --footer-icon-lift-btn: #0bacce;
+  --footer-icon-lift: #ffffff;
+  --footer-copyright-background: #4f4f4f;
+  --footer-copyright-text: #ffffff;
+  --footer-copyright-icon: #ffffff;
+  --footer-icon-linkedin-btn: #263238;
+  --footer-icon-linkedin: #ffffff;
+  --footer-icon-whatsapp-btn: #263238;
+  --footer-icon-whatsapp: #ffffff;
+  --footer-icon-facebook-btn: #263238;
+  --footer-icon-facebook: #ffffff;
+  --footer-icon-twitter-btn: #263238;
+  --footer-icon-twitter: #ffffff;
+  --footer-icon-instagram-btn: #2196f3;
+  --footer-icon-instagram: #ffffff;
 
-  --header-background:#2E2E2E;
-  --header-icon-btn:#3C3C3C;
-  --header-icon-btn-border:none;
-  --header-icon:#FFFFFF;
-  --header-text-color:#FFFFFF;
+  --form-background: #2e2e2e;
+  --form-text-heading: #ffffff;
+  --form-text-caption: #a6a6a6;
+  --form-input-background: #4f4f4f;
+  --form-input-text: #ffffff;
+  --form-input-icon: #ffffff;
+  --form-checkbox-background: #e7f8fc;
+  --form-checkbox-border: #a6a6a6;
+  --form-text-remember: #ffffff;
+  --form-text-forgot-password: #a6a6a6;
+  --form-text-no-user-account: #ffffff;
+  --form-text-link-sign-up: #0cbde2;
+  --form-rectangle-background: #f4f4f4;
+  --form-rectangle-border: #dddddd;
+  --form-rectangle-border-onclick: #0cbde2;
+  --form-rectangle-text: #0986a0;
+  --form-rectangle-line: #b5b5b5;
+  --form-text-timer: #ffffff;
 
+  --landing-background: #212121;
+  --landing-hero-highlight: #0986a0;
+  --landing-hero-text: #ffffff;
+  --landing-hero-bg-info: #3dcae8;
+  --landing-comment-background: #2e2e2e;
+  --landing-comment-stars-background: #ffc600;
+  --landing-comment-text: #ffffff;
+  --landing-comment-profile-text-heading: #ffffff;
+  --landing-comment-profile-text-id: #b5b5b5;
 
+  --landing-top-comment-text-headline: #0cbde2;
+  --landing-top-comment-text-bold: #ffffff;
+  --landing-top-comment-text-caption: #909090;
+  --landing-top-comment-stars-background: #0986a0;
+  --landing-top-comment-stars-score: #ffffff;
+  --landing-top-comment-profile-btn: #0cbde2;
+  --landing-top-comment-profile-btn-number: #054f5f;
 
 
 
@@ -317,7 +439,8 @@ body {
 
   --landing-hero-highlight: #0986A0;
   --landing-hero-text: #FFFFFF;
-    --landing-hero-bg-info: #3DCAE8;
+  --landing-hero-bg-info: #3DCAE8;
+  --landing-hero-bg-info2: #CCCCCC;
   --landing-comment-background:#2E2E2E;
   --landing-comment-stars-background:#FFC600;
   --landing-comment-text:#FFFFFF;
@@ -336,11 +459,14 @@ body {
   --landing-title-text-caption:#FFFFFF;
   --landing-title-line:#0986A0;
 
-
+--SectionHeader-caption: #FFFFFF;
+  --landing-title-text-heading: #ffffff;
+  --landing-title-text-caption: #ffffff;
+  --landing-title-line: #0986a0;
 }
 
 @theme inline {
---color-header-text: var(--header-text-color);  
+  --color-header-text: var(--header-text-color);
   --color-green-primary: var(--green-primary);
   --color-primary-default: var(--default-primary-default);
   --color-outlined-default: var(--default-outlined-default);
@@ -356,6 +482,8 @@ body {
   --color-primary-focus: var(--default-primary-focus);
   --color-primary-disabled: var(--default-primary-disabled);
   --color-danger-default: var(--danger-primary-default);
+  --color-danger-primary-stroke: var(--danger-primary-stroke);
+  --color-danger-neutral-light: var(--danger-neutral-light);
   --color-danger-neutral: var(--danger-neutral-default);
   --color-warning-default: var(--warning-primary-default);
   --color-warning-neutral: var(--warning-neutral-default);
@@ -366,4 +494,19 @@ body {
   --color-landing-title-text-heading: var(--landing-title-text-heading);
   --color-landing-hero-bg-info: var(--landing-hero-bg-info);
   --color-neutral-disabled-bg: var(--default-neutral-disabled-bg);
+  --color-SectionHeader-caption: var(--SectionHeader-caption);
+  --color-success-neutral-light: var(--success-neutral-light);
+  --color-success-primary-strong: var(--success-primary-strong);
+  --color-text-neutral: var(--form-text-neutral);
+  --color-primary-check: var(--default-primary-check);
+  --color-neutral-stroke: var(--default-neutral-stroke);
+  --color-text-remember: var(--form-text-remember);
+  --color-form-background: var(--form-background);
+  --color-input-background: var(--form-input-background);
+  --color-input-text: var(--form-input-text);
+  --color-rectangle-border: var(--form-rectangle-border);
+  --color-rectangle-border-focus: var(--form-rectangle-border-onclick);
+  --color-link-signup: var(--form-text-link-sign-up);
+  --color-landing-background: var(--landing-background);
+  --shadow-card: var(--shadow-card);
 }

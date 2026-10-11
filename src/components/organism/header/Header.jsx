@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import Button from "../../atom/Button/Button.jsx";
+import Button from "../../atom/button/Button.jsx";
 
 const Header = () => {
   const [isDark, setIsDark] = useState(() =>
