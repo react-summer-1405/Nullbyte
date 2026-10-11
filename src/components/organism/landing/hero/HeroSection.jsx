@@ -1,4 +1,4 @@
-import Button from "../../../atom/Button/Button";
+import Button from "../../../atom/button/Button";
 import HeroImage from "./HeroImage";
 import HeroInfo from "./HeroInfo";
 
