@@ -117,6 +117,9 @@ body {
   --footer-icon-lift-btn: #5cd3ec;
   --footer-icon-lift: #ffffff;
 
+  --header-menu-text: #272727;
+  --header-menu-text-secondary: #909090;
+
   --footer-copyright-background: #6a6a7a;
   --footer-copyright-text: #ffffff;
   --footer-copyright-icon: #ffffff;
@@ -368,6 +371,9 @@ body {
   --form-rectangle-line: #b5b5b5;
   --form-text-timer: #ffffff;
 
+  --header-menu-text: #ffffff;
+  --header-menu-text-secondary: #909090;
+
   --landing-background: #212121;
   --landing-hero-highlight: #0986a0;
   --landing-hero-text: #ffffff;
@@ -425,6 +431,26 @@ body {
   --form-rectangle-line: #b5b5b5;
   --form-text-timer: #ffffff;
 
+  --footer-background: #2e2e2e;
+  --footer-text-h4: #ffffff;
+  --footer-text-list-color: #cccccc;
+  --footer-text-introduction: #cccccc;
+  --footer-icon-lift-btn: #0bacce;
+  --footer-icon-lift: #ffffff;
+  --footer-copyright-background: #4f4f4f;
+  --footer-copyright-text: #ffffff;
+  --footer-copyright-icon: #ffffff;
+  --footer-icon-linkedin-btn: #263238;
+  --footer-icon-linkedin: #ffffff;
+  --footer-icon-whatsapp-btn: #263238;
+  --footer-icon-whatsapp: #ffffff;
+  --footer-icon-facebook-btn: #263238;
+  --footer-icon-facebook: #ffffff;
+  --footer-icon-twitter-btn: #263238;
+  --footer-icon-twitter: #ffffff;
+  --footer-icon-instagram-btn: #2196f3;
+  --footer-icon-instagram: #ffffff;
+
   --landing-hero-highlight: #0986a0;
   --landing-hero-text: #ffffff;
   --landing-hero-bg-info: #3dcae8;
@@ -454,7 +480,18 @@ body {
 }
 
 @theme inline {
+  --color-header-background: var(--header-background);
   --color-header-text: var(--header-text-color);
+  --color-header-menu-text: var(--header-menu-text);
+  --color-header-menu-text-secondary: var(--header-menu-text-secondary);
+  --color-footer-text: var(--footer-text-h4);
+  --color-footer-text-list: var(--footer-text-list-color);
+  --color-footer-background: var(--footer-background);
+  --color-footer-copyright-background: var(--footer-copyright-background);
+  --color-footer-copyright-text: var(--footer-copyright-text);
+
+  --color-header-text: var(--header-text-color);
+
   --color-green-primary: var(--green-primary);
   --color-primary-default: var(--default-primary-default);
   --color-outlined-default: var(--default-outlined-default);
@@ -497,54 +534,56 @@ body {
   --color-link-signup: var(--form-text-link-sign-up);
   --color-landing-background: var(--landing-background);
   --shadow-card: var(--shadow-card);
-}
 
-@layer base {
-  .swiper {
-    width: 100%;
-    height: 100%;
-    position: relative;
-  }
+  @custom-variant dark (&:where(.dark, .dark *));
 
-  .swiper-slide {
-    text-align: center;
-    font-size: 18px;
+  @layer base {
+    .swiper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
 
-    /* Center slide text vertically */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+    .swiper-slide {
+      text-align: center;
+      font-size: 18px;
 
-  /* .swiper-slide img {
+      /* Center slide text vertically */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* .swiper-slide img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 } */
-  .swiper-pagination {
-    position: absolute;
-    bottom: 0 !important;
-    right: 38%;
-    width: fit-content !important;
-  }
+    .swiper-pagination {
+      position: absolute;
+      bottom: 0 !important;
+      right: 38%;
+      width: fit-content !important;
+    }
 
-  .swiper-pagination-bullet {
-    width: 12px;
-    height: 12px;
-    text-align: center;
-    line-height: 20px;
-    font-size: 12px;
-    color: #000;
-    opacity: 1;
-    background: rgba(0, 0, 0, 0.2);
-    transition: 0.3s;
-  }
+    .swiper-pagination-bullet {
+      width: 12px;
+      height: 12px;
+      text-align: center;
+      line-height: 20px;
+      font-size: 12px;
+      color: #000;
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.2);
+      transition: 0.3s;
+    }
 
-  .swiper-pagination-bullet-active {
-    background: var(--default-primary-default) !important;
-    width: 25px !important;
-    /* height: 15px; */
-    border-radius: 40px !important  ;
+    .swiper-pagination-bullet-active {
+      background: var(--default-primary-default) !important;
+      width: 25px !important;
+      /* height: 15px; */
+      border-radius: 40px !important  ;
+    }
   }
 }
