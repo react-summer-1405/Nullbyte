@@ -26,7 +26,7 @@ const HeroSection = () => {
 
           <Button
             theme="light_default_primary"
-            className="mt-9 text-base hover:bg-primary-hover font-semibold lg:mt-8 px-9 py-3 text-[20px] "
+            className="mt-9 text-base hover:bg-primary-hover font-semibold lg:mt-8 px-9 py-3 text-[20px] rounded-4xl"
             width="auto"
             height="auto"
             radius="9999px"
@@ -39,8 +39,8 @@ const HeroSection = () => {
           className="mt-1 w-full max-w-350 px-11 grid grid-cols-1 min-[1024px]:grid-cols-2 min-[1250px]:grid-cols-3 min-[1353px]:grid-cols-5
 
     gap-10
-    justify-items-center items-end" >
-
+    justify-items-center items-end"
+        >
           <HeroImage
             src="/images/HeroLeftImage.jpg"
             className=" h-[369px] w-[277px]  hidden
@@ -48,7 +48,9 @@ const HeroSection = () => {
           />
 
           <HeroInfo className="order-first bg-landing-hero-bg-info lg:order-none">
-            <span dir="ltr" className="text-3xl font-bold font-sans">+1000</span>
+            <span dir="ltr" className="text-3xl font-bold font-sans">
+              +1000
+            </span>
             <p className="mt-5 text-lg font-extrabold leading-7">
               دانشجوی فعال و شاغل
               <br />
@@ -58,10 +60,13 @@ const HeroSection = () => {
 
           <HeroImage
             src="/images/HeroCenterImage.png"
-            className="hidden h-[175px] w-[262px] min-[1250px]:block"/>
+            className="hidden h-[175px] w-[262px] min-[1250px]:block"
+          />
 
           <HeroInfo className="bg-[#dedede]">
-            <span dir="ltr" className="text-3xl font-bold font-sans">+20</span>
+            <span dir="ltr" className="text-3xl font-bold font-sans">
+              +20
+            </span>
             <p className="mt-5 text-lg font-extrabold leading-7">
               سال سابقه آموزش
               <br />
