@@ -9,18 +9,18 @@ export default function SectionHeader({ title, description,img=true }) {
 
         {img && <><img
           src="../../../../public/images/line-light.svg"
-          className="w-44.25 h-6.75 absolute -bottom-4 lg:-bottom-2 -right-15 lg:right-0 block dark:hidden "
+          className="w-44.25 h-6.75 absolute -bottom-4 lg:-bottom-2 -right-15 lg:right-0  block dark:hidden max-[378px]:hidden! "
         />
          <img
        src="../../../../public/images/line-light.svg"
-          className="w-44.25 h-6.75 absolute -bottom-4 lg:-bottom-2 -right-15 lg:right-0 block dark:hidden "
+          className="w-44.25 h-6.75 absolute -bottom-4 lg:-bottom-2 -right-15 lg:right-0  block dark:hidden max-[378px]:hidden! "
          /></>
         }
 
       </div>
 
       {description && (
-        <p className="mt-5 text-SectionHeader-caption font-normal leading-7 text-sm sm:text-base">
+        <p className="mt-5  text-SectionHeader-caption font-normal leading-7 text-sm sm:text-base">
           {description}
         </p>
       )}

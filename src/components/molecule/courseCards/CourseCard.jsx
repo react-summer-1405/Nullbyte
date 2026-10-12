@@ -1,9 +1,10 @@
 import Button from "../../atom/button/Button";
+
 const CourseCard = ({ variant = "default" }) => {
   const isFeatured = variant === "featured";
   return (
-    <div className="w-full max-w-271.5 h-90 flex justify-between">
-      <div className="h-75 w-100">
+    <div className="w-full  max-w-271.5 h-75 flex justify-between">
+      <div className="h-75 w-100 max-[950px]:hidden">
         <img
           src="../../../../public/images/CourseImage1.png"
           className="h-full w-full px-7 py-[22.5px]"
@@ -11,16 +12,16 @@ const CourseCard = ({ variant = "default" }) => {
       </div>
 
       <div className="w-[671px] h-auto relative text-landing-title-text-heading">
-        <h3 className="text-lg font-bold  leading-28 ">آموزش جامع Node.js</h3>
+        <h3 className="max-[378px]:hidden text-lg font-bold  leading-28 text-right ">آموزش جامع Node.js</h3>
 
-        <p className="w-fill text-sm font-bold">
+        <p className="max-[378px]:mt-26 w-fill text-sm font-bold">
           Node.js یک پلتفرم قدرتمند برای توسعهٔ برنامههای سرور با استفاده از
           جاوااسکریپت است. با استفاده از Node.js، میتوانید اپلیکیشنهای سریع و
           مقیاسپذیر بسازید. یادگیری آن آسان است، بهخصوص اگر با جاوااسکریپت آشنا
           باشید.
         </p>
 
-        <div className=" mt-4 flex gap-4 ">
+        <div className="max-[425px]:hidden mt-4 flex gap-4 ">
           <div className="relative flex">
             <div className="relative rounded-4xl bg-danger-neutral-light  text-base px-[34px] py-2 font-bold text-danger-primary-stroke">
               <span className="line-through"> 40.000تومان</span>
@@ -30,14 +31,14 @@ const CourseCard = ({ variant = "default" }) => {
             </div>
           </div>
 
-          <div className="rounded-4xl bg-success-neutral-light text-base px-4 mr-4 py-2 font-bold text-success-primary-strong">
+          <div className=" rounded-4xl bg-success-neutral-light text-base px-4 mr-4 py-2 font-bold text-success-primary-strong">
             <span> 40.000تومان</span>
           </div>
         </div>
 
         <Button
           theme="light_default_primary"
-          className="!mx-0 !mb-0 mt-2 absolute left-0 text-base rounded-4xl hover:bg-primary-hover font-semibold lg:mt-4 px-5 py-3 text-md"
+          className="!mx-0 !mb-0 mt-2 max-[505px]:hidden absolute left-0 text-base rounded-4xl hover:bg-primary-hover font-semibold lg:mt-4 px-5 py-3 text-md"
         >
           <svg
             width="22"
@@ -78,6 +79,8 @@ const CourseCard = ({ variant = "default" }) => {
           </svg>
           شروع یاد گیری
         </Button>
+
+
       </div>
     </div>
   );
