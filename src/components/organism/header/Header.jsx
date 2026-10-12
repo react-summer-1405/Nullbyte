@@ -13,6 +13,9 @@ const Header = () => {
     setIsDark(document.documentElement.classList.contains("dark"));
   };
 
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+
   const navItems = [
     { label: "خانه", to: "/" },
     { label: "دوره‌ها", to: "/" },
@@ -23,7 +26,7 @@ const Header = () => {
   ];
 
   return (
-    <div className="@container px-[3vw] pt-[2vw]">
+    <div className="@container relative  px-[3vw] pt-[2vw]">
     <header
       dir="rtl"
       style={{ backgroundColor: "var(--header-background)" }}
@@ -52,7 +55,7 @@ const Header = () => {
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center  ">
+        <div className="flex shrink-0 items-center gap-[10px] m-5">
           
           <button
             type="button"
@@ -82,9 +85,10 @@ const Header = () => {
                 </Button>
             </Link>
           <button
+            onClick={() => setIsMenuOpen((prev) => !prev)}
             type="button"
             aria-label="منو"
-            className="flex h-8 w-8 shrink-0 items-center justify-center @[800px]:hidden m-5"
+            className="flex h-8 w-8 shrink-0 items-center justify-center @[800px]:hidden "
             >
             <img
                 src={isDark ? "/menu-dark-icon.svg" : "/menu-light-icon.svg"}
@@ -95,6 +99,57 @@ const Header = () => {
         </div>
       </div>
     </header>
+    {isMenuOpen && (
+    <div className="absolute bg-header-background left-[3vw] right-[3vw] top-[calc(3vw+80px)] z-[100] flex flex-col gap-6 rounded-t-[28px]  p-6 shadow-xl @[800px]:hidden">
+
+    <Link to="/" >
+      <div className="flex items-center justify-between" dir="rtl">
+        <div className="font-[400] text-[20px] text-header-menu-text ">خانه</div>
+        <div className="font-[400] text-[16px] text-header-menu-text-secondary">صفحه اصلی</div>
+      </div>
+    </Link>
+
+    <Link to="/" >
+      <div className="flex items-center justify-between" dir="rtl">
+        <div className="font-[400] text-[20px] text-header-menu-text ">دوره‌ها</div>
+        <div className="font-[400] text-[16px] text-header-menu-text-secondary">دوره‌های ما</div>
+      </div>
+    </Link>
+
+    <Link to="/" >
+      <div className="flex items-center justify-between" dir="rtl">
+        <div className="font-[400] text-[20px] text-header-menu-text ">اساتید</div>
+        <div className="font-[400] text-[16px] text-header-menu-text-secondary">اساتید برتر ما</div>
+      </div>
+    </Link>
+
+    <Link to="/" >
+      <div className="flex items-center justify-between" dir="rtl">
+        <div className="font-[400] text-[20px] text-header-menu-text ">اخبار و مقالات</div>
+        <div className="font-[400] text-[16px] text-header-menu-text-secondary">اخبار و مقالات</div>
+      </div>
+    </Link>
+
+    <Link to="/" >
+      <div className="flex items-center justify-between" dir="rtl">
+        <div className="font-[400] text-[20px] text-header-menu-text ">ارتباط با ما</div>
+        <div className="font-[400] text-[16px] text-header-menu-text-secondary">با ما در ارتباط باشید</div>
+      </div>
+    </Link>
+
+    <div className="h-px w-full bg-gray-300"></div>
+
+    <div className="flex items-center justify-center gap-3">
+     
+      <img
+        src="/headerLogo.png"
+        alt="لوگو"
+        className="h-[40px] w-[198px] "
+      />
+    </div>
+
+  </div>
+  )}
     </div>
   );
 };

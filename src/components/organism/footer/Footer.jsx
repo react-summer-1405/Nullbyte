@@ -19,15 +19,13 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { name: "LinkedIn", src: "/public/linkedin-icon.png", to: "/" },
-    { name: "WhatsApp", src: "/public/whatsapp-icon.png", to: "/" },
-    { name: "Facebook", src: "/public/facebook-icon.png", to: "/" },
-    { name: "Twitter", src: "/public/twitter-icon.png", to: "/" },
-    { name: "Instagram", src: "/public/instagram-icon.png", to: "/" },
+    { name: "LinkedIn", src: "/linkedin-icon.png", to: "/" },
+    { name: "WhatsApp", src: "/whatsapp-icon.png", to: "/" },
+    { name: "Facebook", src: "/facebook-icon.png", to: "/" },
+    { name: "Twitter", src: "/twitter-icon.png", to: "/" },
+    { name: "Instagram", src: "/instagram-icon.png", to: "/" },
     
     
-
-
   ];
 
   const scrollToTop = () => {
@@ -37,27 +35,28 @@ const Footer = () => {
   return (
     <footer 
      dir="rtl" 
-     className="@container px-[3vw] pt-[2vw] pb-4 "
-    >
+     className="@container  pt-[2vw] pb-4 "
+    >  
       <div
-       className="relative rounded-2xl bg-footer-background text-footer-text shadow-card flex  flex-col items-center justify-center ">
-        <button
+       className="relative min-w-[350px] rounded-[50px]  text-footer-text shadow-card flex  flex-col items-center justify-center">
+          <div className="absolute inset-y-0 left-0 w-[235px] bg-[url('/footer-light-bg-1.png')] dark:bg-[url('/footer-dark-bg-1.png')] bg-no-repeat bg-left-top z-0  rounded-[40px] rounded-t-none" />
+          <div className="absolute inset-y-0 left-[230px] right-0 bg-[url('/footer-light-bg-2.png')] dark:bg-[url('/footer-dark-bg-2.png')] bg-no-repeat bg-cover z-0  rounded-[40px] rounded-l-none"/>
+          <div className="absolute bottom-0 left-0 w-full h-[350px] bg-footer-background bg-no-repeat bg-bottom bg-cover z-0  rounded-[40px] "/>
+          <button
           type="button"
           onClick={scrollToTop}
-          className="absolute -top-2 left-[7.3%] flex h-[84px] w-[88px] items-center justify-center rounded-2xl bg-primary-default shadow-lg transition-opacity hover:bg-primary-hover"
+          className="absolute -top-2 left-[105px] flex h-[84px] w-[88px] items-center justify-center rounded-2xl bg-primary-default shadow-lg transition-opacity hover:bg-primary-hover z-25"
         >
           <img
-            src="/public/arrow-up.png"
+            src="/arrow-up.png"
             alt=""
             className="h-8 w-6"
           />
         </button>
 
-        <div  className="flex flex-row flex-wrap  gap-5 px-4 pb-8 pt-13 lg:gap-5">
+        <div  className="  flex flex-row flex-wrap  justify-center gap-5 px-10 pb-8 pt-13 lg:gap-5 z-20 " >
 
-
-
-          <div className=" w-full flex-col items-start lg:w-[283px] lg:shrink-0">
+          <div className="  flex-col items-start lg:w-[263px] lg:shrink-0 pt-13  ">
             <img
               src="/headerLogo.png"
               alt="آکادمی کد نویس سبق"
@@ -68,7 +67,7 @@ const Footer = () => {
             </p>
           </div>
 
-          <div className="flex flex-col items-start max-[900px]:hidden">
+          <div className="flex flex-col items-start max-[1000px]:hidden">
             <h2 className="mb-3 text-lg font-bold text-footer-text">
               لینک‌های مفید
             </h2>
@@ -89,7 +88,7 @@ const Footer = () => {
           </div>
 
 
-          <div className="flex flex-col items-start max-[800px]:hidden">
+          <div className="flex flex-col items-start max-[900px]:hidden">
             <h2 className=" mb-3 text-lg font-bold text-footer-text">
               شرکت ما
             </h2>
@@ -110,21 +109,21 @@ const Footer = () => {
           </div>
 
 
-          <div className="w-[210px] flex flex-col items-start ">
+          <div className="  flex flex-col items-start ">
             <h2 className="mb-3 text-lg font-bold text-footer-text">
               در تماس باشید
             </h2>
             <div className="mb-3  w-[30px] h-[4px] bg-[#0cbde2] rounded-[2px]"></div>
 
-            <p className="max-w-xs text-sm leading-7 text-footer-text-list">
+            <p className="lg:w-[243px] sm:w-[0px] text-sm leading-7 text-footer-text-list">
              هنگامی که یک چاپگر ناشناس گرفت
             نوع گالی و درهم 
             </p>
           </div>
 
-            <div className="w-[111px] flex flex-col items-center justify-center ">
+            <div className="w-[161px] h-[161px] flex items-center justify-center  lg:pt-[100px] sm:pt-[50px] ">
             <img
-              src="/public/samandehi.png"
+              src="/samandehi.png"
               alt=""
               className="mb-6 h-[111px] w-[111px] object-contain"
             />
@@ -134,25 +133,25 @@ const Footer = () => {
 
         </div>
 
-        <div className="w-fit h-fit bg-footer-copyright-background gap-[100px]  mb-10 flex flex-col items-center justify-between  rounded-xl bg-footer-bar px-4 py-3 sm:mx-8 sm:flex-row">
-            <div className="hidden flex justify-center items-center gap-3 @[700px]:flex" >
+        <div className="w-auto bg-footer-copyright-background lg:gap-[300px] sm:gap-[50px]   mb-10 flex flex-col items-center justify-between  rounded-xl bg-footer-bar px-4 py-3 sm:mx-8 sm:flex-row z-20 ">
+            <div className="hidden w-[100%]  flex justify-center items-center gap-3 @[700px]:flex " >
               <img
-                src="/public/copyright.svg"
+                src="/copyright.svg"
                 alt=""
                 className=" h-6 w-6 "
               />
-              <p className=" text-center text-xs text-footer-copyright-text ">
+              <p className="w-[100%] text-center text-xs text-footer-copyright-text ">
                  تمام حقوق مادی و معنوی این طراحی متعلق به امیر محمد خیرآبادی می‌باشد
               </p>  
             </div>
             
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 ">
             {socialLinks.map((social) => (
               <a
                 key={social.name}
                 href={social.to}
                 aria-label={social.name}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-footer-social transition-opacity hover:opacity-70"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-footer-social transition-opacity hover:opacity-70 "
               >
                 <img
                   src={social.src}

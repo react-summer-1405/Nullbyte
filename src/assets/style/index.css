@@ -107,6 +107,8 @@ body {
   --header-icon:#272727;
   --header-text-color:#272727;
 
+  --header-menu-text:#272727;
+  --header-menu-text-secondary:#909090;
 
 
 
@@ -279,8 +281,8 @@ body {
   --header-icon:#FFFFFF;
   --header-text-color:#FFFFFF;
 
-
-
+  --header-menu-text:#FFFFFF;
+  --header-menu-text-secondary:#909090;
 
 
   --footer-background:#2E2E2E;
@@ -351,7 +353,10 @@ body {
 }
 
 @theme inline {
+  --color-header-background: var(--header-background); 
   --color-header-text: var(--header-text-color); 
+  --color-header-menu-text:var(--header-menu-text);
+  --color-header-menu-text-secondary:var(--header-menu-text-secondary);
   --color-footer-text: var(--footer-text-h4); 
   --color-footer-text-list: var(--footer-text-list-color);
   --color-footer-background: var(--footer-background); 
@@ -384,3 +389,4 @@ body {
   --color-neutral-disabled-bg: var(--default-neutral-disabled-bg);
   --shadow-card: var(--shadow-card);
 }
+@custom-variant dark (&:where(.dark, .dark *));
