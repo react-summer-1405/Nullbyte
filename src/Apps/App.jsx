@@ -2,7 +2,8 @@ import HeroSection from "../components/organism/landing/hero/HeroSection";
 import "../assets/style/font.css";
 import "../assets/style/index.css";
 import Header from "../components/organism/header/Header";
-import NewCoursesSection from "../components/organism/landing/NewCourses/NewCoursesSection"
+import Footer from "../components/organism/footer/Footer";
+import NewCoursesSection from "../components/organism/landing/NewCourses/NewCoursesSection";
 import TeachersSection from "../components/organism/landing/Teachers/TeachersSection";
 
 function App() {
@@ -12,6 +13,7 @@ function App() {
       <HeroSection />
       <NewCoursesSection />
       <TeachersSection />
+      <Footer />
     </div>
   );
 }
