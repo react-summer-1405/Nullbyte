@@ -75,7 +75,7 @@ useEffect(() => {
             ? isHeaderDown
               ? "translate-y-[900px] opacity-0 pointer-events-none"
               : "translate-y-0 opacity-0 pointer-events-none"
-            : "translate-y-0 opacity-100 transition-transform duration-500 ease-out"
+            : "translate-y-0 opacity-100 transition-transform duration-1000 ease-out"
         }`}
       >
         <div className="mx-auto flex w-full max-w-350 items-center justify-between">
