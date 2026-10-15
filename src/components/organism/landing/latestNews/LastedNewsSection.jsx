@@ -5,8 +5,8 @@ import SectionHeader from "../SectionHeader";
 
 export default function LastedNewsSection() {
   return (
-    <section className="w-full h-full bg-background-default pt-10 sm:pt-22 lg:pt-24 ">
-      <div className="mx-auto mt-24 flex w-full max-w-328 flex-col items-center justify-center bg-background-default ">
+    <section className="w-full h-full bg-background-default  pt-10  ">
+      <div className="mx-auto mt-10 flex w-full max-w-328 flex-col items-center justify-center bg-background-default ">
         <div className="mx-auto w-full max-w-141  px-6">
           <SectionHeader
             title=" جدید ترین اخبار "

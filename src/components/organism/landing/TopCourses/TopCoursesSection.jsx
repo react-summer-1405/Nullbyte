@@ -10,7 +10,7 @@ export default function LastedNewsSection() {
     dark:bg-[url('../../../../../public/Union-dark.svg')] 
     pt-10 sm:pt-22 lg:pt-24 pb-10 bg-cover bg-center  
     ">
-      <div className="mx-auto mt-50 flex w-full max-w-328 flex-col items-center justify-center  ">
+      <div className="mx-auto mt-30 flex w-full max-w-328 flex-col items-center justify-center  ">
         <div className="mx-auto w-full max-w-141  px-6">
           <SectionHeader
             title=" برترین دوره ها"
@@ -32,7 +32,7 @@ export default function LastedNewsSection() {
             />
           ))}
         </div>
-        <div className="ml-[50%] mt-30 ">
+        <div className="ml-[50%] mt-10 ">
           <Button
           theme="light_default_primary"
           className="!mx-0 !mb-40  text-base rounded-4xl hover:bg-primary-hover font-semibold  px-4 py-4 text-md"
