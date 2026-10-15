@@ -1,22 +1,26 @@
 
 function TeacherCard() {
   return (
-    <div className=" w-20% ">
+    <div className="group w-[230px]">
+      <div className="flex  items-end overflow-hidden w-[100%] h-[300px] 
+      bg-[url('../../../../public/Subtract.png')] bg-bottom bg-size-[230px_200px] 
+      bg-no-repeat rounded-[40px] transition-all duration-1000 
+      group-hover:bg-size-[230px_190px] ">
       <img
         src="../../../../public/images/teacherCardImg.png"
         alt="استاد"
-        className="w-full  object-cover"
+        className="w-full object-cover transition-transform duration-1000 group-hover:scale-110 "
       />
-
-      <h3 className="mt-5 text-2xl font-bold">
+      </div>
+      <h3 className="mt-5 text-2xl text-text-h1 font-bold">
         دکتر بحرالعلوم
       </h3>
 
-      <p className="mt-2 text-lg ">
+      <p className="mt-2 text-text-h1 text-lg ">
         طراحی وب سایت
       </p>
 
-      <p className=" text-lg " >
+      <p className=" text-lg text-text-h1 " >
         تعداد دوره ها : 3 دوره
       </p>
     </div>

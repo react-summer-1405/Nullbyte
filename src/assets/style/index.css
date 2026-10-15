@@ -516,10 +516,9 @@ body {
   --color-footer-background: var(--footer-background);
   --color-footer-copyright-background: var(--footer-copyright-background);
   --color-footer-copyright-text: var(--footer-copyright-text);
-
-  --color-header-text: var(--header-text-color);
+  --color-text-h1: var(--text);
   --color-text-form: var(--text-form);
-
+  --color-footer-text-h4: var(--footer-text-h4-color);
   --color-layout-background: var(--layout-background);
   --color-background-carts: var(--background-carts);
 
