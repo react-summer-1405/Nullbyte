@@ -1,10 +1,8 @@
 
 function TopCoursesCard({
-  title,
-  description,
+
   image,
-  views,
-  lessons,
+
 }) {
   return (
     <div className=" relative group flex flex-col justify-start items-center w-[355px] h-[351px]  ">

@@ -8,6 +8,7 @@ import NewCoursesSection from "../components/organism/landing/NewCourses/NewCour
 import TeachersSection from "../components/organism/landing/Teachers/TeachersSection";
 import LastedNewsSection from "../components/organism/landing/latestNews/LastedNewsSection";
 import TopCoursesSection from "../components/organism/landing/TopCourses/TopCoursesSection";
+import YourRoadmap from "../components/organism/landing/yourRoadmap/YourRoadmap";
 
 function App() {
   return (
@@ -20,8 +21,10 @@ function App() {
               <HeroSection />
               <NewCoursesSection />
               <TeachersSection />
+              <YourRoadmap />
+              <TopCoursesSection />  
               <LastedNewsSection />  
-              <TopCoursesSection />            
+                        
             </>
           }
         />
