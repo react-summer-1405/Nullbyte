@@ -21,14 +21,17 @@ export default function LastedNewsSection() {
 
         <div className="w-[95%] mt-12 grid grid-cols-1 gap-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 justify-items-center">
           
-          {TopCoursesData.map((news) => (
+          {TopCoursesData.map((courses) => (
             <TopCoursesCard
-              key={news.id}
-              title={news.title}
-              description={news.description}
-              image={news.image}
-              views={news.views}
-              lessons={news.lessons}
+              key={courses.id}
+              percentage={courses.percentage}
+              title={courses.title}
+              status={courses.status}
+              teacher={courses.teacher}
+              image={courses.image}
+              views={courses.views}
+              price={courses.price}
+              newPrice={courses.newPrice}
             />
           ))}
         </div>

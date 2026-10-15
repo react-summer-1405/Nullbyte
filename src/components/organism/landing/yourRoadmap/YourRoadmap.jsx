@@ -11,7 +11,6 @@ export default function YourRoadmap() {
             img={true}
           ></SectionHeader>
         </div>
-
         <div className="hidden min-[700px]:flex w-[90%] h-[300px] bg-[url('../../../../../public/YourRoadmap2.png')] 
           bg-contain bg-no-repeat mt-12  justify-items-center ">
         </div>
