@@ -31,7 +31,7 @@ const Footer = () => {
   };
 
   return (
-    <footer dir="rtl" className="@container  pt-[2vw] pb-4 ">
+    <footer dir="rtl" className="@container pt-[2vw] pb-4 mt-[50px]">
       <div className="relative min-w-[350px] rounded-[50px]  text-footer-text shadow-card flex  flex-col items-center justify-center">
         <div className="absolute inset-y-0 left-0 w-[235px] bg-[url('/footer-light-bg-1.png')] dark:bg-[url('/footer-dark-bg-1.png')] bg-no-repeat bg-left-top z-0  rounded-[40px] rounded-t-none" />
         <div className="absolute inset-y-0 left-[230px] right-0 bg-[url('/footer-light-bg-2.png')] dark:bg-[url('/footer-dark-bg-2.png')] bg-no-repeat bg-cover z-0  rounded-[40px] rounded-l-none" />
@@ -44,8 +44,8 @@ const Footer = () => {
           <img src="/arrow-up.png" alt="" className="h-8 w-6" />
         </button>
 
-        <div className="  flex flex-row flex-wrap  justify-center gap-5 px-10 pb-8 pt-13 lg:gap-5 z-20 ">
-          <div className="  flex-col items-start lg:w-[263px] lg:shrink-0 pt-13  ">
+        <div className="  flex flex-row flex-wrap  justify-center gap-5 px-10 pb-8 pt-13 lg:gap-5 z-20 mt-[60px] ">
+          <div className="  flex-col items-start lg:w-[263px] lg:shrink-0 ">
             <img
               src="/headerLogo.png"
               alt="آکادمی کد نویس سبق"
@@ -108,7 +108,7 @@ const Footer = () => {
             </h2>
             <div className="mb-3  w-[30px] h-[4px] bg-[#0cbde2] rounded-[2px]"></div>
 
-            <p className="lg:w-[243px] sm:w-[0px] text-sm leading-7 text-footer-text-list">
+            <p className="w-[230px] text-sm leading-7 text-footer-text-list">
               هنگامی که یک چاپگر ناشناس گرفت نوع گالی و درهم
             </p>
           </div>

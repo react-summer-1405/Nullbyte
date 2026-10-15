@@ -7,15 +7,21 @@ export default function SectionHeader({ title, description,img=true }) {
           {title}
         </h2>
 
-        {img && <><img
-          src="../../../../public/images/line-light.svg"
-          className="w-44.25 h-6.75 absolute -bottom-4 lg:-bottom-2 -right-15 lg:right-0  block dark:hidden max-[378px]:hidden! "
-        />
-         <img
-       src="../../../../public/images/line-light.svg"
-          className="w-44.25 h-6.75 absolute -bottom-4 lg:-bottom-2 -right-15 lg:right-0  block dark:hidden max-[378px]:hidden! "
-         /></>
-        }
+        {img && (
+          <>
+            <img
+              src="/images/line-light.svg"
+              alt=""
+              className="absolute -bottom-4 -right-15 block h-6.75 w-44.25 dark:hidden lg:-bottom-2 lg:right-0 max-[378px]:hidden!"
+            />
+
+            <img
+              src="/images/line-dark.svg"
+              alt=""
+              className="absolute -bottom-4 -right-15 hidden h-6.75 w-44.25 dark:block lg:-bottom-2 lg:right-0 max-[378px]:hidden!"
+            />
+          </>
+        )}
 
       </div>
 
