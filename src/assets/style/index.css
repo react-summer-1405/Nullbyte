@@ -47,6 +47,11 @@ body {
   --default-neutral-disabled-bg: #f4f4f4;
   --default-neutral-stroke: #a6a6a6;
 
+  --default-neutral-courses: #DDDDDD;
+  --default-price-courses: #FF6262;
+  --default-new-price-courses: #38FB00;
+
+
   --default-text-default: #0cbde2;
   --default-text-hover: #0bacce;
   --default-text-focus: #0986a0;
@@ -99,7 +104,7 @@ body {
   --success-icon-white: #ffffff;
   --success-icon-green: #7afc54;
 
-  --text-white: #ffffff;
+  --text: #272727;
   --text-form: #272727;
   --form-text-neutral: #a6a6a6;
 
@@ -121,7 +126,7 @@ body {
 
 
   --layout-background:#FFFFFF;
-
+  --background-carts:#FFFFFF;
 
 
   --header-menu-text: #272727;
@@ -238,6 +243,8 @@ body {
   --landing-title-text-heading: #272727;
   --landing-title-text-caption: #a6a6a6;
   --landing-title-line: #0cbde2;
+
+
 }
 
 .dark {
@@ -265,6 +272,10 @@ body {
   --default-neutral-focus-stroke: #054f5f;
   --default-neutral-disabled: #4d4d61;
   --default-neutral-disabled-stroke: #5cd3ec;
+
+  --default-neutral-courses: #3C3C3C;
+  --default-price-courses: #FF1515;
+  --default-new-price-courses: #28B200;
 
   --default-text-white: #ffffff;
   --default-text-default: #07687c;
@@ -331,7 +342,8 @@ body {
   --success-icon-white: #ffffff;
   --success-icon-green: #28b200;
 
-  --text-white: #ffffff;
+  --text: #FFFFFF;
+  --text-form: #FFFFFF;
 
   --header-background: #2e2e2e;
   --header-icon-btn: #3c3c3c;
@@ -343,6 +355,7 @@ body {
 
 
   --layout-background:#212121;
+  --background-carts:#2E2E2E;
 
 
 
@@ -505,15 +518,21 @@ body {
   --color-footer-copyright-text: var(--footer-copyright-text);
 
   --color-header-text: var(--header-text-color);
+  --color-text-form: var(--text-form);
 
   --color-layout-background: var(--layout-background);
-
+  --color-background-carts: var(--background-carts);
 
   --color-green-primary: var(--green-primary);
   --color-primary-default: var(--default-primary-default);
   --color-outlined-default: var(--default-outlined-default);
   --color-default-black: var(--default-black);
   --color-default-light: var(--default-light);
+
+  --color-new-price-courses: var(--default-new-price-courses);
+  --color-price-courses: var(--default-price-courses);
+  --color-neutral-courses: var(--default-neutral-courses);
+  --color-neutral-default: var(--default-neutral-default);
   --button-border-sm: var(--button-border-sm);
   --color-background-default: var(--background-default);
   --color-light-gray: var(--light-gray);
@@ -601,5 +620,59 @@ body {
     width: 25px !important;
     /* height: 15px; */
     border-radius: 40px !important  ;
+  }
+}
+
+
+
+
+
+::view-transition-group(root) {
+  animation-duration: 1000ms;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.dark::view-transition-new(root) {
+  z-index: 2;
+  clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  animation: theme-reveal 1000ms ease-in-out forwards;
+}
+
+html.dark::view-transition-old(root) {
+  z-index: 1;
+}
+
+html:not(.dark)::view-transition-old(root) {
+  z-index: 2;
+  clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  animation: theme-hide 1000ms ease-in-out forwards;
+}
+
+html:not(.dark)::view-transition-new(root) {
+  z-index: 1;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+
+  to {
+    clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  }
+}
+
+@keyframes theme-hide {
+  from {
+    clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  }
+
+  to {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
   }
 }

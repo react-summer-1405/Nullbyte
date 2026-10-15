@@ -1,0 +1,73 @@
+
+function TopCoursesCard({
+  title,
+  description,
+  image,
+  views,
+  lessons,
+}) {
+  return (
+    <div className=" relative group flex flex-col justify-start items-center w-[355px] h-[351px]  ">
+
+        <div className="absolute flex flex-col justify-center items-center w-[60px] h-[60px] 
+          bg-[url('../../../../public/star-off.svg')] bg-cover -top-7 left-0
+          transition-transform duration-600 group-hover:-rotate-26
+          ">
+          <p className="font-bold text-[14px] text-[#ffffff]">20%</p>
+          <p className="font-bold text-[14px] text-[#ffffff]">تخفیف</p>
+        </div>
+
+        <div 
+          className=" w-[320px] h-[180px] bg-cover bg-center   
+          rounded-3xl overflow-hidden shadow-2xl
+          flex flex-col justify-end items-start p-5
+          transition-all duration-1000 ease-in-out"
+          style={{ backgroundImage: `url(${image})` }}
+        >
+        
+        </div>
+        <div className="absolute top-25 flex flex-col gap-[14px] p-[12px] pb-[16px] pt-[16px] w-[280px] h-[170px] 
+          bg-background-carts shadow-[0px_50px_100px_0px_#48484880] rounded-[16px] 
+          transition-transform duration-600 group-hover:translate-y-[45px]
+          ">
+
+          <div className="flex flex-col gap-[20px] w-full p-[5px] "> 
+            <div className="flex w-full h-[32px] justify-between ">
+              <p className="font-bold text-[18px] text-text-form">آموزش Node.js</p>
+              <p className="flex justify-center w-[105px] h-[24px] text-[#272727] font-bold text-[14px]  bg-warning-neutral rounded-[8px] rounded-t-none"> درحال برگزاری</p>
+            </div>
+
+            <div className="flex justify-between w-full h-[32px] ">
+              <div className=" flex items-center w-auto h-[32px] gap-[2px] ">
+                <img className="w-[14px] h-[14px]" src="../../../../public/star.png"/>
+                <img className="w-[14px] h-[14px]" src="../../../../public/star.png"/>
+                <img className="w-[14px] h-[14px]" src="../../../../public/star.png"/>
+                <img className="w-[14px] h-[14px]" src="../../../../public/star.png"/>
+                <img className="w-[14px] h-[14px]" src="../../../../public/star.png"/>
+              </div>
+              <div className="flex  items-center bg-[#0cbde2] w-[108px] h-[32px] gap-[6px] p-[4px] rounded-[8px] ">
+                <img className="w-[24px] h-[24px]" src="../../../../public/teaching.svg"/>
+                <p className="font-bold text-[12px] text-[#272727]">دکتر بحرالعلوl</p>
+              </div>
+            </div>
+
+          </div>
+          
+          <div className="flex justify-between w-full h-[32px]  ">
+            <div className="flex  items-center justify-center bg-neutral-courses w-[60px] h-[32px] gap-[6px] p-[4px] pl-[8px] pr-[8px] rounded-[8px] " >
+              <img className="w-[24px] h-[24px]" src="../../../../public/student-card.svg"/>
+              <p className="font-bold text-[12px] text-[#0cbde2]">22 </p>
+            </div>
+            <div className="relative flex justify-end items-center gap-[12px] w-auto h-[32px]  ">
+              <p className="font-bold text-[12px] text-price-courses">400.000 تومان</p>
+              <p className="font-bold text-[12px] text-new-price-courses">400.000 تومان</p>
+              <span className="absolute right-0 top-1/2 h-[1px] w-[70px] rotate-[-12deg] bg-price-courses"></span>
+            </div>
+          </div>
+        </div>
+
+    </div>
+  );
+}
+
+export default TopCoursesCard;

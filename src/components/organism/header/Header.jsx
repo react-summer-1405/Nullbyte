@@ -8,14 +8,41 @@ const Header = () => {
     document.documentElement.classList.contains("dark"),
   );
 
-  const toggleTheme = () => {
-    document.documentElement.classList.toggle("dark");
-    setIsDark(document.documentElement.classList.contains("dark"));
+
+const toggleTheme = () => {
+  const root = document.documentElement;
+
+  const changeTheme = () => {
+    root.classList.toggle("dark");
+    setIsDark(root.classList.contains("dark"));
   };
 
+  if (!document.startViewTransition) {
+    changeTheme();
+    return;
+  }
+
+  const button = themeButtonRef.current;
+  if (!button) {
+    changeTheme();
+    return;
+  }
+
+  const rect = button.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+
+  root.style.setProperty("--theme-x", `${x}px`);
+  root.style.setProperty("--theme-y", `${y}px`);
+
+  document.startViewTransition(() => {
+    changeTheme();
+  });
+};
   const [activeItem, setActiveItem] = useState(0);
 
   const navRef = useRef(null);
+  const themeButtonRef = useRef(null);
   const itemRefs = useRef([]);
 
   const [indicator, setIndicator] = useState({
@@ -156,6 +183,7 @@ useEffect(() => {
 
           <div className="flex shrink-0 items-center justify-between px-[20px]">
             <button
+              ref={themeButtonRef}
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? "فعال کردن تم روشن" : "فعال کردن تم تاریک"}

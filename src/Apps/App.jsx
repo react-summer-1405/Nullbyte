@@ -7,6 +7,7 @@ import MainLayout from "../layouts/MainLayout";
 import NewCoursesSection from "../components/organism/landing/NewCourses/NewCoursesSection";
 import TeachersSection from "../components/organism/landing/Teachers/TeachersSection";
 import LastedNewsSection from "../components/organism/landing/latestNews/LastedNewsSection";
+import TopCoursesSection from "../components/organism/landing/TopCourses/TopCoursesSection";
 
 function App() {
   return (
@@ -19,7 +20,8 @@ function App() {
               <HeroSection />
               <NewCoursesSection />
               <TeachersSection />
-              <LastedNewsSection />             
+              <LastedNewsSection />  
+              <TopCoursesSection />            
             </>
           }
         />
