@@ -2,6 +2,8 @@
 import CategoryButton from "../../../molecule/popularButton/PopularButton";
 import SectionHeader from "../SectionHeader";
 
+
+
 export default function PopularCategories() {
   return (
     <section
