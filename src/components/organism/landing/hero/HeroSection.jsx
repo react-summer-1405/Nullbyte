@@ -43,7 +43,7 @@ const HeroSection = () => {
         >
           <HeroImage
             src="/images/HeroLeftImage.jpg"
-            className=" h-[369px] w-[277px]  hidden
+            className=" h-[369px] w-[250px]  hidden
       min-[1353px]:block"
           />
 
@@ -60,7 +60,7 @@ const HeroSection = () => {
 
           <HeroImage
             src="/images/HeroCenterImage.png"
-            className="hidden h-[175px] w-[262px] min-[1250px]:block"
+            className="hidden h-[175px] w-[250px] min-[1250px]:block min-[1000px]:w-[100%]"
           />
 
           <HeroInfo className="bg-[#dedede]">
@@ -76,7 +76,7 @@ const HeroSection = () => {
 
           <HeroImage
             src="/images/HeroRightImage.png"
-            className=" h-[369px] w-[277px]  hidden
+            className=" h-[369px] w-[250px]  hidden
       min-[1353px]:block"
           />
         </div>

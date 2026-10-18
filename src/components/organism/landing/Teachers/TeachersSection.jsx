@@ -5,7 +5,7 @@ import SectionHeader from "../SectionHeader";
 export default function TeachersSection() {
   return (
     <section className="w-full h-full bg-background-default px-16 pt-20 sm:pt-22 lg:pt-24">
-      <div className="mx-auto mt-24 flex w-full max-w-328 flex-col items-center bg-background-default ">
+      <div className="mx-auto mt-5 flex w-full max-w-328 flex-col items-center bg-background-default ">
         <div className="mx-auto w-full max-w-141  px-6">
           <SectionHeader
             title="اساتید برتر "

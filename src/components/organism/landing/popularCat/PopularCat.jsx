@@ -8,42 +8,87 @@ export default function PopularCategories() {
   return (
     <section
       dir="rtl"
-      className="overflow-hidden bg-white py-12 text-[#222] dark:bg-[#1e1e1e] dark:text-white"
+      className="overflow-hidden py-15 text-[#222]  dark:text-white"
     >
       <div className="mx-auto mb-20 w-full max-w-141  px-6">
                 <SectionHeader
-                  title="اساتید برتر "
+                  title="محبوب ترین دسته بندی ها"
                   description="محبوب ترین دوره های آموزشی نویسندگان متخصص ما را بررسی کنید."
                   img={true}
                 ></SectionHeader>
               </div>
 
-      <div className="relative  w-[110%] -rotate-3 ">
-        <div className="flex w-max gap-2 py-1">
-          <CategoryButton title="برنامه نویسی" icon="../../../../../public/api.png" />
+      <div className="flex gap-[10px] relative  w-[110%] -rotate-5 ">
+      <div className="flex w-max gap-2 py-1 slide-right">
           <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
-          <CategoryButton title="طراحی رابط کاربری" icon="../../../../../public/api.png" />
-          <CategoryButton title="برنامه نویسی" icon="../../../../../public/api.png" />
           <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
-          <CategoryButton title="طراحی رابط کاربری" icon="../../../../../public/api.png" />
-          <CategoryButton title="برنامه نویسی" icon="../../../../../public/api.png" />
           <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
-          <CategoryButton title="طراحی رابط کاربری" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          
+
+        </div>
+        <div className="flex w-max gap-2 py-1 slide-right">
+        <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
         </div>
       </div>
 
-      <div className="relative -right-[8%] mt-3 w-[110%] rotate-[-3deg]">
-        <div className="flex w-max gap-2 py-1">
+      <div className="flex gap-[10px] relative -right-[8%] mt-3 w-[110%] rotate-[-5deg]">
+        <div className="flex w-max gap-2 py-1 slide-left">
+        <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
           <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
-          <CategoryButton title="برنامه نویسی" icon="../../../../../public/api.png" />
-          <CategoryButton title="طراحی رابط کاربری" icon="../../../../../public/api.png" />
           <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
-          <CategoryButton title="برنامه نویسی" icon="../../../../../public/api.png" />
-          <CategoryButton title="طراحی رابط کاربری" icon="../../../../../public/api.png" />
           <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
-          <CategoryButton title="برنامه نویسی" icon="../../../../../public/api.png" />
-          <CategoryButton title="طراحی رابط کاربری" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
         </div>
+        <div className="flex w-max gap-2 py-1 slide-left">
+        <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+          <CategoryButton title="طراحی سایت" icon="../../../../../public/api.png" />
+        </div>
+        
       </div>
     </section>
   );
