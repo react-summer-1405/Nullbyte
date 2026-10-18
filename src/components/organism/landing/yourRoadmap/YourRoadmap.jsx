@@ -2,7 +2,7 @@ import SectionHeader from "../SectionHeader";
 
 export default function YourRoadmap() {
   return (
-    <section className=" pt-10 sm:pt-22 lg:pt-24 pb-10  ">
+    <section className=" pt-5 sm:pt-3 lg:pt-5 pb-10  ">
       <div className="mx-auto mt-10 flex w-full max-w-328 flex-col items-center justify-center  ">
         <div className="mx-auto w-full max-w-141  px-6 ">
           <SectionHeader
@@ -14,8 +14,8 @@ export default function YourRoadmap() {
         <div className="hidden min-[700px]:flex w-[90%] h-[300px] bg-[url('../../../../../public/YourRoadmap2.png')] 
           bg-contain bg-no-repeat mt-12  justify-items-center ">
         </div>
-        <div className="flex min-[700px]:hidden w-[200px] h-[800px] bg-[url('../../../../../public/YourRoadmap2.svg')] 
-          bg-contain bg-no-repeat mt-12  justify-items-center border ">
+        <div className="flex min-[700px]:hidden w-[240px] h-[850px] bg-[url('../../../../../public/YourRoadmap2.svg')] 
+          bg-contain bg-no-repeat mt-12  justify-items-center ml-[20px]  ">
         </div>
         <div className="hidden min-[900px]:flex w-full justify-center md:gap-[2%] lg:gap-[7%] items-center ">
 

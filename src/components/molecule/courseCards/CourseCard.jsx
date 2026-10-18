@@ -3,42 +3,46 @@ import Button from "../../atom/button/Button";
 const CourseCard = ({ variant = "default" }) => {
   const isFeatured = variant === "featured";
   return (
-    <div className="w-full  max-w-271.5 h-75 flex justify-between">
-      <div className="h-75 w-100 max-[950px]:hidden">
-        <img
-          src="../../../../public/images/CourseImage1.png"
-          className="h-full w-full px-7 py-[22.5px]"
-        />
+    <div className="w-full   h-75 mb-[40px] flex justify-center ">
+      <div className= " flex justify-center items-center h-75 min-h-[200px] min-w-[150px]  max-w-[300px] ">
+        <div className="flex justify-center items-center  min-h-[170px] min-[1220px]:h-[250px]  w-[300px]  min-w-[100px]  bg-[url('../../../../public/Minimalist-Turquoise-UI-Capsule.png')]  bg-contain bg-no-repeat  bg-size-[100%_100%] border">
+          <img
+             src="../../../../public/react-icon-cart.png"
+             className="w-[100px] h-[100px]"
+             />
+        </div>
+       
       </div>
 
       <div className="w-[671px] h-auto relative text-landing-title-text-heading">
-        <h3 className="max-[378px]:hidden text-lg font-bold  leading-28 text-right ">آموزش جامع Node.js</h3>
+        <h3 className=" min-[700px]:text-[20px] min-[600px]:text-[17px] min-[400px]:text-[15px]  font-bold  leading-28 text-right ">آموزش جامع Node.js</h3>
 
-        <p className="max-[378px]:mt-26 w-fill text-sm font-bold">
+        <p className="max-[378px]:mt-26 w-fill  min-[700px]:text-[15px] min-[600px]:text-[13px] min-[400px]:text-[10px] font-bold ">
           Node.js یک پلتفرم قدرتمند برای توسعهٔ برنامههای سرور با استفاده از
           جاوااسکریپت است. با استفاده از Node.js، میتوانید اپلیکیشنهای سریع و
           مقیاسپذیر بسازید. یادگیری آن آسان است، بهخصوص اگر با جاوااسکریپت آشنا
           باشید.
         </p>
 
-        <div className="max-[425px]:hidden mt-4 flex gap-4 ">
-          <div className="relative flex">
-            <div className="relative rounded-4xl bg-danger-neutral-light  text-base px-[34px] py-2 font-bold text-danger-primary-stroke">
+        <div className=" mt-4 flex gap-4 ">
+          <div className="relative flex max-[600px]:h-[30px] ">
+            <div className="relative rounded-4xl bg-danger-neutral-light min-[700px]:text-[15px] min-[600px]:text-[13px] min-[400px]:text-[10px] px-[30px] max-[600px]:pr-[15px]  py-[5%] font-bold text-danger-primary-stroke ">
               <span className="line-through"> 40.000تومان</span>
             </div>
-            <div className="rounded-full text-danger-primary-stroke absolute -left-4 -top-1 bg-white border border-[#054F5F] flex justify-center items-center w-[45px] h-[45px] text-xl ">
+            <div className="rounded-full text-danger-primary-stroke absolute -left-4 -top-1 bg-white border border-[#054F5F] font-bold
+              flex justify-center items-center w-[45px]  max-[600px]:w-[35px]  h-[45px] max-[600px]:h-[35px] min-[600px]:text-[18px] min-[400px]:text-[13px]">
               10%
             </div>
           </div>
 
-          <div className=" rounded-4xl bg-success-neutral-light text-base px-4 mr-4 py-2 font-bold text-success-primary-strong">
+          <div className=" rounded-4xl bg-success-neutral-light text-base  min-[700px]:text-[15px] min-[600px]:text-[13px] min-[400px]:text-[10px]   px-2 mr-4 py-2 font-bold text-success-primary-strong">
             <span> 40.000تومان</span>
           </div>
         </div>
 
         <Button
           theme="light_default_primary"
-          className="!mx-0 !mb-0 mt-2 max-[505px]:hidden absolute left-0 text-base rounded-4xl hover:bg-primary-hover font-semibold lg:mt-4 px-5 py-3 text-md"
+          className="!mx-0 !mb-0 mt-2 max-[605px]:hidden absolute left-0 text-base rounded-4xl hover:bg-primary-hover font-semibold lg:mt-4 px-5 py-3 text-md"
         >
           <svg
             width="22"

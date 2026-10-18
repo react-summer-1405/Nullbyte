@@ -1,47 +1,57 @@
 import CourseCard from "../../../molecule/courseCards/CourseCard";
 import SectionHeader from "../SectionHeader";
-import 'swiper/css';
-import 'swiper/css/pagination';
 
-import { Autoplay,Pagination } from 'swiper/modules';
+import "swiper/css";
+import "swiper/css/pagination";
+
+import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-export default function NewCoursesSection
-() {
-  const pagination = {
-    clickable: true,
-    renderBullet: function (index, className) {
-      return '<span class="' + className + '">' + '</span>';
-    },
-  };
-
+export default function NewCoursesSection() {
   return (
-    <section className=" w-full h-full bg-background-default px-14.5 pt-20 sm:pt-22 lg:pt-24">
-      <div className=" gap-4 flex flex-col items-center w-full h-full ">
-        <div className="w-full max-w-141 h-[103px]  ">
+    <section className="block w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10 max-[380px]:hidden">
+      <div className="flex w-full flex-col items-center gap-4">
+        <div className="h-[103px] w-full max-w-141">
           <SectionHeader
             title="جدیدترین دوره های آنلاین"
             description="محبوب ترین دوره های آموزشی نویسندگان متخصص ما را بررسی کنید."
-          ></SectionHeader>
+          />
         </div>
-        <div className="w-full max-w-271.5 h-75 ">
-          <>
-      <Swiper
-        pagination={pagination}
-        modules={[Pagination,Autoplay]}
-        className="mySwiper"
-        autoplay={{
-          delay: 2500,
-          disableOnInteraction: false,
-        }}
-      >
-        <SwiperSlide><CourseCard /></SwiperSlide>
-        <SwiperSlide><CourseCard /></SwiperSlide>
-        <SwiperSlide><CourseCard /></SwiperSlide>
-        
-      </Swiper>
-    </>
-           </div>
+
+        <div className="h-auto w-full max-w-271.5">
+          <Swiper
+            modules={[Autoplay, Pagination]}
+            slidesPerView={1}
+            spaceBetween={20}
+            loop={true}
+            speed={800}
+            autoplay={{
+              delay: 2500,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: false,
+            }}
+            pagination={{
+              clickable: true,
+            }}
+            onSwiper={(swiper) => {
+              console.log("Autoplay enabled:", swiper.params.autoplay);
+              console.log("Autoplay running:", swiper.autoplay.running);
+            }}
+            className="mySwiper"
+          >
+            <SwiperSlide>
+              <CourseCard />
+            </SwiperSlide>
+
+            <SwiperSlide>
+              <CourseCard />
+            </SwiperSlide>
+
+            <SwiperSlide>
+              <CourseCard />
+            </SwiperSlide>
+          </Swiper>
+        </div>
       </div>
     </section>
   );

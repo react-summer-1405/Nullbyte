@@ -52,9 +52,6 @@ const toggleTheme = () => {
   });
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isHeaderHidden, setIsHeaderHidden] = useState(false);
-  const [isHeaderDown, setIsHeaderDown] = useState(false);
-  const [isAtTop, setIsAtTop] = useState(true);
 
   const navItems = [
     { label: "خانه", to: "/" },
@@ -64,46 +61,15 @@ const toggleTheme = () => {
     { label: "  ارتباط با ما  ", to: "/" },
   ];
 
-useEffect(() => {
-  const handleScroll = () => {
-    setIsAtTop(window.scrollY <= 100);
-  };
 
-  window.addEventListener("scroll", handleScroll);
 
-  return () => {
-    window.removeEventListener("scroll", handleScroll);
-  };
-}, []);
-
-  useEffect(() => {
-    if (isAtTop) {
-      setIsHeaderHidden(false);
-      setIsHeaderDown(false);
-      return;
-    }
-
-    setIsHeaderHidden(true);
-
-    const timer = setTimeout(() => {
-      setIsHeaderDown(true);
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [isAtTop]);
 
   return (
     <div className="@container relative px-[3vw] pt-[2vw]">
       <header
         dir="rtl"
         style={{ backgroundColor: "var(--header-background)" }}
-        className={` top-[2vw] left-[3vw] right-[3vw] z-50 flex h-[80px] w-auto justify-between rounded-2xl shadow-card sm:px-4 lg:px-8 
-          ${isHeaderHidden
-            ? isHeaderDown
-              ? "translate-y-[900px] opacity-0 pointer-events-none"
-              : "translate-y-0 opacity-0 pointer-events-none"
-            : "translate-y-0 opacity-100 transition-transform duration-1000 ease-out"
-        }`}
+        className={" top-[2vw] left-[3vw] right-[3vw] z-50 flex h-[80px] w-auto justify-between rounded-2xl shadow-card sm:px-4 lg:px-8 "}
       >
         <div className="mx-auto flex w-full max-w-350 items-center justify-between">
           <img
@@ -181,7 +147,7 @@ useEffect(() => {
             />
           </nav>
 
-          <div className="flex shrink-0 items-center justify-between px-[20px]">
+          <div className="flex shrink-0 items-center justify-between px-[10px]">
             <button
               ref={themeButtonRef}
               type="button"
@@ -228,10 +194,21 @@ useEffect(() => {
           </div>
         </div>
       </header>
-
-      {isMenuOpen && (
-        <div className="absolute bg-header-background left-[3vw] right-[3vw] top-[calc(3vw+80px)] z-[100] flex flex-col gap-6 rounded-t-[28px] p-6 shadow-xl @[900px]:hidden">
-          <Link to="/">
+      <div
+  className={`absolute left-[3vw] right-[3vw]
+    top-[calc(3vw+80px)] z-[100]
+    flex flex-col gap-6 rounded-t-[28px]
+    p-6 shadow-xl bg-header-background
+    transition-all duration-500 ease-in-out
+    ${
+      isMenuOpen
+        ? "translate-y-0 opacity-100"
+        : "translate-y-20 opacity-0 pointer-events-none"
+    }
+  `}
+>
+  {/* لینک‌های فعلی منوی تو اینجا قرار می‌گیرند */}
+  <Link to="/">
             <div className="flex items-center justify-between" dir="rtl">
               <div className="font-[400] text-[20px] text-header-menu-text">
                 خانه
@@ -285,7 +262,6 @@ useEffect(() => {
               </div>
             </div>
           </Link>
-
           <div className="h-px w-full bg-gray-300"></div>
 
           <div className="flex items-center justify-center gap-3">
@@ -295,8 +271,8 @@ useEffect(() => {
               className="h-[40px] w-[198px]"
             />
           </div>
-        </div>
-      )}
+</div>
+    
     </div>
   );
 };
