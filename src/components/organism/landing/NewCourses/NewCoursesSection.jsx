@@ -1,4 +1,7 @@
 import CourseCard from "../../../molecule/courseCards/CourseCard";
+import CoursesItemsCard from "../../../molecule/courseCards/CoursesItemsCard";
+import NewCoursesData from "./NewCoursesData";
+
 import SectionHeader from "../SectionHeader";
 
 import "swiper/css";
@@ -9,7 +12,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 export default function NewCoursesSection() {
   return (
-    <section className="block w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10 max-[380px]:hidden">
+    <section className=" w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10 ">
       <div className="flex w-full flex-col items-center gap-4">
         <div className="h-[103px] w-full max-w-141">
           <SectionHeader
@@ -18,7 +21,7 @@ export default function NewCoursesSection() {
           />
         </div>
 
-        <div className="h-auto w-full max-w-271.5">
+        <div className="block h-auto w-full max-w-271.5 max-[450px]:hidden">
           <Swiper
             modules={[Autoplay, Pagination]}
             slidesPerView={1}
@@ -52,6 +55,22 @@ export default function NewCoursesSection() {
             </SwiperSlide>
           </Swiper>
         </div>
+        <div className="w-[95%] mt-12 grid grid-cols-1 gap-8 gap-y-14 sm:grid-cols-1 lg:grid-cols-3 justify-items-center">
+            {NewCoursesData.map((courses) => (
+                        <CoursesItemsCard
+                          key={courses.id}
+                          title={courses.title}
+                          description={courses.description}
+                          teacher={courses.teacher}
+                          image={courses.image}
+                          views={courses.views}
+                          price={courses.price}
+                          newPrice={courses.newPrice}
+                        />
+                      ))}
+                  
+        </div>
+        
       </div>
     </section>
   );

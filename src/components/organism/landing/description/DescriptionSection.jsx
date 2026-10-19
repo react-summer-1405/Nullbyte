@@ -75,13 +75,15 @@ export default function LearningCommunitySection() {
             ))}
           </div>
 
-            
-                <Button
+            <div className="flex w-full mt-5 justify-center">
+              <Button
                 theme="light_default_primary"
-                className="!mx-30 !mb-0  text-base rounded-4xl hover:bg-primary-hover font-semibold  px-4 py-2 text-md"
+                className="!mx-10 !mb-0  text-base rounded-4xl hover:bg-primary-hover font-semibold  px-4 py-2 text-md"
                 >
                     درباره سفر ما بیشتر بدانید					
                 </Button>
+            </div>
+                
             
         </div>
 
@@ -92,10 +94,12 @@ export default function LearningCommunitySection() {
           <img
             src="../../../../../public/description.svg"
             alt="جامعه یادگیرندگان و برنامه‌نویسان"
-            className="h-[500px] w-full rounded-[28px] transition-all duration-1000 ease-in-out group-hover:h-[510px]  "
+            className="h-[500px] w-full rounded-[28px] transition-all duration-500 ease-in-out group-hover:h-[520px]  "
           />
 
-          <div className="absolute -bottom-[10px] left-[30px] flex h-[145px] w-[145px] max-[500px]:left-[0px]  flex flex-col items-center justify-center rounded-[26px]  bg-[#5ACDE0] text-center text-white">
+          <div className="absolute -bottom-[10px] left-[30px] flex h-[145px] w-[145px] min-w-[130px]
+          max-[500px]:left-[0px]  flex flex-col items-center justify-center rounded-[26px]
+            bg-[#5ACDE0] text-center text-white">
             <span className="mb-2 text-3xl font-bold">
               +20
             </span>

@@ -198,16 +198,15 @@ const toggleTheme = () => {
   className={`absolute left-[3vw] right-[3vw]
     top-[calc(3vw+80px)] z-[100]
     flex flex-col gap-6 rounded-t-[28px]
-    p-6 shadow-xl bg-header-background
-    transition-all duration-500 ease-in-out
+    p-6 shadow-xl bg-header-background 
+    transition-all duration-700 ease-in-out @[900px]:hidden
     ${
       isMenuOpen
         ? "translate-y-0 opacity-100"
-        : "translate-y-20 opacity-0 pointer-events-none"
+        : "translate-y-70 opacity-0 pointer-events-none"
     }
   `}
 >
-  {/* لینک‌های فعلی منوی تو اینجا قرار می‌گیرند */}
   <Link to="/">
             <div className="flex items-center justify-between" dir="rtl">
               <div className="font-[400] text-[20px] text-header-menu-text">

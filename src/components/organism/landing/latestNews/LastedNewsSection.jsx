@@ -17,19 +17,19 @@ export default function LastedNewsSection() {
         <div className="flex gap-[8px]">
         <Button
           theme="light_default_bordered"
-          className="!mx-0  mt-16 text-base rounded-4xl border-[1.5px] font-semibold lg:mt-10 text-md"
+          className="!mx-0  mt-16 text-base max-[500px]:text-[11px] rounded-4xl border-[1.5px] font-semibold lg:mt-10 text-md"
         >
         دسته بندی ها
         </Button>
         <Button
           theme="light_default_bordered"
-          className="!mx-0 mt-16 text-base rounded-4xl border-[1.5px] font-semibold lg:mt-10 text-[16px]"
+          className="!mx-0 mt-16 text-base max-[500px]:text-[11px] rounded-4xl border-[1.5px] font-semibold lg:mt-10 text-[16px]"
         >
         دسته بندی ها
         </Button>
         <Button
           theme="light_default_bordered"
-          className="!mx-0 mt-16 text-base rounded-4xl border-[1.5px] font-semibold lg:mt-10 text-md"
+          className="!mx-0 mt-16  text-base max-[500px]:text-[11px] rounded-4xl border-[1.5px] font-semibold lg:mt-10 text-md"
         >
         دسته بندی ها
         </Button>

@@ -11,7 +11,7 @@ import TopCoursesSection from "../components/organism/landing/TopCourses/TopCour
 import YourRoadmap from "../components/organism/landing/yourRoadmap/YourRoadmap";
 import Description from "../components/organism/landing/description/DescriptionSection";
 import PopularCat from "../components/organism/landing/popularCat/PopularCat";
-
+import CommentsSection from "../components/organism/landing/Comments/CommentsSection";
 function App() {
   return (
     <Routes>
@@ -28,6 +28,7 @@ function App() {
               <TopCoursesSection /> 
               <PopularCat />  
               <LastedNewsSection />
+              <CommentsSection/>
             </>
           }
         />

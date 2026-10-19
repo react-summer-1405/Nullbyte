@@ -10,7 +10,7 @@ export default function PopularCategories() {
       dir="rtl"
       className="overflow-hidden py-15 text-[#222]  dark:text-white"
     >
-      <div className="mx-auto mb-20 w-full max-w-141  px-6">
+      <div className="mx-auto mb-20 w-full max-w-141  px-0">
                 <SectionHeader
                   title="محبوب ترین دسته بندی ها"
                   description="محبوب ترین دوره های آموزشی نویسندگان متخصص ما را بررسی کنید."

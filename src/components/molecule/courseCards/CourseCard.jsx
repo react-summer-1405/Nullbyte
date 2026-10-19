@@ -5,7 +5,7 @@ const CourseCard = ({ variant = "default" }) => {
   return (
     <div className="w-full   h-75 mb-[40px] flex justify-center ">
       <div className= " flex justify-center items-center h-75 min-h-[200px] min-w-[150px]  max-w-[300px] ">
-        <div className="flex justify-center items-center  min-h-[170px] min-[1220px]:h-[250px]  w-[300px]  min-w-[100px]  bg-[url('../../../../public/Minimalist-Turquoise-UI-Capsule.png')]  bg-contain bg-no-repeat  bg-size-[100%_100%] border">
+        <div className="flex justify-center items-center  min-h-[200px] min-[1220px]:h-[250px]  w-[300px]  min-w-[100px]  bg-[url('../../../../public/Minimalist-Turquoise-UI-Capsule.png')]  bg-contain bg-no-repeat  bg-size-[100%_100%] ">
           <img
              src="../../../../public/react-icon-cart.png"
              className="w-[100px] h-[100px]"
@@ -86,6 +86,7 @@ const CourseCard = ({ variant = "default" }) => {
 
 
       </div>
+      
     </div>
   );
 };
