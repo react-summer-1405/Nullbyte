@@ -8,7 +8,7 @@ const InputAtom = ({ className, name, placeholder, children, type, them }) => {
       "outline text-input-text focus:outline-primary-default disabled:bg-neutral-disabled-bg ",
   };
   return (
-    <div className="relative w-full flex">
+    <div className="relative z-1000 w-full flex">
       {children && (
         <span className="absolute right-2 top-3  z-1000">{children}</span>
       )}
