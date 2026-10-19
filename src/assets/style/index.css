@@ -367,4 +367,5 @@ body {
   --color-link-signup: var(--form-text-link-sign-up);
   --color-landing-background: var(--landing-background);
   --shadow-card: var(--shadow-card);
+  --color-default-text: var(--text-white);
 }

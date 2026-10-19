@@ -1,26 +1,14 @@
-import HeroSection from '../components/organism/landing/hero/HeroSection';
-import '../assets/style/font.css';
-import '../assets/style/index.css';
-import Header from "../components/organism/header/Header";
-import InputOrganism from "../components/atom/codeInput/InputOrganism";
-
+import { RouterProvider } from "react-router-dom";
+import "../assets/style/font.css";
+import "../assets/style/index.css";
+import Router from "./router/Router";
+import { Toaster } from "react-hot-toast";
 function App() {
   return (
-    <div>
-      <Header/>
-      <HeroSection />
-      <InputOrganism
-        label={"klnvlkdn"}
-        width={"272px"}
-        height={"40px"}
-        radius={"12px"}
-        input={true}
-        isLabel={true}
-        them={"default"}
-      />
-    </div>
+    <>
+      <RouterProvider router={Router} />
+      <Toaster />
+    </>
   );
 }
-
 export default App;
-
