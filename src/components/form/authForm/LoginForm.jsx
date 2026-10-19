@@ -1,0 +1,112 @@
+import { Formik, Form } from "formik";
+import InputAtom from "../../atom/codeInput/InputAtom";
+import userIcon from "../../../assets/icon/user.png";
+import passwordIcon from "../../../assets/icon/password.png";
+import CheckBox from "../../atom/codeInput/CheckBox";
+import Button from "../../atom/button/Button";
+import eye from "../../../assets/icon/eye2.png";
+import closeEye from "../../../assets/icon/eye.png";
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { loginVerify } from "../../../core/service/Post";
+import toast from "react-hot-toast";
+import { Link } from "react-router-dom";
+const useVerifyLogin = () => {
+  return useMutation({
+    mutationFn: loginVerify,
+  });
+};
+const LoginForm = () => {
+  const [show, setshow] = useState(false);
+  const [rememberMe, setrememberMe] = useState(false);
+
+  const { mutate, isPending } = useVerifyLogin();
+
+  const handleDataSubmit = (values) => {
+    mutate(values, {
+      onSuccess: (response) => {
+        toast.success(response.data.message);
+      },
+      onError: (error) => {
+        toast.error(error.response.data.message);
+      },
+    });
+  };
+  return (
+    <div className=" flex flex-col justify-between items-center">
+      <Formik
+        initialValues={{
+          phoneOrGmail: "",
+          password: "",
+          rememberMe: rememberMe,
+        }}
+        onSubmit={(values) => {
+          handleDataSubmit(values);
+        }}
+      >
+        <Form className="flex flex-col gap-5 w-full items-center">
+          <div className="flex flex-col gap-5   w-[clamp(280px,70vw,380px)]">
+            <InputAtom
+              them={"default"}
+              name="phoneOrGmail"
+              className="
+                
+                
+                rounded-xl text-[16px] flex
+                outline-none h-12.25
+              "
+              placeholder={"ایمیل یا شماره تماس"}
+            >
+              <img src={userIcon} />
+            </InputAtom>
+
+            <InputAtom
+              them={"default"}
+              name="password"
+              className="
+                 box-border
+                rounded-xl text-[16px] flex
+                outline-none h-12.25
+              "
+              type={show ? "text" : "password"}
+              placeholder={"رمز عبور"}
+            >
+              <img src={passwordIcon} />
+              <img
+                onClick={() => {
+                  setshow((prev) => !prev);
+                }}
+                src={show ? eye : closeEye}
+                className="relative bottom-5 right-85 opacity-50 cursor-pointer"
+              />
+            </InputAtom>
+          </div>
+
+          <div className="w-full flex justify-center ">
+            <CheckBox rememberMe={rememberMe} setrememberMe={setrememberMe} />
+          </div>
+
+          <Button
+            theme={"light_default_primary"}
+            className="
+              w-[clamp(200px,70vw,371px)] h-12.75
+              rounded-xl
+            "
+            type={"submit"}
+            disabled={isPending}
+          >
+            ارسال کد یکبار مصرف
+          </Button>
+          <div className="flex gap-1">
+            <p className="text-input-text">حساب کاربری ندارید؟</p>
+            <Link className="text-primary-default" to={"/sendverifymessage"}>
+              ثبت نام
+            </Link>
+          </div>
+        </Form>
+      </Formik>
+    </div>
+  );
+};
+
+export default LoginForm;

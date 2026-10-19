@@ -1,72 +1,90 @@
-import * as Yup from "yup";
-import { Field, Form, Formik } from "formik";
-import Button from "../button/Button";
+import { REGEXP_ONLY_DIGITS } from "input-otp";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+} from "../codeInput/OtpInput.jsx";
+import Button from "../button/Button.jsx";
+import { useMutation } from "@tanstack/react-query";
+import { verifyCode } from "../../../core/service/Post.js";
+import { toast } from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import Timer from "../../organism/auth/Timer.jsx";
+import { useSelector } from "react-redux";
 
-const CodeInput = ({ className, them }) => {
-  const inputThem = {
-    default:
-      "outline-primary-default focus:bg-white focus:border-primary-default",
-    Error: "outline-danger-default",
-  };
-  const yupValidation = {};
-  const initialValues = {};
-  [1, 2, 3, 4, 5, 6].forEach((number) => {
-    initialValues[`code${number}`] = "";
-    yupValidation[`code${number}`] = Yup.string()
-      .required()
-      .matches(/^[0-9]$/);
+const VerifyCode = () => {
+  return useMutation({
+    mutationFn: verifyCode,
   });
+};
+const CodeInput = () => {
+  const [verifyCode, setverifyCode] = useState("");
+  const navigate = useNavigate();
+  const { mutate, isPending, isError } = VerifyCode();
 
-  const validation = Yup.object(yupValidation);
+  const gmail = useSelector((state) => state.signUp.gmail);
+  const handleDataSubmit = (values) => {
+    const code = Object.values(values).join("");
+    mutate(
+      { verifyCode: code, gmail: gmail },
+      {
+        onSuccess: (response) => {
+          toast.success(response.data.message);
 
-  const handleSubmit = (values) => {
-    const verifyCode = Object.values(values).join("");
-    console.log(verifyCode);
-    console.log();
+          navigate("/register");
+        },
+        onError: (error) => {
+          toast.error(error.response.data.message);
+          setverifyCode("");
+        },
+      },
+    );
   };
-
   return (
-    <div
-      dir="ltr"
-      className="flex  flex-col gap-10 relative bottom-10 justify-center items-center"
-    >
-      <Formik
-        className={"flex flex-col"}
-        initialValues={initialValues}
-        validationSchema={validation}
-        onSubmit={(values) => {
-          handleSubmit(values);
-          console.log("first");
-        }}
-      >
-        {({ setFieldValue }) => (
-          <Form className="flex w-[clamp(280px,360px,365px)] justify-center m-2  gap-2.5 font-IranYekan">
-            {[1, 2, 3, 4, 5, 6].map((number) => (
-              <div key={number} className="flex flex-row items-center">
-                <Field
-                  name={`code${number}`}
-                  type="text"
-                  maxLength={1}
-                  onChange={(e) => {
-                    const value = e.target.value.replace(/[^0-9]/g, "");
-                    setFieldValue(`code${number}`, value);
-                  }}
-                  className={` ${inputThem[them]} border-[1.5px] text-center font-semibold bg-input-background text-[20px]    rounded-xl border-rectangle-border ${className}`}
-                />
-
-                {number === 3 && (
-                  <span className="mx-2 w-2.5 border-t-2 border-neutral-300" />
-                )}
-              </div>
-            ))}
-          </Form>
-        )}
-      </Formik>
+    <div className="flex flex-col justify-center items-center gap-10 ">
+      <div dir="ltr">
+        <InputOTP
+          onChange={(value) => {
+            setverifyCode(value);
+          }}
+          name="verifyCode"
+          maxLength={6}
+          value={verifyCode}
+          aria-invalid={isError}
+          onComplete={handleDataSubmit}
+          disabled={isPending}
+          pattern={REGEXP_ONLY_DIGITS}
+        >
+          <InputOTPGroup>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+            <InputOTPSlot index={2} />
+          </InputOTPGroup>
+          <InputOTPSeparator />
+          <InputOTPGroup>
+            <InputOTPSlot index={3} />
+            <InputOTPSlot index={4} />
+            <InputOTPSlot index={5} />
+          </InputOTPGroup>
+        </InputOTP>
+      </div>
+      <Timer />
       <Button
-        className={" h-12.75 rounded-xl w-[clamp(295px,70vw,380px)]  "}
         theme={"light_default_primary"}
+        className={`
+              w-[clamp(280px,70vw,371px)] h-12.75
+              text-[16px]
+              font-bold
+              rounded-xl
+              
+            `}
+        type={"submit"}
+        onClick={handleDataSubmit}
+        disabled={isPending}
       >
-        تائید رمز یکبار مصرف
+        تائید رمز یکبارمصرف
       </Button>
     </div>
   );
