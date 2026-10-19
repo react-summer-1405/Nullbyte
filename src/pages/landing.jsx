@@ -1,12 +1,4 @@
 import HeroSection from "../components/organism/landing/hero/HeroSection";
-
-export default function Landing() {
-  return (
-    <div>
-      <HeroSection />
-    </div>
-  );
-}
 import NewCoursesSection from "../components/organism/landing/NewCourses/NewCoursesSection";
 import TeachersSection from "../components/organism/landing/Teachers/TeachersSection";
 import Description from "../components/organism/landing/description/DescriptionSection";
@@ -15,10 +7,13 @@ import TopCoursesSection from "../components/organism/landing/TopCourses/TopCour
 import PopularCat from "../components/organism/landing/popularCat/PopularCat";
 import LastedNewsSection from "../components/organism/landing/latestNews/LastedNewsSection";
 import CommentsSection from "../components/organism/landing/Comments/CommentsSection";
+import Header from "../components/organism/header/Header";
+import Footer from "../components/organism/footer/Footer";
 
 export default function Landing() {
   return (
-    <>
+    <div className="bg-landing-background">
+      <Header />
       <HeroSection />
       <NewCoursesSection />
       <TeachersSection />
@@ -28,6 +23,7 @@ export default function Landing() {
       <PopularCat />
       <LastedNewsSection />
       <CommentsSection />
-    </>
+      <Footer />
+    </div>
   );
 }
