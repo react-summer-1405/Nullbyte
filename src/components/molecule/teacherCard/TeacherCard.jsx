@@ -1,5 +1,5 @@
 
-function TeacherCard() {
+function TeacherCard({ fullName, courseCounts, pictureAddress }) {
   return (
     <div className="group w-[230px]">
       <div className="flex  items-end overflow-hidden w-[100%] h-[300px] 
@@ -7,13 +7,13 @@ function TeacherCard() {
       bg-no-repeat rounded-[40px] transition-all duration-1000 
       group-hover:bg-size-[230px_190px] ">
       <img
-        src="../../../../public/images/teacherCardImg.png"
+        src={pictureAddress || "/images/teacherCardImg.png"}
         alt="استاد"
         className="w-full object-cover transition-transform duration-1000 group-hover:scale-110 "
       />
       </div>
       <h3 className="mt-5 text-2xl text-text-h1 font-bold">
-        دکتر بحرالعلوم
+       {fullName}
       </h3>
 
       <p className="mt-2 text-text-h1 text-lg ">
@@ -21,7 +21,7 @@ function TeacherCard() {
       </p>
 
       <p className=" text-lg text-text-h1 " >
-        تعداد دوره ها : 3 دوره
+       تعداد دوره ها : {courseCounts} دوره
       </p>
     </div>
   );
