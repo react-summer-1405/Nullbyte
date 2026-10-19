@@ -3,7 +3,7 @@ import TopCoursesCard from "../../../molecule/topCoursesCards/TopCoursesCard";
 import TopCoursesData from "./TopCoursesData";
 import SectionHeader from "../SectionHeader";
 
-export default function LastedNewsSection() {
+export default function TopCoursesSection() {
   return (
     <section className=" 
     bg-[url('../../../../../public/Union-light.svg')] 
@@ -38,7 +38,7 @@ export default function LastedNewsSection() {
         <div className="ml-[50%] mt-10 ">
           <Button
           theme="light_default_primary"
-          className="!mx-0 !mb-40  text-base rounded-4xl hover:bg-primary-hover font-semibold  px-4 py-4 text-md"
+          className="!mx-0 !mb-40  text-base rounded-4xl hover:bg-primary-hover font-semibold  px-4 max-[500px]:text-[12px] py-4 text-md"
         >
           دوست داری ببیشتر ببینی
         </Button>

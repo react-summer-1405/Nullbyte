@@ -11,7 +11,7 @@ const lastedNewsData = [
     newPrice:"400,000",
   },
   {
-    id: 1,
+    id: 2,
     percentage:20,
     title: "آموزش Node.js",
     status: "درحال بارگذاری",   
@@ -22,7 +22,7 @@ const lastedNewsData = [
     newPrice:"400,000",
   },
   {
-    id: 1,
+    id: 3,
     percentage:20,
     title: "آموزش Node.js",
     status: "درحال بارگذاری", 
@@ -33,7 +33,7 @@ const lastedNewsData = [
     newPrice:"400,000",
   },
     {
-    id: 1,
+    id: 4,
     percentage:20,
     title: "آموزش Node.js",
     status: "درحال بارگذاری", 
@@ -44,7 +44,7 @@ const lastedNewsData = [
     newPrice:"400,000",
   },
     {
-    id: 1,
+    id: 5,
     percentage:20,
     title: "آموزش Node.js",
     status: "درحال بارگذاری", 
@@ -55,7 +55,7 @@ const lastedNewsData = [
     newPrice:"400,000",
   },
     {
-    id: 1,
+    id: 6,
     percentage:20,
     title: "آموزش Node.js",
     status: "درحال بارگذاری", 

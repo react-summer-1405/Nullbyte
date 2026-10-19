@@ -35,51 +35,70 @@ const HeroSection = () => {
           </Button>
         </div>
 
-        <div
-          className="mt-1 w-full max-w-350 px-11 grid grid-cols-1 min-[1024px]:grid-cols-2 min-[1250px]:grid-cols-3 min-[1353px]:grid-cols-5
 
-    gap-10
-    justify-items-center items-end"
-        >
-          <HeroImage
-            src="/images/HeroLeftImage.jpg"
-            className=" h-[369px] w-[250px]  hidden
-      min-[1353px]:block"
-          />
+<div
+  className="
+    mx-auto mt-1
+    grid w-full max-w-[1400px]
+    grid-cols-1
+    items-end justify-items-center
+    gap-x-6 gap-y-8
+    px-4 sm:px-6 lg:px-8
+    min-[700px]:grid-cols-2
+    min-[900px]:grid-cols-3
+    min-[1024px]:grid-cols-5
+    min-[1353px]:gap-x-8
+  "
+>
+  <HeroImage
+    src="/images/HeroLeftImage.jpg"
+    className="
+      hidden h-[339px] w-[200px]
+      min-[1024px]:block
+    "
+  />
 
-          <HeroInfo className="order-first bg-landing-hero-bg-info lg:order-none">
-            <span dir="ltr" className="text-3xl font-bold font-sans">
-              +1000
-            </span>
-            <p className="mt-5 text-lg font-extrabold leading-7">
-              دانشجوی فعال و شاغل
-              <br />
-              در سراسر جهان
-            </p>
-          </HeroInfo>
+  <HeroInfo className="order-first w-full max-w-[200px] bg-landing-hero-bg-info min-[700px]:order-none">
+    <span dir="ltr" className="font-sans text-3xl font-bold">
+      +1000
+    </span>
 
-          <HeroImage
-            src="/images/HeroCenterImage.png"
-            className="hidden h-[175px] w-[250px] min-[1250px]:block min-[1000px]:w-[100%]"
-          />
+    <p className="mt-5 text-lg font-extrabold leading-7">
+      دانشجوی فعال و شاغل
+      <br />
+      در سراسر جهان
+    </p>
+  </HeroInfo>
 
-          <HeroInfo className="bg-[#dedede]">
-            <span dir="ltr" className="text-3xl font-bold font-sans">
-              +20
-            </span>
-            <p className="mt-5 text-lg font-extrabold leading-7">
-              سال سابقه آموزش
-              <br />
-              در برنامه نویسان
-            </p>
-          </HeroInfo>
+  <HeroImage
+    src="/images/HeroCenterImage.png"
+    className="
+      hidden h-[175px] w-full max-w-[250px]
+      min-[904px]:block
+    "
+  />
 
-          <HeroImage
-            src="/images/HeroRightImage.png"
-            className=" h-[369px] w-[250px]  hidden
-      min-[1353px]:block"
-          />
-        </div>
+  <HeroInfo className="w-full max-w-[200px] bg-[#dedede]">
+    <span dir="ltr" className="font-sans text-3xl font-bold">
+      +20
+    </span>
+
+    <p className="mt-5 text-lg font-extrabold leading-7">
+      سال سابقه آموزش
+      <br />
+      در برنامه نویسان
+    </p>
+  </HeroInfo>
+
+  <HeroImage
+    src="/images/HeroRightImage.png"
+    className="
+      hidden h-[339px] w-[200px]
+      min-[1024px]:block
+    "
+  />
+</div>
+
       </div>
     </section>
   );
