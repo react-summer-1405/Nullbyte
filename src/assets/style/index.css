@@ -47,12 +47,18 @@ body {
   --default-neutral-disabled-bg: #f4f4f4;
   --default-neutral-stroke: #a6a6a6;
 
+  --default-neutral-courses: #dddddd;
+  --default-price-courses: #ff6262;
+  --default-new-price-courses: #38fb00;
+
   --default-text-default: #0cbde2;
   --default-text-hover: #0bacce;
   --default-text-focus: #0986a0;
   --default-text-disabled: #8fe1f2;
 
   --danger-primary-default: #ff1515;
+  --danger-primary-stroke: #e81313;
+  --danger-neutral-light: #ffb6b6;
 
   --danger-outlined-default: #ff1515;
 
@@ -82,6 +88,9 @@ body {
 
   --success-primary-default: #38fb00;
 
+  --success-neutral-light: #c1feb0;
+  --success-primary-strong: #28b200;
+
   --success-outlined-default: #38fb00;
 
   --success-link-default: #38fb00;
@@ -94,7 +103,7 @@ body {
   --success-icon-white: #ffffff;
   --success-icon-green: #7afc54;
 
-  --text-white: #ffffff;
+  --text: #272727;
   --text-form: #272727;
   --form-text-neutral: #a6a6a6;
 
@@ -111,6 +120,12 @@ body {
 
   --footer-icon-lift-btn: #5cd3ec;
   --footer-icon-lift: #ffffff;
+
+  --layout-background: #ffffff;
+  --background-carts: #ffffff;
+
+  --header-menu-text: #272727;
+  --header-menu-text-secondary: #909090;
 
   --footer-copyright-background: #6a6a7a;
   --footer-copyright-text: #ffffff;
@@ -168,6 +183,59 @@ body {
   --landing-top-comment-profile-btn: #5cd3ec;
   --landing-top-comment-profile-btn-number: #054f5f;
 
+  --footer-icon-facebook-btn: #263238;
+  --footer-icon-facebook: #ffffff;
+
+  --footer-icon-twitter-btn: #263238;
+  --footer-icon-twitter: #ffffff;
+
+  --footer-icon-instagram-btn: #2196f3;
+  --footer-icon-instagram: #ffffff;
+
+  --form-background: #ffffff;
+  --form-text-heading: #272727;
+  --form-text-caption: #a6a6a6;
+  --form-input-background: #f4f4f4;
+  --form-input-text: #909090;
+  --form-input-icon: #909090;
+  --form-checkbox-background: #e7f8fc;
+  --form-checkbox-border: #a6a6a6;
+  --form-text-remember: #272727;
+  --form-text-forgot-password: #a6a6a6;
+  --form-text-no-user-account: #272727;
+  --form-text-link-sign-up: #0cbde2;
+  --form-rectangle-background: #f4f4f4;
+  --form-rectangle-border: #dddddd;
+  --form-rectangle-border-onclick: #0cbde2;
+  --form-rectangle-text: #0986a0;
+  --form-rectangle-line: #b5b5b5;
+  --form-text-timer: #272727;
+
+  --landing-hero-highlight: #5cd3ec;
+  --landing-hero-text: #4f4f4f;
+  --landing-hero-bg-info: #8fe1f2;
+  --landing-hero-bg-info2: #dddddd;
+  --landing-comment-background: #f4f4f4;
+  --landing-comment-background-cart: #ffffff;
+  --landing-comment-stars-background: #ffc600;
+  --landing-comment-text: #272727;
+  --landing-comment-profile-text-heading: #272727;
+  --landing-comment-profile-text-id: #b5b5b5;
+
+  --landing-top-comment-text-headline: #0cbde2;
+  --landing-top-comment-text-bold: #272727;
+  --landing-top-comment-text-caption: #b5b5b5;
+  --landing-top-comment-stars-background: #0cbde2;
+  --landing-top-comment-stars-score: #272727;
+  --landing-top-comment-profile-btn: #5cd3ec;
+  --landing-top-comment-profile-btn-number: #054f5f;
+
+  --landing-title-text-heading: #272727;
+  --landing-title-text-caption: #a6a6a6;
+  --landing-title-line: #0cbde2;
+
+  --SectionHeader-caption: #a6a6a6;
+
   --landing-title-text-heading: #272727;
   --landing-title-text-caption: #a6a6a6;
   --landing-title-line: #0cbde2;
@@ -199,6 +267,10 @@ body {
   --default-neutral-disabled: #4d4d61;
   --default-neutral-disabled-stroke: #5cd3ec;
 
+  --default-neutral-courses: #3c3c3c;
+  --default-price-courses: #ff1515;
+  --default-new-price-courses: #28b200;
+
   --default-text-white: #ffffff;
   --default-text-default: #07687c;
   --default-text-hover: #054f5f;
@@ -216,6 +288,9 @@ body {
   --default-neutral-icon-default: #0cbde2;
 
   --danger-primary-default: #b50f0f;
+  --danger-primary-stroke: #8c0c0c;
+
+  --danger-neutral-light: #ff6262;
   --danger-primary-default-stroke: #e81313;
 
   --danger-outlined-default: #b50f0f;
@@ -246,6 +321,9 @@ body {
 
   --success-primary-default: #28b200;
 
+  --success-neutral-light: #a3fd8a;
+  --success-primary-strong: #186900;
+
   --success-outlined-default: #28b200;
 
   --success-link-default: #28b200;
@@ -258,13 +336,17 @@ body {
   --success-icon-white: #ffffff;
   --success-icon-green: #28b200;
 
-  --text-white: #ffffff;
+  --text: #ffffff;
+  --text-form: #ffffff;
 
   --header-background: #2e2e2e;
   --header-icon-btn: #3c3c3c;
   --header-icon-btn-border: none;
   --header-icon: #ffffff;
   --header-text-color: #ffffff;
+
+  --layout-background: #212121;
+  --background-carts: #2e2e2e;
 
   --footer-background: #2e2e2e;
   --footer-text-h4: #ffffff;
@@ -305,6 +387,9 @@ body {
   --form-rectangle-line: #b5b5b5;
   --form-text-timer: #ffffff;
 
+  --header-menu-text: #ffffff;
+  --header-menu-text-secondary: #909090;
+
   --landing-background: #212121;
   --landing-hero-highlight: #0986a0;
   --landing-hero-text: #ffffff;
@@ -323,18 +408,121 @@ body {
   --landing-top-comment-profile-btn: #0cbde2;
   --landing-top-comment-profile-btn-number: #054f5f;
 
+  --footer-background: #2e2e2e;
+  --footer-text-h4: #ffffff;
+  --footer-text-list: #cccccc;
+  --footer-text-introduction: #cccccc;
+  --footer-icon-lift-btn: #0bacce;
+  --footer-icon-lift: #ffffff;
+  --footer-copyright-background: #4f4f4f;
+  --footer-copyright-text: #ffffff;
+  --footer-copyright-icon: #ffffff;
+  --footer-icon-linkedin-btn: #263238;
+  --footer-icon-linkedin: #ffffff;
+  --footer-icon-whatsapp-btn: #263238;
+  --footer-icon-whatsapp: #ffffff;
+  --footer-icon-facebook-btn: #263238;
+  --footer-icon-facebook: #ffffff;
+  --footer-icon-twitter-btn: #263238;
+  --footer-icon-twitter: #ffffff;
+  --footer-icon-instagram-btn: #2196f3;
+  --footer-icon-instagram: #ffffff;
+
+  --form-background: #2e2e2e;
+  --form-text-heading: #ffffff;
+  --form-text-caption: #a6a6a6;
+  --form-input-background: #4f4f4f;
+  --form-input-text: #ffffff;
+  --form-input-icon: #ffffff;
+  --form-checkbox-background: #e7f8fc;
+  --form-checkbox-border: #a6a6a6;
+  --form-text-remember: #ffffff;
+  --form-text-forgot-password: #a6a6a6;
+  --form-text-no-user-account: #ffffff;
+  --form-text-link-sign-up: #0cbde2;
+  --form-rectangle-background: #f4f4f4;
+  --form-rectangle-border: #dddddd;
+  --form-rectangle-border-onclick: #0cbde2;
+  --form-rectangle-text: #0986a0;
+  --form-rectangle-line: #b5b5b5;
+  --form-text-timer: #ffffff;
+
+  --footer-background: #2e2e2e;
+  --footer-text-h4: #ffffff;
+  --footer-text-list-color: #cccccc;
+  --footer-text-introduction: #cccccc;
+  --footer-icon-lift-btn: #0bacce;
+  --footer-icon-lift: #ffffff;
+  --footer-copyright-background: #4f4f4f;
+  --footer-copyright-text: #ffffff;
+  --footer-copyright-icon: #ffffff;
+  --footer-icon-linkedin-btn: #263238;
+  --footer-icon-linkedin: #ffffff;
+  --footer-icon-whatsapp-btn: #263238;
+  --footer-icon-whatsapp: #ffffff;
+  --footer-icon-facebook-btn: #263238;
+  --footer-icon-facebook: #ffffff;
+  --footer-icon-twitter-btn: #263238;
+  --footer-icon-twitter: #ffffff;
+  --footer-icon-instagram-btn: #2196f3;
+  --footer-icon-instagram: #ffffff;
+
+  --landing-hero-highlight: #0986a0;
+  --landing-hero-text: #ffffff;
+  --landing-hero-bg-info: #3dcae8;
+  --landing-hero-bg-info2: #cccccc;
+  --landing-comment-background: #2e2e2e;
+  --landing-comment-background-cart: #2e2e2e;
+  --landing-comment-stars-background: #ffc600;
+  --landing-comment-text: #ffffff;
+  --landing-comment-profile-text-heading: #ffffff;
+  --landing-comment-profile-text-id: #b5b5b5;
+
+  --landing-top-comment-text-headline: #0cbde2;
+  --landing-top-comment-text-bold: #ffffff;
+  --landing-top-comment-text-caption: #909090;
+  --landing-top-comment-stars-background: #0986a0;
+  --landing-top-comment-stars-score: #ffffff;
+  --landing-top-comment-profile-btn: #0cbde2;
+  --landing-top-comment-profile-btn-number: #054f5f;
+
+  --landing-title-text-heading: #ffffff;
+  --landing-title-text-caption: #ffffff;
+  --landing-title-line: #0986a0;
+
+  --SectionHeader-caption: #ffffff;
   --landing-title-text-heading: #ffffff;
   --landing-title-text-caption: #ffffff;
   --landing-title-line: #0986a0;
 }
 
 @theme inline {
+  --color-header-background: var(--header-background);
   --color-header-text: var(--header-text-color);
+  --color-header-menu-text: var(--header-menu-text);
+  --color-header-menu-text-secondary: var(--header-menu-text-secondary);
+  --color-footer-text: var(--footer-text-h4);
+  --color-footer-text-list: var(--footer-text-list-color);
+  --color-footer-background: var(--footer-background);
+  --color-footer-copyright-background: var(--footer-copyright-background);
+  --color-footer-copyright-text: var(--footer-copyright-text);
+  --color-text-h1: var(--text);
+  --color-text-form: var(--text-form);
+  --color-form-text-caption: var(--form-text-caption);
+  --color-footer-text-h4: var(--footer-text-h4-color);
+  --color-layout-background: var(--layout-background);
+  --color-background-carts: var(--background-carts);
+
   --color-green-primary: var(--green-primary);
   --color-primary-default: var(--default-primary-default);
   --color-outlined-default: var(--default-outlined-default);
   --color-default-black: var(--default-black);
   --color-default-light: var(--default-light);
+
+  --color-new-price-courses: var(--default-new-price-courses);
+  --color-price-courses: var(--default-price-courses);
+  --color-neutral-courses: var(--default-neutral-courses);
+  --color-neutral-default: var(--default-neutral-default);
   --button-border-sm: var(--button-border-sm);
   --color-background-default: var(--background-default);
   --color-light-gray: var(--light-gray);
@@ -345,6 +533,8 @@ body {
   --color-primary-focus: var(--default-primary-focus);
   --color-primary-disabled: var(--default-primary-disabled);
   --color-danger-default: var(--danger-primary-default);
+  --color-danger-primary-stroke: var(--danger-primary-stroke);
+  --color-danger-neutral-light: var(--danger-neutral-light);
   --color-danger-neutral: var(--danger-neutral-default);
   --color-warning-default: var(--warning-primary-default);
   --color-warning-neutral: var(--warning-neutral-default);
@@ -355,6 +545,9 @@ body {
   --color-landing-title-text-heading: var(--landing-title-text-heading);
   --color-landing-hero-bg-info: var(--landing-hero-bg-info);
   --color-neutral-disabled-bg: var(--default-neutral-disabled-bg);
+  --color-SectionHeader-caption: var(--SectionHeader-caption);
+  --color-success-neutral-light: var(--success-neutral-light);
+  --color-success-primary-strong: var(--success-primary-strong);
   --color-text-neutral: var(--form-text-neutral);
   --color-primary-check: var(--default-primary-check);
   --color-neutral-stroke: var(--default-neutral-stroke);
@@ -362,10 +555,138 @@ body {
   --color-form-background: var(--form-background);
   --color-input-background: var(--form-input-background);
   --color-input-text: var(--form-input-text);
+  --color-rectangle-background: var(--form-rectangle-background);
   --color-rectangle-border: var(--form-rectangle-border);
   --color-rectangle-border-focus: var(--form-rectangle-border-onclick);
   --color-link-signup: var(--form-text-link-sign-up);
   --color-landing-background: var(--landing-background);
+  --color-landing-comment-background: var(--landing-comment-background);
+  --color-landing-comment-background-cart: var(
+    --landing-comment-background-cart
+  );
   --shadow-card: var(--shadow-card);
-  --color-default-text: var(--text-white);
+}
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  .mySwiper {
+    width: 100%;
+    padding-bottom: 35px;
+  }
+
+  .mySwiper .swiper-pagination {
+    bottom: 0 !important;
+  }
+
+  /* .swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+} */
+  .swiper-pagination {
+    position: absolute;
+    bottom: 0 !important;
+    right: 38%;
+    width: fit-content !important;
+  }
+
+  .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    text-align: center;
+    line-height: 20px;
+    font-size: 12px;
+    color: #000;
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+  }
+
+  .swiper-pagination-bullet-active {
+    background: var(--default-primary-default) !important;
+    width: 25px !important;
+    /* height: 15px; */
+    border-radius: 40px !important  ;
+  }
+}
+
+::view-transition-group(root) {
+  animation-duration: 1000ms;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.dark::view-transition-new(root) {
+  z-index: 2;
+  clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  animation: theme-reveal 1000ms ease-in-out forwards;
+}
+
+html.dark::view-transition-old(root) {
+  z-index: 1;
+}
+
+html:not(.dark)::view-transition-old(root) {
+  z-index: 2;
+  clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  animation: theme-hide 1000ms ease-in-out forwards;
+}
+
+html:not(.dark)::view-transition-new(root) {
+  z-index: 1;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+
+  to {
+    clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  }
+}
+
+@keyframes theme-hide {
+  from {
+    clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  }
+
+  to {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    transform: translateX(10%);
+  }
+
+  to {
+    transform: translateX(-10%);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(50%);
+  }
+}
+
+.slide-left {
+  animation: slideLeft 25s linear infinite;
+  flex-shrink: 0;
+}
+
+.slide-right {
+  animation: slideRight 35s linear infinite;
+  flex-shrink: 0;
 }
