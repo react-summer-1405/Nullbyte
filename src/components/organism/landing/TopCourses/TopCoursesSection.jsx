@@ -1,9 +1,23 @@
+import { useEffect, useState } from "react";
 import Button from "../../../atom/button/Button";
 import TopCoursesCard from "../../../molecule/topCoursesCards/TopCoursesCard";
-import TopCoursesData from "./TopCoursesData";
+// import TopCoursesData from "./TopCoursesData";
 import SectionHeader from "../SectionHeader";
 
 export default function TopCoursesSection() {
+    const [courses, setCourses] = useState([]);
+    useEffect(() => {
+    fetch("https://fe-api.hexorix.net/Home/GetCoursesTop")
+      .then((response) => response.json())
+      .then((data) => {
+          console.log("دوره‌های دریافت‌شده:", data);
+
+        setCourses(data);
+      })
+      .catch((error) => {
+        console.log("خطا در دریافت دوره‌ها:", error);
+      });
+    }, []);
   return (
     <section className=" 
     bg-[url('../../../../../public/Union-light.svg')] 
@@ -21,17 +35,15 @@ export default function TopCoursesSection() {
 
         <div className="w-[95%] mt-12 grid grid-cols-1 gap-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 justify-items-center">
           
-          {TopCoursesData.map((courses) => (
+          {courses.map((course) => (
             <TopCoursesCard
-              key={courses.id}
-              percentage={courses.percentage}
-              title={courses.title}
-              status={courses.status}
-              teacher={courses.teacher}
-              image={courses.image}
-              views={courses.views}
-              price={courses.price}
-              newPrice={courses.newPrice}
+              key={course.courseId}
+              title={course.title}
+              status={course.statusName}
+              teacher={course.teacherName}
+              image={course.imageAddress || course.tumbImageAddress}
+              views={course.currentRegistrants}
+              price={course.cost}
             />
           ))}
         </div>

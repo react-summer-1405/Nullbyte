@@ -1,6 +1,7 @@
+import { useEffect, useState } from "react";
 import CourseCard from "../../../molecule/courseCards/CourseCard";
 import CoursesItemsCard from "../../../molecule/courseCards/CoursesItemsCard";
-import NewCoursesData from "./NewCoursesData";
+// import NewCoursesData from "./NewCoursesData";
 
 import SectionHeader from "../SectionHeader";
 
@@ -11,6 +12,20 @@ import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 export default function NewCoursesSection() {
+  const [courses, setCourses] = useState([]);
+  useEffect(() => {
+  fetch(
+    "https://fe-api.hexorix.net/Home/GetCoursesWithPagination?RowsOfPage=9&PageNumber=1"
+  )
+    .then((response) => response.json())
+    .then((data) => {
+     console.log("اطلاعات دوره‌ها:", data.courseFilterDtos);
+      setCourses(data.courseFilterDtos.slice(3, 6));
+    })
+    .catch((error) => {
+      console.error("خطا در دریافت دوره‌ها:", error);
+    });
+}, []);
   return (
     <section className=" w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10 ">
       <div className="flex w-full flex-col items-center gap-4">
@@ -56,18 +71,18 @@ export default function NewCoursesSection() {
           </Swiper>
         </div>
         <div className="w-[95%] mt-12 grid grid-cols-1 gap-8 gap-y-14 sm:grid-cols-1 lg:grid-cols-3 justify-items-center">
-            {NewCoursesData.map((courses) => (
-                        <CoursesItemsCard
-                          key={courses.id}
-                          title={courses.title}
-                          description={courses.description}
-                          teacher={courses.teacher}
-                          image={courses.image}
-                          views={courses.views}
-                          price={courses.price}
-                          newPrice={courses.newPrice}
-                        />
-                      ))}
+            {courses.map((course) => (
+                <CoursesItemsCard
+                  key={course.courseId}
+                  title={course.title}
+                  description={course.describe}
+                  teacher={course.teacherName}
+                  image={course.tumbImageAddress || course.imageAddress}
+                  views={course.currentRegistrants}
+                  price={course.cost}
+                  newPrice={course.cost}
+                />
+              ))}
                   
         </div>
         

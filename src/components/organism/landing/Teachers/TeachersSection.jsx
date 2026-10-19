@@ -1,8 +1,22 @@
+import { useEffect, useState } from "react";
 import Button from "../../../atom/button/Button";
 import TeacherCard from "../../../molecule/teacherCard/TeacherCard";
 import SectionHeader from "../SectionHeader";
 
 export default function TeachersSection() {
+  const [teachers, setTeachers] = useState([]);
+  useEffect(() => {
+  fetch("https://fe-api.hexorix.net/Home/GetTeachers")
+    .then((response) => response.json())
+    .then((data) => {
+      console.log("تعداد اساتید:", data.length);
+  console.log("اطلاعات اساتید:", data);
+      setTeachers(data);
+    })
+    .catch((error) => {
+      console.error("خطا در دریافت اساتید:", error);
+    });
+}, []);
   return (
     <section className="w-full h-full bg-background-default px-16 pt-20 sm:pt-22 lg:pt-24">
       <div className="mx-auto mt-5 flex w-full max-w-328 flex-col items-center bg-background-default ">
@@ -14,12 +28,16 @@ export default function TeachersSection() {
           ></SectionHeader>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-          <TeacherCard />
-          <TeacherCard />
-          <TeacherCard />
-          <TeacherCard />
-        </div>
+       <div className="mt-12 grid grid-cols-1 gap-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+        {teachers.map((teacher) => (
+          <TeacherCard
+            key={teacher.teacherId}
+            fullName={teacher.fullName}
+            courseCounts={teacher.courseCounts}
+            pictureAddress={teacher.pictureAddress}
+          />
+        ))}
+      </div>
 
         <Button
           theme="light_default_primary"
