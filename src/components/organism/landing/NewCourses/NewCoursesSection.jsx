@@ -70,7 +70,7 @@ export default function NewCoursesSection() {
             </SwiperSlide>
           </Swiper>
         </div>
-        <div className="w-[95%] mt-12 grid grid-cols-1 gap-8 gap-y-14 sm:grid-cols-1 lg:grid-cols-3 justify-items-center">
+        <div className="hidden w-[95%] mt-12 grid grid-cols-1 gap-8 gap-y-14 sm:grid-cols-1 lg:grid-cols-3 justify-items-center max-[450px]:grid">
             {courses.map((course) => (
                 <CoursesItemsCard
                   key={course.courseId}
