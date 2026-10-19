@@ -4,7 +4,7 @@ import "../assets/style/index.css";
 
 import { Routes, Route } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
-import Landing from "../pages/Landing";
+import Landing from "../pages/landing";
 
 function App() {
   return (

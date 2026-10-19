@@ -194,20 +194,40 @@ const toggleTheme = () => {
           </div>
         </div>
       </header>
+
+      {isMenuOpen && (
+        <div
+          onClick={() => setIsMenuOpen(false)}
+          className="fixed inset-0 z-[99] @[900px]:hidden"
+        />
+      )}
+      
       <div
-  className={`absolute left-[3vw] right-[3vw]
-    top-[calc(3vw+80px)] z-[100]
-    flex flex-col gap-6 rounded-t-[28px]
-    p-6 shadow-xl bg-header-background 
-    transition-all duration-700 ease-in-out @[900px]:hidden
-    ${
-      isMenuOpen
-        ? "translate-y-0 opacity-100"
-        : "translate-y-70 opacity-0 pointer-events-none"
-    }
-  `}
->
-  <Link to="/">
+          onTouchStart={(e) => {
+            window.touchStartY = e.touches[0].clientY;
+          }}
+
+          onTouchEnd={(e) => {
+            const touchEndY = e.changedTouches[0].clientY;
+
+            if (touchEndY - window.touchStartY > 80) {
+              setIsMenuOpen(false);
+            }
+          }}
+          className={`absolute 
+            fixed bottom-0 left-0 right-0 z-[100]
+            flex flex-col gap-6 rounded-t-[28px]
+            p-6 shadow-[0_-3px_15px_rgba(0,0,0,0.08)] bg-header-background 
+            transition-all duration-700 ease-in-out @[900px]:hidden 
+            ${
+              isMenuOpen
+                ? "translate-y-0 opacity-100"
+                : "translate-y-70 opacity-0 pointer-events-none "
+            }
+          `}
+          >        
+        <div className="flex justify-center w-full h-[30px]"><div className="bg-rectangle-border w-[50px] h-[6px] rounded-[50px] "> </div> </div>
+       <Link to="/">
             <div className="flex items-center justify-between" dir="rtl">
               <div className="font-[400] text-[20px] text-header-menu-text">
                 خانه
