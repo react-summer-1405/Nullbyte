@@ -1,19 +1,14 @@
-
+import { RouterProvider } from "react-router-dom";
 import "../assets/style/font.css";
 import "../assets/style/index.css";
-
-import { Routes, Route } from "react-router-dom";
-import MainLayout from "../layouts/MainLayout";
-import Landing from "../pages/Landing";
-
+import Router from "./router/Router";
+import { Toaster } from "react-hot-toast";
 function App() {
   return (
-    <Routes>
-      <Route element={<MainLayout />}>
-        <Route path="/" element={<Landing />} />
-      </Route>
-    </Routes>
+    <>
+      <RouterProvider router={Router} />
+      <Toaster />
+    </>
   );
 }
-
 export default App;

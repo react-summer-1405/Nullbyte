@@ -47,10 +47,9 @@ body {
   --default-neutral-disabled-bg: #f4f4f4;
   --default-neutral-stroke: #a6a6a6;
 
-  --default-neutral-courses: #DDDDDD;
-  --default-price-courses: #FF6262;
-  --default-new-price-courses: #38FB00;
-
+  --default-neutral-courses: #dddddd;
+  --default-price-courses: #ff6262;
+  --default-new-price-courses: #38fb00;
 
   --default-text-default: #0cbde2;
   --default-text-hover: #0bacce;
@@ -122,12 +121,8 @@ body {
   --footer-icon-lift-btn: #5cd3ec;
   --footer-icon-lift: #ffffff;
 
-
-
-
-  --layout-background:#FFFFFF;
-  --background-carts:#FFFFFF;
-
+  --layout-background: #ffffff;
+  --background-carts: #ffffff;
 
   --header-menu-text: #272727;
   --header-menu-text-secondary: #909090;
@@ -220,8 +215,8 @@ body {
   --landing-hero-text: #4f4f4f;
   --landing-hero-bg-info: #8fe1f2;
   --landing-hero-bg-info2: #dddddd;
-  --landing-comment-background: #F4F4F4;
-  --landing-comment-background-cart: #FFFFFF;
+  --landing-comment-background: #f4f4f4;
+  --landing-comment-background-cart: #ffffff;
   --landing-comment-stars-background: #ffc600;
   --landing-comment-text: #272727;
   --landing-comment-profile-text-heading: #272727;
@@ -244,8 +239,6 @@ body {
   --landing-title-text-heading: #272727;
   --landing-title-text-caption: #a6a6a6;
   --landing-title-line: #0cbde2;
-
-
 }
 
 .dark {
@@ -274,9 +267,9 @@ body {
   --default-neutral-disabled: #4d4d61;
   --default-neutral-disabled-stroke: #5cd3ec;
 
-  --default-neutral-courses: #3C3C3C;
-  --default-price-courses: #FF1515;
-  --default-new-price-courses: #28B200;
+  --default-neutral-courses: #3c3c3c;
+  --default-price-courses: #ff1515;
+  --default-new-price-courses: #28b200;
 
   --default-text-white: #ffffff;
   --default-text-default: #07687c;
@@ -343,8 +336,8 @@ body {
   --success-icon-white: #ffffff;
   --success-icon-green: #28b200;
 
-  --text: #FFFFFF;
-  --text-form: #FFFFFF;
+  --text: #ffffff;
+  --text-form: #ffffff;
 
   --header-background: #2e2e2e;
   --header-icon-btn: #3c3c3c;
@@ -352,13 +345,8 @@ body {
   --header-icon: #ffffff;
   --header-text-color: #ffffff;
 
-
-
-
-  --layout-background:#212121;
-  --background-carts:#2E2E2E;
-
-
+  --layout-background: #212121;
+  --background-carts: #2e2e2e;
 
   --footer-background: #2e2e2e;
   --footer-text-h4: #ffffff;
@@ -399,9 +387,6 @@ body {
   --form-rectangle-line: #b5b5b5;
   --form-text-timer: #ffffff;
 
-
-  
-
   --header-menu-text: #ffffff;
   --header-menu-text-secondary: #909090;
 
@@ -422,8 +407,6 @@ body {
   --landing-top-comment-stars-score: #ffffff;
   --landing-top-comment-profile-btn: #0cbde2;
   --landing-top-comment-profile-btn-number: #054f5f;
-
-
 
   --footer-background: #2e2e2e;
   --footer-text-h4: #ffffff;
@@ -488,8 +471,8 @@ body {
   --landing-hero-text: #ffffff;
   --landing-hero-bg-info: #3dcae8;
   --landing-hero-bg-info2: #cccccc;
-  --landing-comment-background: #2E2E2E;
-  --landing-comment-background-cart: #2E2E2E;
+  --landing-comment-background: #2e2e2e;
+  --landing-comment-background-cart: #2e2e2e;
   --landing-comment-stars-background: #ffc600;
   --landing-comment-text: #ffffff;
   --landing-comment-profile-text-heading: #ffffff;
@@ -578,9 +561,10 @@ body {
   --color-link-signup: var(--form-text-link-sign-up);
   --color-landing-background: var(--landing-background);
   --color-landing-comment-background: var(--landing-comment-background);
-  --color-landing-comment-background-cart: var(--landing-comment-background-cart);
+  --color-landing-comment-background-cart: var(
+    --landing-comment-background-cart
+  );
   --shadow-card: var(--shadow-card);
-
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -589,7 +573,7 @@ body {
     width: 100%;
     padding-bottom: 35px;
   }
-  
+
   .mySwiper .swiper-pagination {
     bottom: 0 !important;
   }
@@ -626,10 +610,6 @@ body {
     border-radius: 40px !important  ;
   }
 }
-
-
-
-
 
 ::view-transition-group(root) {
   animation-duration: 1000ms;
@@ -680,15 +660,6 @@ html:not(.dark)::view-transition-new(root) {
     clip-path: circle(0 at var(--theme-x) var(--theme-y));
   }
 }
-
-
-
-
-
-
-
-
-
 
 @keyframes slideLeft {
   from {
