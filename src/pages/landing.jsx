@@ -1,12 +1,4 @@
 import HeroSection from "../components/organism/landing/hero/HeroSection";
-
-export default function Landing() {
-  return (
-    <div>
-      <HeroSection />
-    </div>
-  );
-}
 import NewCoursesSection from "../components/organism/landing/NewCourses/NewCoursesSection";
 import TeachersSection from "../components/organism/landing/Teachers/TeachersSection";
 import Description from "../components/organism/landing/description/DescriptionSection";
