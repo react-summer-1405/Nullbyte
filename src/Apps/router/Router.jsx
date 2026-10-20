@@ -16,7 +16,7 @@ const Router = createBrowserRouter([
   { element: <VerifyMessage />, path: "/sendcode" },
   { element: <SetNewPassword />, path: "/resetpassword/:code" },
   { element: <Landing />, path: "/" },
-  { element: <ErrorPage />, path: "/error404" },
+  { element: <ErrorPage />, path: "*" },
 ]);
 
 export default Router;
