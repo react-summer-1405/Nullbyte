@@ -1,8 +1,14 @@
-
-export default function SectionHeader({ title, description,img=true }) {
+import { twMerge } from "tailwind-merge";
+export default function SectionHeader({
+  title,
+  description,
+  img = true,
+  lightImgClassName = "",
+  darkImgClassName = "",
+}) {
   return (
     <header className="flex w-full flex-col items-center text-center">
-      <div className="flex flex-col items-center relative">
+      <div className="flex flex-col items-center relative ">
         <h2 className="text-2xl font-bold text-landing-title-text-heading leading-14 relative z-10 sm:text-3xl lg:text-4xl">
           {title}
         </h2>
@@ -12,17 +18,22 @@ export default function SectionHeader({ title, description,img=true }) {
             <img
               src="/images/line-light.svg"
               alt=""
-              className="absolute -bottom-2 -right-1 block h-6.75 w-44.25 dark:hidden  lg:right-0 "
+              className={twMerge(
+                "absolute -bottom-2 -right-1 h-6.75 w-44.25 hidden lg:block dark:hidden lg:right-0",
+                lightImgClassName,
+              )}
             />
 
             <img
               src="/images/line-dark.svg"
               alt=""
-              className="absolute -bottom-3 -right-15 hidden h-6.75 w-44.25 dark:block  lg:right-0 "
+              className={twMerge(
+                "absolute -bottom-2 -right-1 h-6.75 w-44.25 hidden dark:hidden lg:dark:block lg:right-0",
+                darkImgClassName,
+              )}
             />
           </>
         )}
-
       </div>
 
       {description && (

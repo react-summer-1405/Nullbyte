@@ -42,8 +42,8 @@ function LastedNewsCard({
             
 
           <div className="flex items-center gap-[10px] font-bold">
-            <img src="/user.svg" alt="" className="h-[20px] w-[18px]" />
-            <p>{lessons} بازدید</p>
+            <img src="/book.svg" alt="" className="h-[20px] w-[18px]" />
+            <p>{lessons}  دروس</p>
             </div>
             
         </div>
