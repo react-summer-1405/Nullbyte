@@ -7,6 +7,7 @@ import ResetPassword from "../../pages/authentication/resetPassword/ResetPasswor
 import VerifyMessage from "../../pages/authentication/signUp/VerifyMessage";
 import Landing from "../../pages/landing";
 import ErrorPage from "../../pages/error/ErrorPage";
+import CoursesList from "../../pages/coursesList/CoursesList";
 
 const Router = createBrowserRouter([
   { element: <Login />, path: "/login" },
@@ -17,6 +18,7 @@ const Router = createBrowserRouter([
   { element: <SetNewPassword />, path: "/resetpassword/:code" },
   { element: <Landing />, path: "/" },
   { element: <ErrorPage />, path: "*" },
+  { element: <CoursesList />, path: "/courses" },
 ]);
 
 export default Router;
