@@ -239,6 +239,9 @@ body {
   --landing-title-text-heading: #272727;
   --landing-title-text-caption: #a6a6a6;
   --landing-title-line: #0cbde2;
+
+
+
 }
 
 .dark {
@@ -247,6 +250,7 @@ body {
   --default-primary-focus: #054f5f;
   --default-primary-focus-stroke: #054f5f;
   --default-primary-disabled: #5cd3ec;
+    --default-primary-check: #8FE1F2;
 
   --default-outlined-default: #07687c;
   --default-outlined-hover: #054f5f;
@@ -506,7 +510,7 @@ body {
   --color-footer-background: var(--footer-background);
   --color-footer-copyright-background: var(--footer-copyright-background);
   --color-footer-copyright-text: var(--footer-copyright-text);
-  --color-text-h1: var(--text);
+  --color-text: var(--text);
   --color-text-form: var(--text-form);
   --color-form-text-caption: var(--form-text-caption);
   --color-footer-text-h4: var(--footer-text-h4-color);
