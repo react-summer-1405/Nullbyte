@@ -26,10 +26,7 @@ const HeroSection = () => {
 
           <Button
             theme="light_default_primary"
-            className="mt-9 text-base hover:bg-primary-hover font-semibold lg:mt-8 px-9 py-3 text-[20px] rounded-4xl"
-            width="auto"
-            height="auto"
-            radius="9999px"
+            className="mt-9 w-auto h-auto text-base font-semibold lg:mt-8 px-9 py-3 text-[20px] rounded-4xl"
           >
             آموزش رو شروع کنیم
           </Button>
