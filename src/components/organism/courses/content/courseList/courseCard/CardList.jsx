@@ -1,6 +1,13 @@
 import CardDetail from "./cardDetail/DardDetail";
 
-const CardList = () => {
+const CardList = ({
+  title,
+  describe,
+  costPrice,
+  teacherName,
+  upPrice,
+  capacity,
+}) => {
   return (
     <div className="max-w-240 rounded-2xl items-center h-[320px] flex justify-center bg-form-background drop-shadow-2xl ">
       <div className=" flex justify-center items-center h-[300px]  min-h-50 min-w-37.5  max-w-[400px] ">
@@ -12,7 +19,14 @@ const CardList = () => {
         </div>
       </div>
 
-      <CardDetail />
+      <CardDetail
+        title={title}
+        describe={describe}
+        costPrice={costPrice}
+        upPrice={upPrice}
+        teacherName={teacherName}
+        capacity={capacity}
+      />
     </div>
   );
 };

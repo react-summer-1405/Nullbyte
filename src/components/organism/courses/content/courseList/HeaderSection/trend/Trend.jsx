@@ -31,7 +31,7 @@ const Trend = () => {
           viewBox="0 0 22 22"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="text-viewCode-icon"
+          className="text-viewCard-icon"
         >
           <path
             d="M2.15 12.75H19.35C20.5083 12.75 20.75 12.5083 20.75 11.35V10.15C20.75 8.99173 20.5083 8.75 19.35 8.75H2.15C0.991733 8.75 0.75 8.99173 0.75 10.15V11.35C0.75 12.5083 0.991733 12.75 2.15 12.75Z"
@@ -64,7 +64,7 @@ const Trend = () => {
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="text-viewCode-icon"
+            className="text-viewCard-icon"
           >
             <path
               d="M6.05036 9.10073C6.05036 9.10073 10.5028 15.0758 12.0839 15.067C13.665 15.0581 18.0502 9.03343 18.0502 9.03343"

@@ -1,17 +1,18 @@
 import { useDispatch, useSelector } from "react-redux";
 import { setView } from "../../../../../../store/StateManager";
 
-const ViewCard = () => {
+const ViewCard = ({ setpageNumber }) => {
   const dispatch = useDispatch();
   const view = useSelector((state) => state.view.view);
 
   const handleChangeView = (newView) => {
     dispatch(setView(newView));
+    setpageNumber(1);
   };
   return (
-    <div className="w-25 h-12 border flex  gap-2.5 justify-center items-center rounded-2xl  bg-input-background ">
+    <div className="w-25 h-12  flex  gap-2.5 justify-center items-center rounded-2xl  bg-input-background ">
       <div
-        className={`w-10 h-10 cursor-pointer ${view === "grid" ? "bg-viewCard-focus" : "bg-transparent"}  drop-shadow-xl rounded-2xl flex px-1.5 items-center`}
+        className={`w-10 h-10 cursor-pointer  ${view === "grid" ? "bg-viewCard-focus" : "bg-transparent"}   drop-shadow-xl rounded-2xl flex px-1.5 items-center`}
         onClick={() => handleChangeView("grid")}
       >
         <svg

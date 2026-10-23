@@ -4,5 +4,5 @@ export const getCourses = async (params) => {
   const response = await apiClient.get("/Home/GetCoursesWithPagination", {
     params,
   });
-  return response;
+  return response.data;
 };
