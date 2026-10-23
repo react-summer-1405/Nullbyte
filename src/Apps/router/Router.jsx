@@ -1,4 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
+import MainLayout from "../../layouts/MainLayout";
 import Login from "../../pages/authentication/login/Login";
 import SignUp from "../../pages/authentication/signUp/SignUp";
 import SignUpSetPassword from "../../pages/authentication/signUp/SignUpSetPassword";
@@ -6,6 +7,7 @@ import SetNewPassword from "../../pages/authentication/resetPassword/SetNewPassw
 import ResetPassword from "../../pages/authentication/resetPassword/ResetPassword";
 import VerifyMessage from "../../pages/authentication/signUp/VerifyMessage";
 import Landing from "../../pages/landing";
+import CourseDetail from "../../pages/CourseDetail";
 import ErrorPage from "../../pages/error/ErrorPage";
 
 const Router = createBrowserRouter([
@@ -15,7 +17,15 @@ const Router = createBrowserRouter([
   { element: <ResetPassword />, path: "/forgetpassword" },
   { element: <VerifyMessage />, path: "/sendcode" },
   { element: <SetNewPassword />, path: "/resetpassword/:code" },
-  { element: <Landing />, path: "/" },
+
+  {
+    element: <MainLayout />,
+    children: [
+      { element: <Landing />, path: "/" },
+      { element: <CourseDetail />,path: "/course/:courseId" }    
+    ],
+  },
+
   { element: <ErrorPage />, path: "*" },
 ]);
 
