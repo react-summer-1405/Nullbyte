@@ -1,13 +1,14 @@
 import { Form, Formik } from "formik";
 import InputAtom from "../../../../../../atom/codeInput/InputAtom";
-
-const CourseSearch = () => {
+const CourseSearch = ({ onChange }) => {
   return (
     <div>
-      <Formik>
+      <Formik initialValues={{ values: null }}>
         <Form>
           <div className="w-153">
             <InputAtom
+              onChange={(text) => onChange(text.target.value)}
+              name={"values"}
               placeholder={"جستجو دوره ها"}
               className={
                 "h-12 rounded-xl flex flex-row gap-10 outline-none text-form-text-timer placeholder-form-text-timer text-[16px] "

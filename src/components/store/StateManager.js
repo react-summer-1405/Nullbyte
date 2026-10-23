@@ -17,7 +17,7 @@ const signUpSlice = createSlice({
 
 const viewSlice = createSlice({
   name: " view",
-  initialState: { View: "grid" },
+  initialState: { view: "grid" },
   reducers: {
     setView: (state, action) => {
       state.view = action.payload;

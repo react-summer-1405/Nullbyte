@@ -1,13 +1,15 @@
 import Button from "../../atom/button/Button";
-import Star from "../../../assets/icon/star.png";
-const TeacherAndStar = ({ className, teacherName }) => {
+import Star from "../../atom/star/Star";
+const TeacherAndStar = ({ className, teacherName, star }) => {
+  var newWidth = (star / 5) * 83 + "px";
   return (
     <div
-      className={`${className} flex flex-row items-center w-73 justify-between`}
+      className={`${className} relative  h-4 flex flex-row items-center w-83 justify-between`}
     >
-      <img className="w-21 h-4" src={Star} />
+      <Star fill={"#D9D9D9"} className={"absolute"} />
+      <div className={` w- [${newWidth}]  overflow-hidden h-4 absolute `}></div>
       <Button
-        className={"flex justify-center mx-2   items-center rounded-lg  h-8"}
+        className={"flex justify-center    items-center rounded-lg  h-8"}
         theme={"light_default_primary"}
       >
         <svg

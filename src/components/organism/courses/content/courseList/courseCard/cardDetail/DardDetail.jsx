@@ -2,31 +2,38 @@ import Button from "../../../../../../atom/button/Button";
 import TeacherAndStar from "../../../../../../molecule/teacherCard/TeacherAndStar";
 import Price from "../../../../../../atom/price/Price";
 import Member from "../../../../../../molecule/member/Member";
-const DardDetail = () => {
+const DardDetail = ({
+  title,
+  describe,
+  teacherName,
+  costPrice,
+  upPrice,
+  capacity,
+}) => {
   return (
-    <div className="w-[512px] h-[295px]  gap-4 flex flex-col justify-center items-start relative text-landing-title-text-heading">
+    <div className="w-lg max-h-73  gap-4 flex flex-col justify-center items-start relative text-landing-title-text-heading">
       <div className="flex flex-col leading-5 gap-5">
         <h3 className=" min-[700px]:text-[20px] min-[600px]:text-[17px] min-[400px]:text-[15px]  font-bold   text-right ">
-          آموزش جامع Node.js
+          {title}
         </h3>
 
-        <p className="max-[378px]:mt-26 w-fill  min-[700px]:text-[15px] min-[600px]:text-[13px] min-[400px]:text-[10px] font-bold ">
-          Node.js یک پلتفرم قدرتمند برای توسعهٔ برنامههای سرور با استفاده از
-          جاوااسکریپت است. با استفاده از Node.js، میتوانید اپلیکیشنهای سریع و
-          مقیاسپذیر بسازید. یادگیری آن آسان است، بهخصوص اگر با جاوااسکریپت آشنا
-          باشید.
+        <p className="max-[378px]:mt-26 w-fill w-[97%] line-clamp-3 min-[700px]:text-[15px] min-[600px]:text-[13px] min-[400px]:text-[10px] font-bold ">
+          {describe}
         </p>
       </div>
-      <div className="flex justify-between w-full h-14   items-center ">
+      <div className="flex justify-between w-[97%] h-14   items-center ">
         <Price />
-        <Member />
+        <Member capacity={capacity} />
       </div>
-
-      <TeacherAndStar className={"w-full h-8 flex-row-reverse"} />
+      {/* 
+      <TeacherAndStar
+        teacherName={teacherName}
+        className={"w-full h-8 flex-row-reverse"}
+      /> */}
       <div className="flex items-end justify-end w-full">
         <Button
           theme="light_default_primary"
-          className="mx-0! mb-0!   w-44 h-12     max-[605px]:hidden left-0  text-base rounded-xl hover:bg-primary-hover font-semibold lg:mt-4 px-5 py-3 text-[16px]"
+          className="mx-0! mb-0!   w-44 h-12     max-[605px]:hidden left-3 relative  text-base rounded-xl hover:bg-primary-hover font-semibold lg:mt-4 px-5 py-3 text-[16px]"
         >
           <svg
             width="22"
