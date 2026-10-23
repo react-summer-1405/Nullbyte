@@ -104,6 +104,8 @@ body {
   --success-icon-white: #ffffff;
   --success-icon-green: #7afc54;
 
+  --viewCard-icon: #141b34;
+  --viewCard-focus: #ffff;
   --text: #272727;
   --text-form: #272727;
   --form-text-neutral: #a6a6a6;
@@ -118,6 +120,8 @@ body {
   --footer-text-h4-color: #272727;
   --footer-text-list-color: #838383;
   --footer-text-introduction-color: #838383;
+
+  --filter-icon: #909090;
 
   --footer-icon-lift-btn: #5cd3ec;
   --footer-icon-lift: #ffffff;
@@ -242,7 +246,7 @@ body {
   --landing-title-text-caption: #a6a6a6;
   --landing-title-line: #0cbde2;
 
-  --comment-reply-background:#F4F4F4;
+
 
 }
 
@@ -252,6 +256,7 @@ body {
   --default-primary-focus: #054f5f;
   --default-primary-focus-stroke: #054f5f;
   --default-primary-disabled: #5cd3ec;
+    --default-primary-check: #8FE1F2;
 
   --default-outlined-default: #07687c;
   --default-outlined-hover: #054f5f;
@@ -271,7 +276,7 @@ body {
   --default-neutral-focus-stroke: #054f5f;
   --default-neutral-disabled: #4d4d61;
   --default-neutral-disabled-stroke: #5cd3ec;
-
+  --default-text-neutral: #ffff;
   --default-neutral-courses: #3c3c3c;
   --default-price-courses: #ff1515;
   --default-new-price-courses: #28b200;
@@ -291,6 +296,9 @@ body {
   --default-icon-disabled: #5cd3ec;
 
   --default-neutral-icon-default: #0cbde2;
+
+  --viewCard-icon: #ffff;
+  --viewCard-focus: #4f4f4f;
 
   --danger-primary-default: #b50f0f;
   --danger-primary-stroke: #8c0c0c;
@@ -373,8 +381,11 @@ body {
   --footer-icon-instagram-btn: #2196f3;
   --footer-icon-instagram: #ffffff;
 
+  --filter-icon: #ffffff;
+
   --form-background: #2e2e2e;
   --form-text-heading: #ffffff;
+
   --form-text-caption: #a6a6a6;
   --form-input-background: #4f4f4f;
   --form-input-text: #ffffff;
@@ -449,6 +460,7 @@ body {
 @theme inline {
   --color-header-background: var(--header-background);
   --color-header-text: var(--header-text-color);
+  --coloe-header-icon: var(--header-icon-btn);
   --color-header-menu-text: var(--header-menu-text);
   --color-header-menu-text-secondary: var(--header-menu-text-secondary);
   --color-footer-text: var(--footer-text-h4);
@@ -456,7 +468,7 @@ body {
   --color-footer-background: var(--footer-background);
   --color-footer-copyright-background: var(--footer-copyright-background);
   --color-footer-copyright-text: var(--footer-copyright-text);
-  --color-text-h1: var(--text);
+  --color-text: var(--text);
   --color-text-form: var(--text-form);
   --color-form-text-caption: var(--form-text-caption);
   --color-form-price: var(--form-price);
@@ -489,6 +501,7 @@ body {
   --color-danger-neutral: var(--danger-neutral-default);
   --color-warning-default: var(--warning-primary-default);
   --color-warning-neutral: var(--warning-neutral-default);
+  --color-warning-neutral-light: var(--warning-neutral-light);
   --color-success-default: var(--success-primary-default);
   --color-success-neutral: var(--success-neutral-default);
   --color-landing-hero-highlight: var(--landing-hero-highlight);
@@ -503,6 +516,7 @@ body {
   --color-primary-check: var(--default-primary-check);
   --color-neutral-stroke: var(--default-neutral-stroke);
   --color-text-remember: var(--form-text-remember);
+  --color-form-text-timer: var(--form-text-timer);
   --color-form-background: var(--form-background);
   --color-input-background: var(--form-input-background);
   --color-input-text: var(--form-input-text);
@@ -512,10 +526,14 @@ body {
   --color-link-signup: var(--form-text-link-sign-up);
   --color-landing-background: var(--landing-background);
   --color-landing-comment-background: var(--landing-comment-background);
-  --color-comment-reply-background: var(--comment-reply-background);
-
-  
+  --color-landing-comment-background-cart: var(
+    --landing-comment-background-cart
+  );
+  --color-filter-icon: var(--filter-icon);
   --shadow-card: var(--shadow-card);
+  --color-viewCard-icon: var(--viewCard-icon);
+  --color-viewCard-focus: var(--viewCard-focus);
+  --color-range-thumb: var(--range-thumb);
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -642,48 +660,34 @@ html:not(.dark)::view-transition-new(root) {
   flex-shrink: 0;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-.about-course {
+@utility range-thumb {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
   width: 100%;
-}
+  height: 100%;
+  appearance: none;
+  background: transparent;
 
-.about-course__img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 800 / 550;
-  min-height: 350px;
-  object-fit: cover;
+  &::-webkit-slider-thumb {
+    pointer-events: auto;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 4px solid var(--color-range-thumb);
+    background: var(--color-range-thumb);
+    cursor: pointer;
+  }
 
-  --r: 24px;
-  --nw: 200px;  
-  --nh: 55px;  
-  --nr: 20px;
-
-  clip-path: shape(
-    from var(--r) 0,
-    hline to calc(100% - var(--r)),
-    arc to 100% var(--r) of var(--r) cw,
-    vline to calc(100% - var(--r)),
-    arc to calc(100% - var(--r)) 100% of var(--r) cw,
-    hline to calc(var(--nw) + var(--nr)),
-    arc to var(--nw) calc(100% - var(--nr)) of var(--nr) cw,
-    vline to calc(100% - var(--nh) + var(--nr)),
-    arc to calc(var(--nw) - var(--nr)) calc(100% - var(--nh)) of var(--nr) ccw,
-    hline to var(--r),
-    arc to 0 calc(100% - var(--nh) - var(--r)) of var(--r) cw,
-    vline to var(--r),
-    arc to var(--r) 0 of var(--r) cw
-  );
+  &::-moz-range-thumb {
+    pointer-events: auto;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 4px solid var(--color-range-thumb);
+    background: var(--color-range-thumb);
+    cursor: pointer;
+  }
 }
