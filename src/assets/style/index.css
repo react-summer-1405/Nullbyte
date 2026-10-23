@@ -14,9 +14,10 @@ body {
 
 :root {
   --shadow-card:
-    0px 3px 8px 0px #0000000a, 0px 14px 14px 0px #0000000a,
-    0px 31px 19px 0px #00000005, 0px 56px 22px 0px #00000003,
-    0px 87px 24px 0px #00000000;
+  0px 5px 15px 0px #0000000a,
+  0px 20px 30px 0px #0000000a,
+  0px 40px 45px 0px #00000005,
+  0px 60px 60px 0px #00000003;
 
   --default-primary-default: #0cbde2;
   --default-primary-hover: #0bacce;
@@ -214,6 +215,7 @@ body {
   --form-rectangle-text: #0986a0;
   --form-rectangle-line: #b5b5b5;
   --form-text-timer: #272727;
+  --form-price: #3dcae8;
 
   --landing-hero-highlight: #5cd3ec;
   --landing-hero-text: #4f4f4f;
@@ -422,64 +424,6 @@ body {
   --landing-top-comment-profile-btn: #0cbde2;
   --landing-top-comment-profile-btn-number: #054f5f;
 
-  --footer-background: #2e2e2e;
-  --footer-text-h4: #ffffff;
-  --footer-text-list: #cccccc;
-  --footer-text-introduction: #cccccc;
-  --footer-icon-lift-btn: #0bacce;
-  --footer-icon-lift: #ffffff;
-  --footer-copyright-background: #4f4f4f;
-  --footer-copyright-text: #ffffff;
-  --footer-copyright-icon: #ffffff;
-  --footer-icon-linkedin-btn: #263238;
-  --footer-icon-linkedin: #ffffff;
-  --footer-icon-whatsapp-btn: #263238;
-  --footer-icon-whatsapp: #ffffff;
-  --footer-icon-facebook-btn: #263238;
-  --footer-icon-facebook: #ffffff;
-  --footer-icon-twitter-btn: #263238;
-  --footer-icon-twitter: #ffffff;
-  --footer-icon-instagram-btn: #2196f3;
-  --footer-icon-instagram: #ffffff;
-
-  --form-background: #2e2e2e;
-  --form-text-heading: #ffffff;
-  --form-text-caption: #a6a6a6;
-  --form-input-background: #4f4f4f;
-  --form-input-text: #ffffff;
-  --form-input-icon: #ffffff;
-  --form-checkbox-background: #e7f8fc;
-  --form-checkbox-border: #a6a6a6;
-  --form-text-remember: #ffffff;
-  --form-text-forgot-password: #a6a6a6;
-  --form-text-no-user-account: #ffffff;
-  --form-text-link-sign-up: #0cbde2;
-  --form-rectangle-background: #f4f4f4;
-  --form-rectangle-border: #dddddd;
-  --form-rectangle-border-onclick: #0cbde2;
-  --form-rectangle-text: #0986a0;
-  --form-rectangle-line: #b5b5b5;
-  --form-text-timer: #ffffff;
-
-  --footer-background: #2e2e2e;
-  --footer-text-h4: #ffffff;
-  --footer-text-list-color: #cccccc;
-  --footer-text-introduction: #cccccc;
-  --footer-icon-lift-btn: #0bacce;
-  --footer-icon-lift: #ffffff;
-  --footer-copyright-background: #4f4f4f;
-  --footer-copyright-text: #ffffff;
-  --footer-copyright-icon: #ffffff;
-  --footer-icon-linkedin-btn: #263238;
-  --footer-icon-linkedin: #ffffff;
-  --footer-icon-whatsapp-btn: #263238;
-  --footer-icon-whatsapp: #ffffff;
-  --footer-icon-facebook-btn: #263238;
-  --footer-icon-facebook: #ffffff;
-  --footer-icon-twitter-btn: #263238;
-  --footer-icon-twitter: #ffffff;
-  --footer-icon-instagram-btn: #2196f3;
-  --footer-icon-instagram: #ffffff;
 
   --landing-hero-highlight: #0986a0;
   --landing-hero-text: #ffffff;
@@ -508,6 +452,9 @@ body {
   --landing-title-text-heading: #ffffff;
   --landing-title-text-caption: #ffffff;
   --landing-title-line: #0986a0;
+
+
+  --comment-reply-background:#3C3C3C;
 }
 
 @theme inline {
@@ -524,6 +471,7 @@ body {
   --color-text: var(--text);
   --color-text-form: var(--text-form);
   --color-form-text-caption: var(--form-text-caption);
+  --color-form-price: var(--form-price);
   --color-footer-text-h4: var(--footer-text-h4-color);
   --color-layout-background: var(--layout-background);
   --color-background-carts: var(--background-carts);

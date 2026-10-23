@@ -227,7 +227,9 @@ const toggleTheme = () => {
           `}
           >        
         <div className="flex justify-center w-full h-[30px]"><div className="bg-rectangle-border w-[50px] h-[6px] rounded-[50px] "> </div> </div>
-       <Link to="/">
+       <Link 
+       onClick={() => setIsMenuOpen((prev) => !prev)}
+       to="/">
             <div className="flex items-center justify-between" dir="rtl">
               <div className="font-[400] text-[20px] text-header-menu-text">
                 خانه
@@ -238,7 +240,9 @@ const toggleTheme = () => {
             </div>
           </Link>
 
-          <Link to="/">
+          <Link 
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          to="/">
             <div className="flex items-center justify-between" dir="rtl">
               <div className="font-[400] text-[20px] text-header-menu-text">
                 دوره‌ها
@@ -249,7 +253,9 @@ const toggleTheme = () => {
             </div>
           </Link>
 
-          <Link to="/">
+          <Link 
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          to="/">
             <div className="flex items-center justify-between" dir="rtl">
               <div className="font-[400] text-[20px] text-header-menu-text">
                 اساتید
@@ -260,7 +266,9 @@ const toggleTheme = () => {
             </div>
           </Link>
 
-          <Link to="/">
+          <Link 
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          to="/">
             <div className="flex items-center justify-between" dir="rtl">
               <div className="font-[400] text-[20px] text-header-menu-text">
                 اخبار و مقالات
@@ -271,7 +279,9 @@ const toggleTheme = () => {
             </div>
           </Link>
 
-          <Link to="/">
+          <Link 
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          to="/">
             <div className="flex items-center justify-between" dir="rtl">
               <div className="font-[400] text-[20px] text-header-menu-text">
                 ارتباط با ما

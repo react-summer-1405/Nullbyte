@@ -1,7 +1,13 @@
 import Button from "../../atom/button/Button";
 
-const CourseCard = ({ variant = "default" }) => {
-  const isFeatured = variant === "featured";
+const CourseCard = ({
+  variant = "default",
+  title,
+  description,
+  price,
+  newPrice,
+  image,
+}) => {
   return (
     <div className="w-full   h-75 mb-[40px] flex justify-center ">
       <div className= " flex justify-center items-center h-75 min-h-[200px] min-w-[150px]  max-w-[300px] ">
@@ -15,19 +21,16 @@ const CourseCard = ({ variant = "default" }) => {
       </div>
 
       <div className="w-[671px] h-auto relative text-landing-title-text-heading">
-        <h3 className=" min-[700px]:text-[20px] min-[600px]:text-[17px] min-[400px]:text-[15px]  font-bold  leading-28 text-right ">آموزش جامع Node.js</h3>
+        <h3 className=" min-[700px]:text-[20px] min-[600px]:text-[17px] min-[400px]:text-[15px]  font-bold  leading-28 text-right "> {title} </h3>
 
         <p className="max-[378px]:mt-26 w-fill  min-[700px]:text-[15px] min-[600px]:text-[13px] min-[400px]:text-[10px] font-bold ">
-          Node.js یک پلتفرم قدرتمند برای توسعهٔ برنامههای سرور با استفاده از
-          جاوااسکریپت است. با استفاده از Node.js، میتوانید اپلیکیشنهای سریع و
-          مقیاسپذیر بسازید. یادگیری آن آسان است، بهخصوص اگر با جاوااسکریپت آشنا
-          باشید.
+          {description}
         </p>
 
         <div className=" mt-4 flex gap-4 ">
           <div className="relative flex max-[600px]:h-[30px] ">
             <div className="relative rounded-4xl bg-danger-neutral-light min-[700px]:text-[15px] min-[600px]:text-[13px] min-[400px]:text-[10px] px-[30px] max-[600px]:pr-[15px]  py-[5%] font-bold text-danger-primary-stroke ">
-              <span className="line-through"> 40.000تومان</span>
+              <span className="line-through"> {price} تومان</span>
             </div>
             <div className="rounded-full text-danger-primary-stroke absolute -left-4 -top-1 bg-white border border-[#054F5F] font-bold
               flex justify-center items-center w-[45px]  max-[600px]:w-[35px]  h-[45px] max-[600px]:h-[35px] min-[600px]:text-[18px] min-[400px]:text-[13px]">
@@ -36,7 +39,7 @@ const CourseCard = ({ variant = "default" }) => {
           </div>
 
           <div className=" rounded-4xl bg-success-neutral-light text-base  min-[700px]:text-[15px] min-[600px]:text-[13px] min-[400px]:text-[10px]   px-2 mr-4 py-2 font-bold text-success-primary-strong">
-            <span> 40.000تومان</span>
+            <span> {newPrice} تومان</span>
           </div>
         </div>
 
