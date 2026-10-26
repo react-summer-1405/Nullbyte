@@ -3,8 +3,14 @@ import InputAtom from "../../../../../atom/codeInput/InputAtom";
 import FilterHeader from "../../../../../molecule/filterHeaderSection/FilterHeader";
 import CheckBox from "../../../../../atom/codeInput/CheckBox";
 import { useState } from "react";
+import { useTeachers } from "../../hooks/Usecourses";
 const TeachersFilter = () => {
   const [open, setopen] = useState(false);
+
+  const { data } = useTeachers();
+  const teachers = data?.teacherName ?? [];
+  console.log(teachers);
+  console.log(data);
   return (
     <div
       className={`w-74 ${open ? "max-h-100 overflow-y-auto" : ""} max-h-10 overflow-hidden cursor-pointer  border-b border-[#CCCCCC] pb-4`}
@@ -48,7 +54,7 @@ const TeachersFilter = () => {
         </Formik>
       </div>
       <div className="">
-        {["bahr", "sadati", "heshmati"].map((value, index) => {
+        {teachers.map((value, index) => {
           return (
             <div key={index}>
               <CheckBox text={value} />

@@ -7,3 +7,7 @@ export const getNews = async (params) => {
 
   return response.data;
 };
+export const getTeachers = async () => {
+  const response = await apiClient.get("/Home/GetTeachers");
+  return response.data;
+};

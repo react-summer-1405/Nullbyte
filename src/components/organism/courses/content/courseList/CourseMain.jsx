@@ -2,20 +2,13 @@ import { useSelector } from "react-redux";
 import CourseListHeader from "./HeaderSection/CourseListHeader";
 import CardDefault from "./courseCard/CardDefault";
 import CardList from "./courseCard/CardList";
-import { getCourses } from "../../../../../core/service/courseList/CourseList";
-import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { useCourses } from "../hooks/Usecourses";
 const CourseMain = () => {
   const view = useSelector((state) => state.view.view);
   const [text, setText] = useState("");
 
-  const { data } = useQuery({
-    queryKey: ["course"],
-    queryFn: () => getCourses({ PageNumber: 1, RowsOfPage: 10 }),
-    gcTime: 1000 * 60 * 30,
-    staleTime: 1000 * 60 * 5,
-  });
-
+  const { data } = useCourses();
   const courses = data?.courseFilterDtos ?? [];
 
   const filteredCourses = courses.filter((course) =>
