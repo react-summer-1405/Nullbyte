@@ -31,6 +31,8 @@ body {
   --default-outlined-focus-stroke: #054f5f;
   --default-outlined-disabled: #8fe1f2;
 
+  --default-map-bg: #8fe1f2;
+
   --default-link-default: #0cbde2;
   --default-link-hover: #0bacce;
   --default-link-focus: #0986a0;
@@ -108,6 +110,8 @@ body {
   --text: #272727;
   --text-form: #272727;
   --form-text-neutral: #a6a6a6;
+
+  --text-address: #000000;
 
   --header-background: #ffffff;
   --header-icon-btn: #ffffff;
@@ -195,7 +199,7 @@ body {
 
   --footer-icon-instagram-btn: #2196f3;
   --footer-icon-instagram: #ffffff;
-
+  --input-send-Message: #6d6c80;
   --form-background: #ffffff;
   --form-text-heading: #272727;
   --form-text-caption: #a6a6a6;
@@ -244,8 +248,7 @@ body {
   --landing-title-text-caption: #a6a6a6;
   --landing-title-line: #0cbde2;
 
-
-
+  --address-bg: #ffffff;
 }
 
 .dark {
@@ -254,7 +257,7 @@ body {
   --default-primary-focus: #054f5f;
   --default-primary-focus-stroke: #054f5f;
   --default-primary-disabled: #5cd3ec;
-    --default-primary-check: #8FE1F2;
+  --default-primary-check: #8fe1f2;
 
   --default-outlined-default: #07687c;
   --default-outlined-hover: #054f5f;
@@ -268,6 +271,8 @@ body {
   --default-link-focus-stroke: #054f5f;
   --default-link-disabled: #5cd3ec;
 
+  --default-map-bg: #2e2e2e;
+
   --default-neutral-default: #212139;
   --default-neutral-hover: #212139;
   --default-neutral-focus: #212139;
@@ -278,6 +283,8 @@ body {
   --default-neutral-courses: #3c3c3c;
   --default-price-courses: #ff1515;
   --default-new-price-courses: #28b200;
+
+  --text-address: #ffffff;
 
   --default-text-white: #ffffff;
   --default-text-default: #07687c;
@@ -378,6 +385,8 @@ body {
   --footer-icon-twitter: #ffffff;
   --footer-icon-instagram-btn: #2196f3;
   --footer-icon-instagram: #ffffff;
+
+  --address-bg: #4f4f4f;
 
   --filter-icon: #ffffff;
 
@@ -508,6 +517,8 @@ body {
   --landing-title-text-heading: #ffffff;
   --landing-title-text-caption: #ffffff;
   --landing-title-line: #0986a0;
+
+  --input-send-Message: #ffffff;
 }
 
 @theme inline {
@@ -586,6 +597,12 @@ body {
   --color-viewCard-icon: var(--viewCard-icon);
   --color-viewCard-focus: var(--viewCard-focus);
   --color-range-thumb: var(--range-thumb);
+  --color-text-header: var(--form-text-heading);
+  --color-text-caption: var(--form-rectangle-line);
+  --color-send-message: var(--input-send-Message);
+  --color-map-bg: var(--default-map-bg);
+  --color-address-bg: var(--address-bg);
+  --color-text-address: var(--text-address);
 }
 @custom-variant dark (&:where(.dark, .dark *));
 

@@ -8,7 +8,8 @@ import VerifyMessage from "../../pages/authentication/signUp/VerifyMessage";
 import Landing from "../../pages/landing";
 import ErrorPage from "../../pages/error/ErrorPage";
 import NewsList from "../../pages/NewsList";
-
+import CoursesList from "../../pages/coursesList/CoursesList";
+import ContractUs from "../../pages/contractUs/ContractUs";
 const Router = createBrowserRouter([
   { element: <Login />, path: "/login" },
   { element: <SignUp />, path: "/sendverifymessage" },
@@ -19,6 +20,8 @@ const Router = createBrowserRouter([
   { element: <Landing />, path: "/" },
   { element: <ErrorPage />, path: "*" },
   { element: <NewsList />, path: "/newsList" },
+  { element: <CoursesList />, path: "/courses" },
+  { element: <ContractUs />, path: "/contractus" },
 ]);
 
 export default Router;
