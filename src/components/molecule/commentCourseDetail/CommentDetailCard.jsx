@@ -10,7 +10,7 @@ export default function CommentDetailCard({ comment }) {
 
 
         <div className="flex flex-col gap-2">
-          <h3 className="min-[1024px]:text-[20px] font-bold text-text-h1">
+          <h3 className="min-[1024px]:text-[20px] font-bold text-text">
             {comment.fullName}
           </h3>
           <span className="text-sm text-[#AAAAAA]">

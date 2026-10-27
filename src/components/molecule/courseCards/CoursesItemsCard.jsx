@@ -1,4 +1,4 @@
-import Star from "../../../components/molecule/courseCards/Star";
+import Star from "./CourseRating";
 function CoursesItemsCard({
   title,
   description,
