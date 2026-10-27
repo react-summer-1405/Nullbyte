@@ -14,11 +14,9 @@ body {
 
 :root {
   --shadow-card:
-  0px 5px 15px 0px #0000000a,
-  0px 20px 30px 0px #0000000a,
-  0px 40px 45px 0px #00000005,
-  0px 60px 60px 0px #00000003;
-
+    0px 5px 15px 0px #0000000a, 0px 20px 30px 0px #0000000a,
+    0px 40px 45px 0px #00000005, 0px 60px 60px 0px #00000003;
+  --range-thumb: #0cbde2;
   --default-primary-default: #0cbde2;
   --default-primary-hover: #0bacce;
   --default-primary-focus: #0986a0;
@@ -31,6 +29,8 @@ body {
   --default-outlined-focus: #0986a0;
   --default-outlined-focus-stroke: #054f5f;
   --default-outlined-disabled: #8fe1f2;
+
+  --default-map-bg: #8fe1f2;
 
   --default-link-default: #0cbde2;
   --default-link-hover: #0bacce;
@@ -109,6 +109,8 @@ body {
   --text: #272727;
   --text-form: #272727;
   --form-text-neutral: #a6a6a6;
+
+  --text-address: #000000;
 
   --header-background: #ffffff;
   --header-icon-btn: #ffffff;
@@ -196,7 +198,7 @@ body {
 
   --footer-icon-instagram-btn: #2196f3;
   --footer-icon-instagram: #ffffff;
-
+  --input-send-Message: #6d6c80;
   --form-background: #ffffff;
   --form-text-heading: #272727;
   --form-text-caption: #a6a6a6;
@@ -246,8 +248,7 @@ body {
   --landing-title-text-caption: #a6a6a6;
   --landing-title-line: #0cbde2;
 
-
-
+  --address-bg: #ffffff;
 }
 
 .dark {
@@ -256,7 +257,7 @@ body {
   --default-primary-focus: #054f5f;
   --default-primary-focus-stroke: #054f5f;
   --default-primary-disabled: #5cd3ec;
-    --default-primary-check: #8FE1F2;
+  --default-primary-check: #8fe1f2;
 
   --default-outlined-default: #07687c;
   --default-outlined-hover: #054f5f;
@@ -270,6 +271,8 @@ body {
   --default-link-focus-stroke: #054f5f;
   --default-link-disabled: #5cd3ec;
 
+  --default-map-bg: #2e2e2e;
+
   --default-neutral-default: #212139;
   --default-neutral-hover: #212139;
   --default-neutral-focus: #212139;
@@ -280,6 +283,8 @@ body {
   --default-neutral-courses: #3c3c3c;
   --default-price-courses: #ff1515;
   --default-new-price-courses: #28b200;
+
+  --text-address: #ffffff;
 
   --default-text-white: #ffffff;
   --default-text-default: #07687c;
@@ -381,6 +386,8 @@ body {
   --footer-icon-instagram-btn: #2196f3;
   --footer-icon-instagram: #ffffff;
 
+  --address-bg: #4f4f4f;
+
   --filter-icon: #ffffff;
 
   --form-background: #2e2e2e;
@@ -424,7 +431,6 @@ body {
   --landing-top-comment-profile-btn: #0cbde2;
   --landing-top-comment-profile-btn-number: #054f5f;
 
-
   --landing-hero-highlight: #0986a0;
   --landing-hero-text: #ffffff;
   --landing-hero-bg-info: #3dcae8;
@@ -453,8 +459,9 @@ body {
   --landing-title-text-caption: #ffffff;
   --landing-title-line: #0986a0;
 
+  --input-send-Message: #ffffff;
 
-  --comment-reply-background:#3C3C3C;
+  --comment-reply-background: #3c3c3c;
 }
 
 @theme inline {
@@ -534,6 +541,12 @@ body {
   --color-viewCard-icon: var(--viewCard-icon);
   --color-viewCard-focus: var(--viewCard-focus);
   --color-range-thumb: var(--range-thumb);
+  --color-text-header: var(--form-text-heading);
+  --color-text-caption: var(--form-rectangle-line);
+  --color-send-message: var(--input-send-Message);
+  --color-map-bg: var(--default-map-bg);
+  --color-address-bg: var(--address-bg);
+  --color-text-address: var(--text-address);
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -682,17 +695,26 @@ html:not(.dark)::view-transition-new(root) {
 @utility range-thumb {
   pointer-events: none;
   position: absolute;
-  inset: 0;
+  top: 50%;
+  transform: translateY(-50%);
   margin: 0;
 <<<<<<< HEAD
   width: 100%;
-  height: 100%;
+  height: 18px;
   appearance: none;
   background: transparent;
+
+  &::-webkit-slider-runnable-track {
+    background: transparent;
+  }
+  &::-moz-range-track {
+    background: transparent;
+  }
 
   &::-webkit-slider-thumb {
     pointer-events: auto;
     appearance: none;
+    box-sizing: border-box;
     width: 18px;
     height: 18px;
     border-radius: 9999px;
@@ -703,12 +725,20 @@ html:not(.dark)::view-transition-new(root) {
 
   &::-moz-range-thumb {
     pointer-events: auto;
+    box-sizing: border-box;
     width: 18px;
     height: 18px;
     border-radius: 9999px;
     border: 4px solid var(--color-range-thumb);
     background: var(--color-range-thumb);
     cursor: pointer;
+  }
+
+  &:disabled::-webkit-slider-thumb,
+  &:disabled::-moz-range-thumb {
+    background: #ccc;
+    border-color: #ccc;
+    cursor: not-allowed;
   }
 }
 

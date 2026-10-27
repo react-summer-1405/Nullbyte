@@ -82,3 +82,7 @@ export const addCourseLike = async (courseId) => {
 
   return response.data;
 };
+export const getTeachers = async () => {
+  const response = await apiClient.get("/Home/GetTeachers");
+  return response.data;
+};
