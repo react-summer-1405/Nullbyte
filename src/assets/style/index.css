@@ -684,21 +684,12 @@ html:not(.dark)::view-transition-new(root) {
   flex-shrink: 0;
 }
 
-<<<<<<< HEAD
-
-
-
-
-
-=======
->>>>>>> origin/feature/course-detail
 @utility range-thumb {
   pointer-events: none;
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   margin: 0;
-<<<<<<< HEAD
   width: 100%;
   height: 18px;
   appearance: none;
@@ -707,6 +698,7 @@ html:not(.dark)::view-transition-new(root) {
   &::-webkit-slider-runnable-track {
     background: transparent;
   }
+
   &::-moz-range-track {
     background: transparent;
   }
@@ -742,12 +734,6 @@ html:not(.dark)::view-transition-new(root) {
   }
 }
 
-
-
-
-
-
-
 .about-course {
   width: 100%;
   max-width: 850px;
@@ -760,8 +746,8 @@ html:not(.dark)::view-transition-new(root) {
   object-fit: cover;
 
   --r: 24px;
-  --nw: 190px;  
-  --nh: 60px;   
+  --nw: 190px;
+  --nh: 60px;
   --nr: 20px;
 
   clip-path: shape(
@@ -780,31 +766,3 @@ html:not(.dark)::view-transition-new(root) {
     arc to var(--r) 0 of var(--r) cw
   );
 }
-=======
-  width: 100%;
-  height: 100%;
-  appearance: none;
-  background: transparent;
-
-  &::-webkit-slider-thumb {
-    pointer-events: auto;
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 9999px;
-    border: 4px solid var(--color-range-thumb);
-    background: var(--color-range-thumb);
-    cursor: pointer;
-  }
-
-  &::-moz-range-thumb {
-    pointer-events: auto;
-    width: 18px;
-    height: 18px;
-    border-radius: 9999px;
-    border: 4px solid var(--color-range-thumb);
-    background: var(--color-range-thumb);
-    cursor: pointer;
-  }
-}
->>>>>>> origin/feature/course-detail
