@@ -70,16 +70,6 @@ function LastedNewsCard({
             <p>{views} بازدید</p>
           </div>
 
-          <div className="flex items-center gap-[10px] font-bold">
-            <img src="/book.svg" alt="" className="h-[20px] w-[18px]" />
-<<<<<<< HEAD
-            <p>{lessons} دروس</p>
-          </div>
-=======
-            <p>{lessons}  دروس</p>
-            </div>
-            
->>>>>>> origin/feature/course-detail
         </div>
       </div>
     </div>
