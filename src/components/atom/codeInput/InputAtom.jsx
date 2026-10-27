@@ -1,6 +1,14 @@
 import { Field } from "formik";
 
-const InputAtom = ({ className, name, placeholder, children, type, them }) => {
+const InputAtom = ({
+  className,
+  name,
+  placeholder,
+  children,
+  type,
+  them,
+  onChange,
+}) => {
   const borderColor = {
     Error: "outline-danger-default text-danger-default",
 
@@ -15,6 +23,7 @@ const InputAtom = ({ className, name, placeholder, children, type, them }) => {
       <Field
         name={name}
         type={type}
+        onChange={onChange}
         placeholder={placeholder}
         className={` ${className} bg-input-background min-w-0 w-full  text[20px]  ${children ? "pr-10 w-5 h-5" : ""} ${borderColor[them]} `}
       ></Field>

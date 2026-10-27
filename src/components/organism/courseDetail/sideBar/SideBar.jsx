@@ -1,50 +1,43 @@
-import { useEffect, useState } from "react";
+
 import StarRating from "../../../organism/courseDetail/sideBar/StarRating";
 import Button from "../../../atom/button/Button";
+import useCourseDetails from "../../../../core/hooks/useCourseDetail/useCourseDetails";
 
 export default function SideBar({ courseId }) {
-  const [course, setCourse] = useState(null);
+  const { data: course, isLoading, isError } = useCourseDetails(courseId);
 
-  useEffect(() => {
-    if (!courseId) return;
+  if (isLoading) return null;
+  if (isError || !course) return null;
 
-    fetch(
-      `https://fe-api.hexorix.net/Home/GetCourseDetails?CourseId=${courseId}`
-    )
-      .then((res) => res.json())
-      .then((data) => setCourse(data));
-  }, [courseId]);
+  const info = [
+    ["دانشجویان", course.studentCount ?? 0, "student"],
+    [
+      "وضعیت",
+      course.courseStatusName || course.statusName || "نامشخص",
+      "detail",
+    ],
+    [
+      "شروع",
+      course.startTime
+        ? new Date(course.startTime).toLocaleDateString("fa-IR")
+        : "مشخص نشده",
+      "start",
+    ],
+    [
+      "پایان",
+      course.endTime
+        ? new Date(course.endTime).toLocaleDateString("fa-IR")
+        : "مشخص نشده",
+      "end",
+    ],
+  ];
 
-  if (!course) return null;
-
-
-const info = [
-  ["دانشجویان", course.studentCount ?? 0, "student"],
-  [
-    "وضعیت",
-    course.courseStatusName || course.statusName || "نامشخص",
-    "detail",
-  ],
-  [
-    "شروع",
-    course.startTime
-      ? new Date(course.startTime).toLocaleDateString("fa-IR")
-      : "مشخص نشده",
-    "start",
-  ],
-  [
-    "پایان",
-    course.endTime
-      ? new Date(course.endTime).toLocaleDateString("fa-IR")
-      : "مشخص نشده",
-    "end",
-  ],
-];
+  const rating = course.courseRate?.avg ?? course.courseRate ?? 0;
 
   return (
-    <section className="z-51 flex h-auto flex-col gap-8 min-[600px]:w-[350px] lg:w-[400px]">
+    <section className="z-51 flex h-auto flex-col gap-8 min-[600px]:w-[300px] lg:w-[350px]">
       <div className="flex h-auto w-full flex-col items-center justify-center rounded-[20px] bg-form-background px-7 shadow-card">
-        <h1 className="py-5 text-[22px] font-bold text-text-h1">
+        <h1 className="py-5 text-[20px] font-bold text-text">
           {course.title}
         </h1>
 
@@ -57,35 +50,35 @@ const info = [
               <img
                 src={`/CourseDetail/sidebar-${icon}.png`}
                 alt={title}
-                className="h-[40px] w-[40px] dark:hidden"
+                className="h-[30px] w-[30px] dark:hidden"
               />
               <img
                 src={`/CourseDetail/sidebar-${icon}-dark.png`}
                 alt={title}
-                className="hidden h-[40px] w-[40px] dark:block"
+                className="hidden h-[30px] w-[30px] dark:block"
               />
-              <p className="text-[16px] font-bold text-form-text-caption">
+              <p className="text-[14px] font-bold text-form-text-caption">
                 {title}
               </p>
             </div>
 
-            <p className="text-[16px] text-text-h1">{value}</p>
+            <p className="text-[14px] text-text">{value}</p>
           </div>
         ))}
 
         <div className="m-8 flex w-full items-center justify-between gap-3">
           <Button
             theme="light_default_primary"
-            className="!mx-0 !mb-0 !mt-0 w-[136px] rounded-4xl p-[12px] text-base font-semibold hover:bg-primary-hover"
+            className="!mx-0 !mb-0 !mt-0 w-[136px] rounded-4xl p-[12px] text-[16px] font-semibold hover:bg-primary-hover"
           >
             شروع یادگیری
           </Button>
 
           <div className="flex items-center gap-2">
-            <p className="text-[22px] font-bold text-form-price sm:text-[24px]">
+            <p className="text-[22px] font-bold text-form-price sm:text-[22px]">
               {course.cost?.toLocaleString()}
             </p>
-            <p className="text-[20px] font-semibold text-text-h1 sm:text-[24px]">
+            <p className="text-[20px] font-semibold text-text sm:text-[22px]">
               تومان
             </p>
           </div>
@@ -99,7 +92,7 @@ const info = [
           className="h-[64px] w-[64px] rounded-full object-cover"
         />
         <div className="mr-[10px] flex flex-col gap-2">
-          <p className="text-[20px] font-bold text-text-h1">
+          <p className="text-[20px] font-bold text-text">
             {course.teacherName || "مدرس دوره"}
           </p>
           <p className="text-[16px] font-bold text-form-text-caption">
@@ -109,14 +102,14 @@ const info = [
       </div>
 
       <div className="flex h-[85px] w-full flex-col justify-center gap-2 rounded-[20px] bg-form-background px-5 shadow-card">
-        <p className="text-lg font-bold text-text-h1">
+        <p className="text-lg font-bold text-text">
           رضایت کاربران از دوره
         </p>
 
         <div className="flex w-full items-center justify-between gap-2">
-          <StarRating rating={course.courseRate || 0} />
+          <StarRating rating={rating} />
           <p className="text-[16px] text-form-text-caption">
-            {course.courseRate || 0} امتیاز
+            {Number(rating.toFixed(1))} امتیاز
           </p>
         </div>
       </div>
