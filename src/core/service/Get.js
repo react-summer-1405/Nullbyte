@@ -4,6 +4,7 @@ export const getNews = async (params) => {
   const response = await apiClient.get("/News", {
     params,
   });
+<<<<<<< HEAD
   return response.data;
 };
 
@@ -76,6 +77,8 @@ export const addCourseLike = async (courseId) => {
   const response = await apiClient.post("/Course/AddCourseLike", null, {
     params: { CourseId: courseId },
   });
+=======
+>>>>>>> origin/feature/course-detail
 
   return response.data;
 };
