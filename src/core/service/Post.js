@@ -2,6 +2,7 @@ import apiClient from "./Service";
 
 export const loginVerify = async (values) => {
   const response = await apiClient.post("/Sign/Login", values);
+  localStorage.setItem("token", JSON.stringify(response.data.token));
   return response;
 };
 
