@@ -11,7 +11,8 @@ const SignUpstep3 = () => {
         min-h-[clamp(600px,85vh,725px)]
         px-4 py-8
         shadow-lg
-        bg-form-background rounded-3xl  "
+        bg-form-background rounded-3xl
+        animate__animated animate__fadeInUp  "
     >
       <Primary
         title={"ایجاد حساب کاربری"}

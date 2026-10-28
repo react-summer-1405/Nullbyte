@@ -6,9 +6,9 @@ import Header from "../../components/organism/header/Header";
 import Footer from "../../components/organism/footer/Footer";
 const ContractUs = () => {
   return (
-    <div className="flex flex-col gap-12 bg-landing-background  ">
+    <div className="flex   flex-col gap-12 bg-landing-background  ">
       <Header />
-      <div className="flex flex-col gap-12 items-center">
+      <div className="flex animate__animated animate__fadeInUp flex-col gap-12 items-center">
         <HeaderSection />
         <SubSection />
         <SendMessage />
