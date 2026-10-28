@@ -2,17 +2,48 @@
 import { useParams } from "react-router-dom";
 import useCourseDetails from "../../../../core/hooks/useCourseDetail/useCourseDetails";
 import { addCourseLike } from "../../../../core/service/Get";
+import { useEffect, useState } from "react";
+
 export default function AboutCourse() {
   const { courseId } = useParams();
   const { data: course, isLoading, isError } = useCourseDetails(courseId);
+  const image = course?.imageAddress;
+  const [cardImage, setCardImage] = useState("/public/javaScript.jpg");
+  console.log("اطلاعات دوره فعلی:", course);
+  useEffect(() => {
+    let isActive = true;
+    const img = new Image();
+
+    img.onload = () => {
+      if (isActive) {
+        setCardImage(image);
+      }
+    };
+
+    img.onerror = () => {
+      if (isActive) {
+        setCardImage("/public/javaScript.jpg");
+      }
+    };
+
+    if (image) {
+      img.src = image;
+    }
+    return () => {
+      isActive = false;
+    };
+  }, [image]);
+
+
+
   const handleLike = async () => {
-  try {
-    await addCourseLike(courseId);
-    console.log("لایک با موفقیت ثبت شد");
-  } catch (error) {
-    console.log("ثبت لایک با خطا مواجه شد", error);
-  }
-};
+    try {
+      await addCourseLike(courseId);
+      console.log("لایک با موفقیت ثبت شد");
+    } catch (error) {
+      console.log("ثبت لایک با خطا مواجه شد", error);
+    }
+  };
 
   if (isLoading) return <p>در حال دریافت اطلاعات دوره...</p>;
 
@@ -24,7 +55,7 @@ export default function AboutCourse() {
     <section className="relative about-course h-full ml-0">
       <img
         className="about-course__img"
-        src="/CourseDetail/CourseDetail-img.jpg"
+        src={cardImage}
         alt="درباره دوره"
       />
 

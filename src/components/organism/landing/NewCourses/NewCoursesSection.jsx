@@ -73,7 +73,7 @@ export default function NewCoursesSection() {
                     description={course.miniDescribe || course.describe}
                     price={course.cost}
                     newPrice={course.cost}
-                    image={course.tumbImageAddress || course.imageAddress}
+                    image={course.tumbImageAddress || course.imageAddress || '/public/javaScript.jpg'}
                   />
                 </Link>
               </SwiperSlide>
