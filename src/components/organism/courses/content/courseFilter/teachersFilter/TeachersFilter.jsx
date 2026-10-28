@@ -19,7 +19,7 @@ const TeachersFilter = () => {
   );
   return (
     <div
-      className={`w-74 ${open ? "max-h-100 overflow-y-auto" : ""} max-h-10 overflow-hidden cursor-pointer  border-b border-[#CCCCCC] pb-4`}
+      className={`w-74 ${open ? "max-h-100 overflow-y-auto" : ""} duration-500 max-h-10 overflow-hidden cursor-pointer  border-b border-[#CCCCCC] pb-4`}
     >
       <div onClick={() => setopen((prev) => !prev)}>
         <FilterHeader open={open} text={"اساتید"} />
