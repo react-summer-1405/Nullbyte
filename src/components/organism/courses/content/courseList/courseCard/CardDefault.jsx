@@ -12,7 +12,7 @@ const CardDefault = ({
   star,
 }) => {
   return (
-    <div className="bg-form-background relative     rounded-2xl flex flex-col w-74.25 h-100 max-w-349">
+    <div className="bg-form-background relative animate__animated animate__rotateInDownRight     rounded-2xl flex flex-col w-74.25 h-100 max-w-349">
       <div>
         <img className="max-w-87.25 rounded-bl-none" src={Course1} />
       </div>

@@ -8,7 +8,7 @@ const TeachersFilter = () => {
   const [open, setopen] = useState(false);
 
   const { data } = useTeachers();
-  const teachers = data?.teacherName ?? [];
+  const teachers = data?.fullName ?? [];
   console.log(teachers);
   console.log(data);
   return (
