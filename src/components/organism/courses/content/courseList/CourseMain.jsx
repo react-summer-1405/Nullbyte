@@ -2,25 +2,30 @@ import { useSelector } from "react-redux";
 import CourseListHeader from "./HeaderSection/CourseListHeader";
 import CardDefault from "./courseCard/CardDefault";
 import CardList from "./courseCard/CardList";
-import { getCourses } from "../../../../../core/service/courseList/CourseList";
-import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useCourses } from "../hooks/Usecourses";
 const CourseMain = () => {
   const view = useSelector((state) => state.view.view);
   const [text, setText] = useState("");
+  const [debounce, setdebounce] = useState("");
+  useEffect(() => {
+    const timer = setTimeout(() => setdebounce(text), 500);
 
-  const { data } = useQuery({
-    queryKey: ["course"],
-    queryFn: () => getCourses({ PageNumber: 1, RowsOfPage: 10 }),
-    gcTime: 1000 * 60 * 30,
-    staleTime: 1000 * 60 * 5,
+    return () => clearTimeout(timer);
+  }, [text]);
+  console.log("debounceis:", debounce);
+  console.log("textis:", text);
+  const { data } = useCourses({
+    RowsOfPAge: "10",
+    PageNumber: "1",
+    Query: debounce,
   });
 
   const courses = data?.courseFilterDtos ?? [];
 
-  const filteredCourses = courses.filter((course) =>
-    (course.title ?? "").toLowerCase().includes(text.toLowerCase()),
-  );
+  // const filteredCourses = courses.filter((course) =>
+  //   (course.title ?? "").toLowerCase().includes(text.toLowerCase()),
+  // );
 
   const handleSearch = (value) => {
     setText(value);
@@ -31,7 +36,7 @@ const CourseMain = () => {
       <CourseListHeader onChange={handleSearch} />
 
       <div className="border flex gap-5 flex-wrap  overflow-auto scrollbar-none flex-row w-full h-[1808px]">
-        {filteredCourses.map((value) =>
+        {courses.map((value) =>
           view === "grid" ? (
             <CardDefault
               key={value.courseId}

@@ -5,6 +5,7 @@ const SendCode = () => {
   return (
     <div
       className="
+      animate__animated animate__fadeInUp
         relative  mx-auto bottom-13
         flex flex-col items-center justify-start
         gap-8

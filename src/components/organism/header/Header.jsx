@@ -1,5 +1,6 @@
-
 import { useState, useRef, useEffect } from "react";
+
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import Button from "../../atom/button/Button.jsx";
 
@@ -8,37 +9,36 @@ const Header = () => {
     document.documentElement.classList.contains("dark"),
   );
 
+  const toggleTheme = () => {
+    const root = document.documentElement;
 
-const toggleTheme = () => {
-  const root = document.documentElement;
+    const changeTheme = () => {
+      root.classList.toggle("dark");
+      setIsDark(root.classList.contains("dark"));
+    };
 
-  const changeTheme = () => {
-    root.classList.toggle("dark");
-    setIsDark(root.classList.contains("dark"));
+    if (!document.startViewTransition) {
+      changeTheme();
+      return;
+    }
+
+    const button = themeButtonRef.current;
+    if (!button) {
+      changeTheme();
+      return;
+    }
+
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+
+    root.style.setProperty("--theme-x", `${x}px`);
+    root.style.setProperty("--theme-y", `${y}px`);
+
+    document.startViewTransition(() => {
+      changeTheme();
+    });
   };
-
-  if (!document.startViewTransition) {
-    changeTheme();
-    return;
-  }
-
-  const button = themeButtonRef.current;
-  if (!button) {
-    changeTheme();
-    return;
-  }
-
-  const rect = button.getBoundingClientRect();
-  const x = rect.left + rect.width / 2;
-  const y = rect.top + rect.height / 2;
-
-  root.style.setProperty("--theme-x", `${x}px`);
-  root.style.setProperty("--theme-y", `${y}px`);
-
-  document.startViewTransition(() => {
-    changeTheme();
-  });
-};
   const [activeItem, setActiveItem] = useState(0);
 
   const navRef = useRef(null);
@@ -55,21 +55,20 @@ const toggleTheme = () => {
 
   const navItems = [
     { label: "خانه", to: "/" },
-    { label: "دوره‌ها", to: "/" },
+    { label: "دوره‌ها", to: "/courses" },
     { label: " اساتید", to: "/" },
     { label: " اخبار و مقالات ", to: "/" },
-    { label: "  ارتباط با ما  ", to: "/" },
+    { label: "  ارتباط با ما  ", to: "/contractus" },
   ];
-
-
-
 
   return (
     <div className="@container relative px-[3vw] pt-[2vw]">
       <header
         dir="rtl"
         style={{ backgroundColor: "var(--header-background)" }}
-        className={" top-[2vw] left-[3vw] right-[3vw] z-50 flex h-[80px] w-auto justify-between rounded-2xl shadow-card sm:px-4 lg:px-8 "}
+        className={
+          " top-[2vw] left-[3vw] right-[3vw] z-50 flex h-[80px] w-auto justify-between rounded-2xl shadow-card sm:px-4 lg:px-8 "
+        }
       >
         <div className="mx-auto flex w-full max-w-350 items-center justify-between">
           <img
@@ -93,13 +92,14 @@ const toggleTheme = () => {
 
               if (active && nav) {
                 setIndicator({
-                  left: nav.clientWidth - active.offsetLeft - active.offsetWidth,
+                  left:
+                    nav.clientWidth - active.offsetLeft - active.offsetWidth,
                   width: active.offsetWidth,
                   visible: true,
                 });
               }
             }}
-            className="relative hidden w-[500px] items-center justify-center gap-6 @[900px]:flex"
+            className="relative hidden w-[500px]  items-center justify-center gap-6 @[900px]:flex"
           >
             {navItems.map((item, index) => (
               <Link
@@ -138,7 +138,7 @@ const toggleTheme = () => {
             ))}
 
             <span
-              className="pointer-events-none absolute bottom-0 h-[4px] rounded-full bg-[#0cbde2] transition-all duration-300 ease-in-out"
+              className="pointer-events-none absolute bottom-0 h-1 rounded-full bg-[#0cbde2] transition-all duration-300 ease-in-out"
               style={{
                 right: indicator.left,
                 width: indicator.width,
@@ -147,7 +147,7 @@ const toggleTheme = () => {
             />
           </nav>
 
-          <div className="flex shrink-0 items-center justify-between px-[10px]">
+          <div className="flex shrink-0 items-center px-5 justify-end gap-3 ">
             <button
               ref={themeButtonRef}
               type="button"
@@ -170,10 +170,10 @@ const toggleTheme = () => {
               )}
             </button>
 
-            <Link to="/">
+            <Link to="/login">
               <Button
                 theme="light_default_primary"
-                className="whitespace-nowrap px-10 py-3 text-sm font-bold hover:bg-primary-hover rounded-2xl"
+                className="whitespace-nowrap px-5 py-3 text-sm font-bold hover:bg-primary-hover rounded-2xl"
               >
                 ورود یا ثبت‌ نام
               </Button>
@@ -201,20 +201,19 @@ const toggleTheme = () => {
           className="fixed inset-0 z-[99] @[900px]:hidden"
         />
       )}
-      
+
       <div
-          onTouchStart={(e) => {
-            window.touchStartY = e.touches[0].clientY;
-          }}
+        onTouchStart={(e) => {
+          window.touchStartY = e.touches[0].clientY;
+        }}
+        onTouchEnd={(e) => {
+          const touchEndY = e.changedTouches[0].clientY;
 
-          onTouchEnd={(e) => {
-            const touchEndY = e.changedTouches[0].clientY;
-
-            if (touchEndY - window.touchStartY > 80) {
-              setIsMenuOpen(false);
-            }
-          }}
-          className={`absolute 
+          if (touchEndY - window.touchStartY > 80) {
+            setIsMenuOpen(false);
+          }
+        }}
+        className={`absolute 
             fixed bottom-0 left-0 right-0 z-[100]
             flex flex-col gap-6 rounded-t-[28px]
             p-6 shadow-[0_-3px_15px_rgba(0,0,0,0.08)] bg-header-background 
@@ -225,73 +224,76 @@ const toggleTheme = () => {
                 : "translate-y-70 opacity-0 pointer-events-none "
             }
           `}
-          >        
-        <div className="flex justify-center w-full h-[30px]"><div className="bg-rectangle-border w-[50px] h-[6px] rounded-[50px] "> </div> </div>
-       <Link to="/">
-            <div className="flex items-center justify-between" dir="rtl">
-              <div className="font-[400] text-[20px] text-header-menu-text">
-                خانه
-              </div>
-              <div className="font-[400] text-[16px] text-header-menu-text-secondary">
-                صفحه اصلی
-              </div>
+      >
+        <div className="flex justify-center w-full h-[30px]">
+          <div className="bg-rectangle-border w-[50px] h-[6px] rounded-[50px] ">
+            {" "}
+          </div>{" "}
+        </div>
+        <Link onClick={() => setIsMenuOpen((prev) => !prev)} to="/">
+          <div className="flex items-center justify-between" dir="rtl">
+            <div className="font-[400] text-[20px] text-header-menu-text">
+              خانه
             </div>
-          </Link>
-
-          <Link to="/">
-            <div className="flex items-center justify-between" dir="rtl">
-              <div className="font-[400] text-[20px] text-header-menu-text">
-                دوره‌ها
-              </div>
-              <div className="font-[400] text-[16px] text-header-menu-text-secondary">
-                دوره‌های ما
-              </div>
+            <div className="font-[400] text-[16px] text-header-menu-text-secondary">
+              صفحه اصلی
             </div>
-          </Link>
-
-          <Link to="/">
-            <div className="flex items-center justify-between" dir="rtl">
-              <div className="font-[400] text-[20px] text-header-menu-text">
-                اساتید
-              </div>
-              <div className="font-[400] text-[16px] text-header-menu-text-secondary">
-                اساتید برتر ما
-              </div>
-            </div>
-          </Link>
-
-          <Link to="/">
-            <div className="flex items-center justify-between" dir="rtl">
-              <div className="font-[400] text-[20px] text-header-menu-text">
-                اخبار و مقالات
-              </div>
-              <div className="font-[400] text-[16px] text-header-menu-text-secondary">
-                اخبار و مقالات
-              </div>
-            </div>
-          </Link>
-
-          <Link to="/">
-            <div className="flex items-center justify-between" dir="rtl">
-              <div className="font-[400] text-[20px] text-header-menu-text">
-                ارتباط با ما
-              </div>
-              <div className="font-[400] text-[16px] text-header-menu-text-secondary">
-                با ما در ارتباط باشید
-              </div>
-            </div>
-          </Link>
-          <div className="h-px w-full bg-gray-300"></div>
-
-          <div className="flex items-center justify-center gap-3">
-            <img
-              src="/headerLogo.png"
-              alt="لوگو"
-              className="h-[40px] w-[198px]"
-            />
           </div>
-</div>
-    
+        </Link>
+
+        <Link onClick={() => setIsMenuOpen((prev) => !prev)} to="/">
+          <div className="flex items-center justify-between" dir="rtl">
+            <div className="font-[400] text-[20px] text-header-menu-text">
+              دوره‌ها
+            </div>
+            <div className="font-[400] text-[16px] text-header-menu-text-secondary">
+              دوره‌های ما
+            </div>
+          </div>
+        </Link>
+
+        <Link onClick={() => setIsMenuOpen((prev) => !prev)} to="/">
+          <div className="flex items-center justify-between" dir="rtl">
+            <div className="font-[400] text-[20px] text-header-menu-text">
+              اساتید
+            </div>
+            <div className="font-[400] text-[16px] text-header-menu-text-secondary">
+              اساتید برتر ما
+            </div>
+          </div>
+        </Link>
+
+        <Link onClick={() => setIsMenuOpen((prev) => !prev)} to="/">
+          <div className="flex items-center justify-between" dir="rtl">
+            <div className="font-[400] text-[20px] text-header-menu-text">
+              اخبار و مقالات
+            </div>
+            <div className="font-[400] text-[16px] text-header-menu-text-secondary">
+              اخبار و مقالات
+            </div>
+          </div>
+        </Link>
+
+        <Link onClick={() => setIsMenuOpen((prev) => !prev)} to="/">
+          <div className="flex items-center justify-between" dir="rtl">
+            <div className="font-[400] text-[20px] text-header-menu-text">
+              ارتباط با ما
+            </div>
+            <div className="font-[400] text-[16px] text-header-menu-text-secondary">
+              با ما در ارتباط باشید
+            </div>
+          </div>
+        </Link>
+        <div className="h-px w-full bg-gray-300"></div>
+
+        <div className="flex items-center justify-center gap-3">
+          <img
+            src="/headerLogo.png"
+            alt="لوگو"
+            className="h-[40px] w-[198px]"
+          />
+        </div>
+      </div>
     </div>
   );
 };

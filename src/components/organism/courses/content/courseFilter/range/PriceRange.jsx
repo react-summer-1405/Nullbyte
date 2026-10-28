@@ -31,7 +31,7 @@ const PriceRange = () => {
         <div className="absolute inset-0 rounded-full bg-rectangle-border" />
 
         <div
-          className="absolute h-full rounded-full bg-primary-default"
+          className="absolute h-full rounded-full bg-range-thumb"
           style={{
             insetInlineStart: `${minPercent}%`,
             insetInlineEnd: `${100 - maxPercent}%`,
@@ -45,7 +45,7 @@ const PriceRange = () => {
           step={step}
           value={minValue}
           onChange={handleMin}
-          className="range-thumb"
+          className="range-thumb z-10"
         />
 
         <input
@@ -55,7 +55,7 @@ const PriceRange = () => {
           step={step}
           value={maxValue}
           onChange={handleMax}
-          className="range-thumb"
+          className="range-thumb z-10"
         />
       </div>
 

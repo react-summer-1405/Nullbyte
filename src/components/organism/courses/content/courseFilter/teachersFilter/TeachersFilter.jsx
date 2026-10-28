@@ -3,8 +3,20 @@ import InputAtom from "../../../../../atom/codeInput/InputAtom";
 import FilterHeader from "../../../../../molecule/filterHeaderSection/FilterHeader";
 import CheckBox from "../../../../../atom/codeInput/CheckBox";
 import { useState } from "react";
+import { useTeachers } from "../../hooks/Usecourses";
 const TeachersFilter = () => {
   const [open, setopen] = useState(false);
+  const [text, settext] = useState("");
+  const { data } = useTeachers();
+  const teachers = data ?? [];
+  console.log(teachers);
+  console.log(data);
+  const handleSearch = (value) => {
+    settext(value.target.value);
+  };
+  const filterTeacher = teachers.filter((teacher) =>
+    (teacher.fullName ?? "").includes(text),
+  );
   return (
     <div
       className={`w-74 ${open ? "max-h-100 overflow-y-auto" : ""} max-h-10 overflow-hidden cursor-pointer  border-b border-[#CCCCCC] pb-4`}
@@ -16,6 +28,7 @@ const TeachersFilter = () => {
         <Formik>
           <Form>
             <InputAtom
+              onChange={handleSearch}
               placeholder={"جستجو استاد"}
               className={
                 "w-73 h-10 outline-none rounded-xl placeholder-form-text-timer"
@@ -48,10 +61,10 @@ const TeachersFilter = () => {
         </Formik>
       </div>
       <div className="">
-        {["bahr", "sadati", "heshmati"].map((value, index) => {
+        {filterTeacher.map((value, index) => {
           return (
             <div key={index}>
-              <CheckBox text={value} />
+              <CheckBox text={value.fullName} />
             </div>
           );
         })}
