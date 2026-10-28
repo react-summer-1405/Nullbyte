@@ -1,6 +1,5 @@
-import { useState, useRef, useEffect } from "react";
-
 import { useState, useRef } from "react";
+
 import { Link } from "react-router-dom";
 import Button from "../../atom/button/Button.jsx";
 
