@@ -1,4 +1,6 @@
 import Star from "./CourseRating";
+import { useEffect, useState } from "react";
+
 function CoursesItemsCard({
   title,
   description,
@@ -7,7 +9,37 @@ function CoursesItemsCard({
   price,
   newPrice,
   courseRate,
+  image,
 }) {
+      const [cardImage, setCardImage] = useState("/public/javaScript.jpg");
+
+      useEffect(() => {
+        let isActive = true;
+        const img = new Image();
+    
+        img.onload = () => {
+          if (isActive) {
+            setCardImage(image);
+          }
+        };
+    
+        img.onerror = () => {
+          if (isActive) {
+            setCardImage("/public/javaScript.jpg");
+          }
+        };
+    
+        if (image) {
+          img.src = image;
+        } 
+        return () => {
+          isActive = false;
+        };
+      }, [image]);
+
+
+
+
   const cleanDescription = (() => {
     try {
       const parsed = JSON.parse(description);
@@ -32,11 +64,11 @@ function CoursesItemsCard({
 
 
       <div
-        className=" w-[280px] h-[240px] bg-cover bg-center   
+        className=" w-[280px] h-[240px] bg-cover bg-center bg-size-[100%_100%]   
           rounded-3xl overflow-hidden shadow-2xl
           flex flex-col justify-end items-start p-5
           transition-all duration-1000 ease-in-out"
-        style={{ backgroundImage: `url('../../../../public/javaScript.jpg')` }}
+        style={{ backgroundImage: `url("${cardImage}")` }}
       >
 
       </div>
