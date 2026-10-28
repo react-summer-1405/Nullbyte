@@ -1,4 +1,6 @@
 import { useState, useRef, useEffect } from "react";
+
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import Button from "../../atom/button/Button.jsx";
 
@@ -145,7 +147,7 @@ const Header = () => {
             />
           </nav>
 
-          <div className="flex shrink-0 items-center justify-between px-[10px]">
+          <div className="flex shrink-0 items-center px-5 justify-end gap-3 ">
             <button
               ref={themeButtonRef}
               type="button"
@@ -171,7 +173,7 @@ const Header = () => {
             <Link to="/login">
               <Button
                 theme="light_default_primary"
-                className="whitespace-nowrap px-10 py-3 text-sm font-bold hover:bg-primary-hover rounded-2xl"
+                className="whitespace-nowrap px-5 py-3 text-sm font-bold hover:bg-primary-hover rounded-2xl"
               >
                 ورود یا ثبت‌ نام
               </Button>

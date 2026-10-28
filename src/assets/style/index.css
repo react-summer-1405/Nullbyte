@@ -17,6 +17,7 @@ body {
     0px 5px 15px 0px #0000000a, 0px 20px 30px 0px #0000000a,
     0px 40px 45px 0px #00000005, 0px 60px 60px 0px #00000003;
 
+  --range-thumb: #0cbde2;
   --default-primary-default: #0cbde2;
   --default-primary-hover: #0bacce;
   --default-primary-focus: #0986a0;
@@ -593,6 +594,12 @@ body {
   }
 }
 
+
+
+
+
+
+
 ::view-transition-group(root) {
   animation-duration: 1000ms;
 }
@@ -643,6 +650,11 @@ html:not(.dark)::view-transition-new(root) {
   }
 }
 
+
+
+
+
+
 @keyframes slideLeft {
   from {
     transform: translateX(10%);
@@ -676,16 +688,26 @@ html:not(.dark)::view-transition-new(root) {
 @utility range-thumb {
   pointer-events: none;
   position: absolute;
-  inset: 0;
+  top: 50%;
+  transform: translateY(-50%);
   margin: 0;
   width: 100%;
-  height: 100%;
+  height: 18px;
   appearance: none;
   background: transparent;
+
+  &::-webkit-slider-runnable-track {
+    background: transparent;
+  }
+
+  &::-moz-range-track {
+    background: transparent;
+  }
 
   &::-webkit-slider-thumb {
     pointer-events: auto;
     appearance: none;
+    box-sizing: border-box;
     width: 18px;
     height: 18px;
     border-radius: 9999px;
@@ -696,6 +718,7 @@ html:not(.dark)::view-transition-new(root) {
 
   &::-moz-range-thumb {
     pointer-events: auto;
+    box-sizing: border-box;
     width: 18px;
     height: 18px;
     border-radius: 9999px;
@@ -703,4 +726,44 @@ html:not(.dark)::view-transition-new(root) {
     background: var(--color-range-thumb);
     cursor: pointer;
   }
+
+  &:disabled::-webkit-slider-thumb,
+  &:disabled::-moz-range-thumb {
+    background: #ccc;
+    border-color: #ccc;
+    cursor: not-allowed;
+  }
+}
+
+.about-course {
+  width: 100%;
+  max-width: 850px;
+}
+
+.about-course__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 850 / 600;
+  object-fit: cover;
+
+  --r: 24px;
+  --nw: 190px;
+  --nh: 60px;
+  --nr: 20px;
+
+  clip-path: shape(
+    from var(--r) 0,
+    hline to calc(100% - var(--r)),
+    arc to 100% var(--r) of var(--r) cw,
+    vline to calc(100% - var(--r)),
+    arc to calc(100% - var(--r)) 100% of var(--r) cw,
+    hline to calc(var(--nw) + var(--nr)),
+    arc to var(--nw) calc(100% - var(--nr)) of var(--nr) cw,
+    vline to calc(100% - var(--nh) + var(--nr)),
+    arc to calc(var(--nw) - var(--nr)) calc(100% - var(--nh)) of var(--nr) ccw,
+    hline to var(--r),
+    arc to 0 calc(100% - var(--nh) - var(--r)) of var(--r) cw,
+    vline to var(--r),
+    arc to var(--r) 0 of var(--r) cw
+  );
 }

@@ -1,35 +1,39 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
 
+import { useParams } from "react-router-dom";
+import useCourseDetails from "../../../../core/hooks/useCourseDetail/useCourseDetails";
+import { addCourseLike } from "../../../../core/service/Get";
 export default function AboutCourse() {
   const { courseId } = useParams();
-  const [course, setCourse] = useState(null);
+  const { data: course, isLoading, isError } = useCourseDetails(courseId);
+  const handleLike = async () => {
+  try {
+    await addCourseLike(courseId);
+    console.log("لایک با موفقیت ثبت شد");
+  } catch (error) {
+    console.log("ثبت لایک با خطا مواجه شد", error);
+  }
+};
 
-  useEffect(() => {
-    fetch(
-      `https://fe-api.hexorix.net/Home/GetCourseDetails?CourseId=${courseId}`
-    )
-      .then((response) => response.json())
-      .then((data) => setCourse(data));
-  }, [courseId]);
+  if (isLoading) return <p>در حال دریافت اطلاعات دوره...</p>;
 
-  if (!course) return null;
+  if (isError || !course) {
+    return <p>دریافت اطلاعات دوره با خطا مواجه شد.</p>;
+  }
 
   return (
-    <section className="relative about-course  h-full ml-0">
+    <section className="relative about-course h-full ml-0">
       <img
         className="about-course__img"
-        src={
-          "/public/CourseDetail/CourseDetail-img.jpg"
-        }
+        src="/CourseDetail/CourseDetail-img.jpg"
         alt="درباره دوره"
       />
 
-      <div className="absolute bottom-0 left-3 flex h-[53px] w-[175px] gap-3">
+      <div className="absolute bottom-0 left-0 flex h-[53px] w-[175px] gap-3">
         <div className="flex items-center justify-center gap-3">
           <img
             src="/CourseDetail/like.png"
             className="h-[40px] w-[40px] dark:hidden"
+            onClick={handleLike}
             alt="لایک"
           />
           <img
@@ -37,7 +41,7 @@ export default function AboutCourse() {
             className="hidden h-[40px] w-[40px] dark:block"
             alt="لایک"
           />
-          <p className="text-[20px] font-bold text-text-h1">
+          <p className="text-[20px] font-bold text-text">
             {course.likeCount ?? 0}
           </p>
         </div>
@@ -53,7 +57,7 @@ export default function AboutCourse() {
             className="hidden h-[40px] w-[40px] dark:block"
             alt="دیسلایک"
           />
-          <p className="text-[20px] font-bold text-text-h1">
+          <p className="text-[20px] font-bold text-text">
             {course.dislikeCount ?? 0}
           </p>
         </div>
