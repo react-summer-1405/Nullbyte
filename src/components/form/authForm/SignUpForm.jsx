@@ -7,7 +7,7 @@ import { useMutation } from "@tanstack/react-query";
 import { gmailVerify } from "../../../core/service/Post";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { setGmail } from "../../store/StateManager";
 import { Link } from "react-router-dom";
 const useGmailVerify = () => {
@@ -25,6 +25,7 @@ const SignUpForm = () => {
 
   const { mutate, isPending } = useGmailVerify();
 
+  const gmail = useSelector((state) => state.signUp.gmail);
   const handleSubmitData = (values) => {
     mutate(values, {
       onSuccess: (response) => {
@@ -72,7 +73,7 @@ const SignUpForm = () => {
           </Button>
           <div className="flex gap-2">
             <p className="text-default-text">حساب کاربری دارید؟</p>
-            <Link className="text-primary-default" to={"/login"}>
+            <Link className="text-primary-default" to="/login">
               وارد شوید
             </Link>
           </div>

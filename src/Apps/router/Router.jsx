@@ -24,7 +24,7 @@ const Router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       { element: <Landing />, path: "/" },
-      { element: <CourseDetail />,path: "/course/:courseId" }    
+      { element: <CourseDetail />, path: "/course/:courseId" },
     ],
   },
 

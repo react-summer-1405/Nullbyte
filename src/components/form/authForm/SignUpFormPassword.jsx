@@ -7,9 +7,11 @@ import passwordIcon from "../../../assets/icon/password.png";
 import eye from "../../../assets/icon/eye2.png";
 import closeEye from "../../../assets/icon/eye.png";
 import Button from "../../atom/button/Button";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { registerNewMember } from "../../../core/service/Post";
 import toast from "react-hot-toast";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 const SignUpFormPassword = () => {
   const [show1, setshow1] = useState(false);
@@ -28,21 +30,19 @@ const SignUpFormPassword = () => {
       .matches(/^[A-Za-z0-9]/),
   });
 
-  const useRegister = () => {
-    return useMutation({
-      mutationFn: registerNewMember,
-    });
-  };
-  const { mutate, isPending } = useRegister();
-  const queryClient = useQueryClient();
-  const gmail = queryClient.getQueryData(["gmail"]);
-
+  const navigate = useNavigate();
+  const { mutate, isPending } = useMutation({
+    mutationFn: registerNewMember,
+  });
+  const gmail = useSelector((state) => state.signUp.gmail);
+  console.log(gmail);
   const handleDataSubmit = (values) => {
     mutate(
-      { ...values, gmail: gmail.gmail },
+      { ...values, gmail: gmail },
       {
         onSuccess: (response) => {
           toast.success(response.data.message);
+          setTimeout(() => navigate("/login"), 1000);
         },
       },
     );
@@ -57,6 +57,7 @@ const SignUpFormPassword = () => {
         }}
         validationSchema={validation}
         onSubmit={(values) => {
+          console.log(values);
           handleDataSubmit(values);
         }}
       >
@@ -64,7 +65,7 @@ const SignUpFormPassword = () => {
           <div className="flex flex-col gap-5   w-[clamp(280px,70vw,380px)]">
             <InputAtom
               them={"default"}
-              name="username"
+              name="phoneNumber"
               className="
                 mx-1
                 

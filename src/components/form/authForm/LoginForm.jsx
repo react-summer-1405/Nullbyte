@@ -10,15 +10,17 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { loginVerify } from "../../../core/service/Post";
 import toast from "react-hot-toast";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 const useVerifyLogin = () => {
   return useMutation({
     mutationFn: loginVerify,
   });
 };
+
 const LoginForm = () => {
   const [show, setshow] = useState(false);
   const [rememberMe, setrememberMe] = useState(false);
+  const navigate = useNavigate();
 
   const { mutate, isPending } = useVerifyLogin();
 
@@ -26,6 +28,7 @@ const LoginForm = () => {
     mutate(values, {
       onSuccess: (response) => {
         toast.success(response.data.message);
+        navigate("/");
       },
       onError: (error) => {
         toast.error(error.response.data.message);
