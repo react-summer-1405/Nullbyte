@@ -5,6 +5,7 @@ const ResetPassword2 = () => {
   return (
     <div
       className="   z-1000     relative  mx-auto
+      animate__animated animate__fadeInUp
         flex flex-col items-center justify-center
         gap-8
         w-[clamp(300px,80vw,403px)]

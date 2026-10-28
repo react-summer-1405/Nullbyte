@@ -1,5 +1,5 @@
 @import "tailwindcss";
-
+@import "animate.css";
 html {
   font-family: IranYekan;
 }
@@ -14,10 +14,8 @@ body {
 
 :root {
   --shadow-card:
-  0px 5px 15px 0px #0000000a,
-  0px 20px 30px 0px #0000000a,
-  0px 40px 45px 0px #00000005,
-  0px 60px 60px 0px #00000003;
+    0px 5px 15px 0px #0000000a, 0px 20px 30px 0px #0000000a,
+    0px 40px 45px 0px #00000005, 0px 60px 60px 0px #00000003;
 
   --default-primary-default: #0cbde2;
   --default-primary-hover: #0bacce;
@@ -433,7 +431,6 @@ body {
   --landing-top-comment-profile-btn: #0cbde2;
   --landing-top-comment-profile-btn-number: #054f5f;
 
-
   --landing-hero-highlight: #0986a0;
   --landing-hero-text: #ffffff;
   --landing-hero-bg-info: #3dcae8;
@@ -464,7 +461,7 @@ body {
 
   --input-send-Message: #ffffff;
 
-  --comment-reply-background:#3C3C3C;
+  --comment-reply-background: #3c3c3c;
 }
 
 @theme inline {

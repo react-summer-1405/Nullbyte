@@ -6,6 +6,7 @@ const SignUpStep1 = () => {
     <div
       className="      
         relative bottom-20 mx-auto
+        animate__animated animate__fadeInUp
         flex flex-col items-center justify-start
         gap-8
         z-1000
