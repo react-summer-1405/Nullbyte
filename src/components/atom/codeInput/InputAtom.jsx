@@ -8,6 +8,7 @@ const InputAtom = ({
   type,
   them,
   onChange,
+  isOnchange,
 }) => {
   const borderColor = {
     Error: "outline-danger-default text-danger-default",
@@ -23,7 +24,7 @@ const InputAtom = ({
       <Field
         name={name}
         type={type}
-        onChange={onChange}
+        {...(isOnchange && { onChange })}
         placeholder={placeholder}
         className={` ${className} bg-input-background leading-0 min-w-0 w-full  text[20px]  ${children ? "pr-10 w-5 h-5" : ""} ${borderColor[them]} `}
       ></Field>
