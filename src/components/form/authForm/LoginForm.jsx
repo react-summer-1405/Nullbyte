@@ -83,7 +83,18 @@ const LoginForm = () => {
           </div>
 
           <div className="w-full flex justify-center ">
-            <CheckBox rememberMe={rememberMe} setrememberMe={setrememberMe} />
+            <CheckBox
+              text={"مرا به خاطر بسپار"}
+              rememberMe={rememberMe}
+              setrememberMe={setrememberMe}
+            >
+              <Link
+                to={"/forgetpassword"}
+                className="text-[16px]  text-text-neutral"
+              >
+                فراموشی رمز عبور
+              </Link>
+            </CheckBox>
           </div>
 
           <Button

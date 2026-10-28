@@ -1,5 +1,5 @@
 @import "tailwindcss";
-
+@import "animate.css";
 html {
   font-family: IranYekan;
 }
@@ -14,10 +14,10 @@ body {
 
 :root {
   --shadow-card:
-    0px 3px 8px 0px #0000000a, 0px 14px 14px 0px #0000000a,
-    0px 31px 19px 0px #00000005, 0px 56px 22px 0px #00000003,
-    0px 87px 24px 0px #00000000;
+    0px 5px 15px 0px #0000000a, 0px 20px 30px 0px #0000000a,
+    0px 40px 45px 0px #00000005, 0px 60px 60px 0px #00000003;
 
+  --range-thumb: #0cbde2;
   --default-primary-default: #0cbde2;
   --default-primary-hover: #0bacce;
   --default-primary-focus: #0986a0;
@@ -30,6 +30,8 @@ body {
   --default-outlined-focus: #0986a0;
   --default-outlined-focus-stroke: #054f5f;
   --default-outlined-disabled: #8fe1f2;
+
+  --default-map-bg: #8fe1f2;
 
   --default-link-default: #0cbde2;
   --default-link-hover: #0bacce;
@@ -103,9 +105,13 @@ body {
   --success-icon-white: #ffffff;
   --success-icon-green: #7afc54;
 
+  --viewCard-icon: #141b34;
+  --viewCard-focus: #ffff;
   --text: #272727;
   --text-form: #272727;
   --form-text-neutral: #a6a6a6;
+
+  --text-address: #000000;
 
   --header-background: #ffffff;
   --header-icon-btn: #ffffff;
@@ -117,6 +123,8 @@ body {
   --footer-text-h4-color: #272727;
   --footer-text-list-color: #838383;
   --footer-text-introduction-color: #838383;
+
+  --filter-icon: #909090;
 
   --footer-icon-lift-btn: #5cd3ec;
   --footer-icon-lift: #ffffff;
@@ -191,7 +199,7 @@ body {
 
   --footer-icon-instagram-btn: #2196f3;
   --footer-icon-instagram: #ffffff;
-
+  --input-send-Message: #6d6c80;
   --form-background: #ffffff;
   --form-text-heading: #272727;
   --form-text-caption: #a6a6a6;
@@ -210,6 +218,7 @@ body {
   --form-rectangle-text: #0986a0;
   --form-rectangle-line: #b5b5b5;
   --form-text-timer: #272727;
+  --form-price: #3dcae8;
 
   --landing-hero-highlight: #5cd3ec;
   --landing-hero-text: #4f4f4f;
@@ -239,6 +248,8 @@ body {
   --landing-title-text-heading: #272727;
   --landing-title-text-caption: #a6a6a6;
   --landing-title-line: #0cbde2;
+
+  --address-bg: #ffffff;
 }
 
 .dark {
@@ -247,6 +258,7 @@ body {
   --default-primary-focus: #054f5f;
   --default-primary-focus-stroke: #054f5f;
   --default-primary-disabled: #5cd3ec;
+  --default-primary-check: #8fe1f2;
 
   --default-outlined-default: #07687c;
   --default-outlined-hover: #054f5f;
@@ -260,16 +272,20 @@ body {
   --default-link-focus-stroke: #054f5f;
   --default-link-disabled: #5cd3ec;
 
+  --default-map-bg: #2e2e2e;
+
   --default-neutral-default: #212139;
   --default-neutral-hover: #212139;
   --default-neutral-focus: #212139;
   --default-neutral-focus-stroke: #054f5f;
   --default-neutral-disabled: #4d4d61;
   --default-neutral-disabled-stroke: #5cd3ec;
-
+  --default-text-neutral: #ffff;
   --default-neutral-courses: #3c3c3c;
   --default-price-courses: #ff1515;
   --default-new-price-courses: #28b200;
+
+  --text-address: #ffffff;
 
   --default-text-white: #ffffff;
   --default-text-default: #07687c;
@@ -286,6 +302,9 @@ body {
   --default-icon-disabled: #5cd3ec;
 
   --default-neutral-icon-default: #0cbde2;
+
+  --viewCard-icon: #ffff;
+  --viewCard-focus: #4f4f4f;
 
   --danger-primary-default: #b50f0f;
   --danger-primary-stroke: #8c0c0c;
@@ -368,8 +387,13 @@ body {
   --footer-icon-instagram-btn: #2196f3;
   --footer-icon-instagram: #ffffff;
 
+  --address-bg: #4f4f4f;
+
+  --filter-icon: #ffffff;
+
   --form-background: #2e2e2e;
   --form-text-heading: #ffffff;
+
   --form-text-caption: #a6a6a6;
   --form-input-background: #4f4f4f;
   --form-input-text: #ffffff;
@@ -408,65 +432,6 @@ body {
   --landing-top-comment-profile-btn: #0cbde2;
   --landing-top-comment-profile-btn-number: #054f5f;
 
-  --footer-background: #2e2e2e;
-  --footer-text-h4: #ffffff;
-  --footer-text-list: #cccccc;
-  --footer-text-introduction: #cccccc;
-  --footer-icon-lift-btn: #0bacce;
-  --footer-icon-lift: #ffffff;
-  --footer-copyright-background: #4f4f4f;
-  --footer-copyright-text: #ffffff;
-  --footer-copyright-icon: #ffffff;
-  --footer-icon-linkedin-btn: #263238;
-  --footer-icon-linkedin: #ffffff;
-  --footer-icon-whatsapp-btn: #263238;
-  --footer-icon-whatsapp: #ffffff;
-  --footer-icon-facebook-btn: #263238;
-  --footer-icon-facebook: #ffffff;
-  --footer-icon-twitter-btn: #263238;
-  --footer-icon-twitter: #ffffff;
-  --footer-icon-instagram-btn: #2196f3;
-  --footer-icon-instagram: #ffffff;
-
-  --form-background: #2e2e2e;
-  --form-text-heading: #ffffff;
-  --form-text-caption: #a6a6a6;
-  --form-input-background: #4f4f4f;
-  --form-input-text: #ffffff;
-  --form-input-icon: #ffffff;
-  --form-checkbox-background: #e7f8fc;
-  --form-checkbox-border: #a6a6a6;
-  --form-text-remember: #ffffff;
-  --form-text-forgot-password: #a6a6a6;
-  --form-text-no-user-account: #ffffff;
-  --form-text-link-sign-up: #0cbde2;
-  --form-rectangle-background: #f4f4f4;
-  --form-rectangle-border: #dddddd;
-  --form-rectangle-border-onclick: #0cbde2;
-  --form-rectangle-text: #0986a0;
-  --form-rectangle-line: #b5b5b5;
-  --form-text-timer: #ffffff;
-
-  --footer-background: #2e2e2e;
-  --footer-text-h4: #ffffff;
-  --footer-text-list-color: #cccccc;
-  --footer-text-introduction: #cccccc;
-  --footer-icon-lift-btn: #0bacce;
-  --footer-icon-lift: #ffffff;
-  --footer-copyright-background: #4f4f4f;
-  --footer-copyright-text: #ffffff;
-  --footer-copyright-icon: #ffffff;
-  --footer-icon-linkedin-btn: #263238;
-  --footer-icon-linkedin: #ffffff;
-  --footer-icon-whatsapp-btn: #263238;
-  --footer-icon-whatsapp: #ffffff;
-  --footer-icon-facebook-btn: #263238;
-  --footer-icon-facebook: #ffffff;
-  --footer-icon-twitter-btn: #263238;
-  --footer-icon-twitter: #ffffff;
-  --footer-icon-instagram-btn: #2196f3;
-  --footer-icon-instagram: #ffffff;
-
   --landing-hero-highlight: #0986a0;
   --landing-hero-text: #ffffff;
   --landing-hero-bg-info: #3dcae8;
@@ -494,11 +459,16 @@ body {
   --landing-title-text-heading: #ffffff;
   --landing-title-text-caption: #ffffff;
   --landing-title-line: #0986a0;
+
+  --input-send-Message: #ffffff;
+
+  --comment-reply-background: #3c3c3c;
 }
 
 @theme inline {
   --color-header-background: var(--header-background);
   --color-header-text: var(--header-text-color);
+  --coloe-header-icon: var(--header-icon-btn);
   --color-header-menu-text: var(--header-menu-text);
   --color-header-menu-text-secondary: var(--header-menu-text-secondary);
   --color-footer-text: var(--footer-text-h4);
@@ -506,9 +476,10 @@ body {
   --color-footer-background: var(--footer-background);
   --color-footer-copyright-background: var(--footer-copyright-background);
   --color-footer-copyright-text: var(--footer-copyright-text);
-  --color-text-h1: var(--text);
+  --color-text: var(--text);
   --color-text-form: var(--text-form);
   --color-form-text-caption: var(--form-text-caption);
+  --color-form-price: var(--form-price);
   --color-footer-text-h4: var(--footer-text-h4-color);
   --color-layout-background: var(--layout-background);
   --color-background-carts: var(--background-carts);
@@ -538,6 +509,7 @@ body {
   --color-danger-neutral: var(--danger-neutral-default);
   --color-warning-default: var(--warning-primary-default);
   --color-warning-neutral: var(--warning-neutral-default);
+  --color-warning-neutral-light: var(--warning-neutral-light);
   --color-success-default: var(--success-primary-default);
   --color-success-neutral: var(--success-neutral-default);
   --color-landing-hero-highlight: var(--landing-hero-highlight);
@@ -552,6 +524,7 @@ body {
   --color-primary-check: var(--default-primary-check);
   --color-neutral-stroke: var(--default-neutral-stroke);
   --color-text-remember: var(--form-text-remember);
+  --color-form-text-timer: var(--form-text-timer);
   --color-form-background: var(--form-background);
   --color-input-background: var(--form-input-background);
   --color-input-text: var(--form-input-text);
@@ -564,7 +537,17 @@ body {
   --color-landing-comment-background-cart: var(
     --landing-comment-background-cart
   );
+  --color-filter-icon: var(--filter-icon);
   --shadow-card: var(--shadow-card);
+  --color-viewCard-icon: var(--viewCard-icon);
+  --color-viewCard-focus: var(--viewCard-focus);
+  --color-range-thumb: var(--range-thumb);
+  --color-text-header: var(--form-text-heading);
+  --color-text-caption: var(--form-rectangle-line);
+  --color-send-message: var(--input-send-Message);
+  --color-map-bg: var(--default-map-bg);
+  --color-address-bg: var(--address-bg);
+  --color-text-address: var(--text-address);
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -610,6 +593,12 @@ body {
     border-radius: 40px !important  ;
   }
 }
+
+
+
+
+
+
 
 ::view-transition-group(root) {
   animation-duration: 1000ms;
@@ -661,6 +650,11 @@ html:not(.dark)::view-transition-new(root) {
   }
 }
 
+
+
+
+
+
 @keyframes slideLeft {
   from {
     transform: translateX(10%);
@@ -689,4 +683,87 @@ html:not(.dark)::view-transition-new(root) {
 .slide-right {
   animation: slideRight 35s linear infinite;
   flex-shrink: 0;
+}
+
+@utility range-thumb {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  width: 100%;
+  height: 18px;
+  appearance: none;
+  background: transparent;
+
+  &::-webkit-slider-runnable-track {
+    background: transparent;
+  }
+
+  &::-moz-range-track {
+    background: transparent;
+  }
+
+  &::-webkit-slider-thumb {
+    pointer-events: auto;
+    appearance: none;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 4px solid var(--color-range-thumb);
+    background: var(--color-range-thumb);
+    cursor: pointer;
+  }
+
+  &::-moz-range-thumb {
+    pointer-events: auto;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 4px solid var(--color-range-thumb);
+    background: var(--color-range-thumb);
+    cursor: pointer;
+  }
+
+  &:disabled::-webkit-slider-thumb,
+  &:disabled::-moz-range-thumb {
+    background: #ccc;
+    border-color: #ccc;
+    cursor: not-allowed;
+  }
+}
+
+.about-course {
+  width: 100%;
+  max-width: 850px;
+}
+
+.about-course__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 850 / 600;
+  object-fit: cover;
+
+  --r: 24px;
+  --nw: 190px;
+  --nh: 60px;
+  --nr: 20px;
+
+  clip-path: shape(
+    from var(--r) 0,
+    hline to calc(100% - var(--r)),
+    arc to 100% var(--r) of var(--r) cw,
+    vline to calc(100% - var(--r)),
+    arc to calc(100% - var(--r)) 100% of var(--r) cw,
+    hline to calc(var(--nw) + var(--nr)),
+    arc to var(--nw) calc(100% - var(--nr)) of var(--nr) cw,
+    vline to calc(100% - var(--nh) + var(--nr)),
+    arc to calc(var(--nw) - var(--nr)) calc(100% - var(--nh)) of var(--nr) ccw,
+    hline to var(--r),
+    arc to 0 calc(100% - var(--nh) - var(--r)) of var(--r) cw,
+    vline to var(--r),
+    arc to var(--r) 0 of var(--r) cw
+  );
 }

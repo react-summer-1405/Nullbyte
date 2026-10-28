@@ -103,10 +103,10 @@ function CommentsSection() {
         </div>
 
 
-        <div className="relative h-[400px] w-full overflow-hidden sm:max-w-[700px]  ">
+        <div className="relative h-[400px] w-full overflow-hidden sm:max-w-[700px]   ">
           <div
             dir="ltr"
-            className="absolute left-0 top-1/2 flex items-center  transition-transform duration-700 ease-in-out "
+            className="absolute left-0 top-1/2 flex items-center  transition-transform duration-700 ease-in-out  "
             style={{
               transform: `translate(${200 - activeIndex * 320}px, -50%)`,
             }}
@@ -117,10 +117,12 @@ function CommentsSection() {
                 dir="rtl"
                 onClick={() => setActiveIndex(index)}
                 className={`flex h-[300px] w-[300px] shrink-0 cursor-pointer flex-col justify-between rounded-xl 
-                  p-5 shadow-[0_15px_35px_rgba(0,0,0,0.07)] transition-all duration-700 ease-in-out bg-gradient-to-b from-landing-comment-background to-landing-comment-background-cart ${
+                  p-5 shadow-[0_15px_35px_rgba(0,0,0,0.07)] transition-all duration-700 ease-in-out
+                  bg-gradient-to-b from-[#cccccc4d] from-0% via-landing-comment-background-cart via-20% to-landing-comment-background-cart
+                  ${
                   index === activeIndex
                     ? "w-[300px] h-[330px] bg-landing-comment-background-cart  z-10 "
-                    : " bg-landing-comment-background-cart  z-9"
+                    : " bg-landing-comment-background-cart opacity-60 z-9"
                 }`}
               >
 
@@ -161,6 +163,7 @@ function CommentsSection() {
                   </div>
                 </div>
               </article>
+              
             ))}
           </div>
         </div>
