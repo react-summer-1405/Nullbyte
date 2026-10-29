@@ -26,3 +26,82 @@ export const setPassword = async (values) => {
   const response = await apiClient.post("/Sign/Reset", values);
   return response;
 };
+
+
+
+export const addCourseCommentLike = async (commentId) => {
+  const response = await apiClient.post(
+    "/Course/AddCourseCommentLike",
+    null,{params: { CourseCommandId: commentId },}
+  );
+  return response.data;
+};
+
+
+export const addCourseCommentDissLike = async (commentId) => {
+  const response = await apiClient.post("/Course/AddCourseCommentDissLike",
+    null,{params: { CourseCommandId: commentId },}
+  );
+  return response.data;
+};
+
+
+export const addCourseLike = async (courseId) => {
+  const response = await apiClient.post("/Course/AddCourseLike", null, {
+    params: { CourseId: courseId },
+  });
+  return response.data;
+};
+
+
+export const addCourseDissLike = async (courseId) => {
+  const response = await apiClient.post("/Course/AddCourseDissLike", null, {
+    params: { CourseId: courseId },
+  });
+  return response.data;
+};
+
+
+
+export const addReplyCourseComment = async (
+  commentId,
+  courseId,
+  title,
+  describe
+) => {
+  const formData = new FormData();
+
+  formData.append("CommentId", commentId);
+  formData.append("CourseId", courseId);
+  formData.append("Title", title);
+  formData.append("Describe", describe);
+
+  const response = await apiClient.post(
+    "/Course/AddReplyCourseComment",
+    formData
+  );
+
+  return response.data;
+};
+
+
+
+
+export const addCommentCourse = async (
+  courseId,
+  title,
+  describe
+) => {
+  const formData = new FormData();
+
+  formData.append("CourseId", courseId);
+  formData.append("Title", title);
+  formData.append("Describe", describe);
+
+  const response = await apiClient.post(
+    "/Course/AddCommentCourse",
+    formData
+  );
+
+  return response.data;
+};

@@ -250,6 +250,8 @@ body {
   --landing-title-line: #0cbde2;
 
   --address-bg: #ffffff;
+  --comment-reply-background: #efeeee;
+
 }
 
 .dark {
@@ -534,9 +536,7 @@ body {
   --color-link-signup: var(--form-text-link-sign-up);
   --color-landing-background: var(--landing-background);
   --color-landing-comment-background: var(--landing-comment-background);
-  --color-landing-comment-background-cart: var(
-    --landing-comment-background-cart
-  );
+  --color-landing-comment-background-cart: var(--landing-comment-background-cart);
   --color-filter-icon: var(--filter-icon);
   --shadow-card: var(--shadow-card);
   --color-viewCard-icon: var(--viewCard-icon);
@@ -548,6 +548,7 @@ body {
   --color-map-bg: var(--default-map-bg);
   --color-address-bg: var(--address-bg);
   --color-text-address: var(--text-address);
+  --color-comment-reply-background: var(--comment-reply-background);
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
