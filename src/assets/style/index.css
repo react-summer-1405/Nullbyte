@@ -249,6 +249,8 @@ body {
   --landing-title-line: #0cbde2;
 
   --address-bg: #ffffff;
+
+  --news-skeleton:#E4E4E4;
 }
 
 .dark {
@@ -462,6 +464,7 @@ body {
   --input-send-Message: #ffffff;
 
   --comment-reply-background: #3c3c3c;
+  --news-skeleton:#2A2A2A;
 }
 
 @theme inline {
@@ -547,6 +550,7 @@ body {
   --color-map-bg: var(--default-map-bg);
   --color-address-bg: var(--address-bg);
   --color-text-address: var(--text-address);
+  --color-news-skeleton:var(--news-skeleton);
 }
 @custom-variant dark (&:where(.dark, .dark *));
 

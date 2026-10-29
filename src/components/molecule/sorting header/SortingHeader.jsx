@@ -6,18 +6,17 @@ import { AnimatePresence, motion } from "motion/react";
 export default function SortingHeader({
   searchQuery,
   onSearchChange,
-  sortBy,
   onSortChange,
   viewMode,
   onViewModeChange,
+  isLoading,
 }) {
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [selectedSortValue, setSelectedSortValue] = useState("popular");
 
   const sortOptions = [
     { label: "محبوب‌ترین‌ها", value: "popular" },
-    { label: "جدیدترین‌ها", value: "newest" },
-    { label: "قدیمی‌ترین‌ها", value: "oldest" },
+    { label: "پربازدیدترین‌ها", value: "mostViewed" },
   ];
 
   const selectedSort =
@@ -30,14 +29,17 @@ export default function SortingHeader({
         <button
           type="button"
           onClick={() => onViewModeChange("grid")}
-          aria-label="نمایش کارتی"
           className={`flex h-10 w-10 items-center justify-center rounded-lg ${
             viewMode === "grid"
               ? "bg-background-carts text-text"
               : "text-text hover:bg-background-carts"
           }`}
         >
-          <LayoutGrid size={24} strokeWidth={1.7} />
+          <LayoutGrid
+            size={24}
+            strokeWidth={1.7}
+            className={isLoading ? "text-news-skeleton" : "text-text"}
+          />
         </button>
 
         <button
@@ -49,34 +51,51 @@ export default function SortingHeader({
               : "text-text hover:bg-background-carts"
           }`}
         >
-          <Rows3 size={24} strokeWidth={1.7} />
+          <Rows3
+            size={24}
+            strokeWidth={1.7}
+            className={isLoading ? "text-news-skeleton" : "text-text"}
+          />
         </button>
       </div>
 
       <div className="order-2 flex h-12 min-w-0 self-start flex-1 items-center rounded-2xl bg-input-background sm:px-3 px-2">
-        <Search size={22} strokeWidth={1.6} className="shrink-0 text-text" />
+        <Search
+          size={22}
+          strokeWidth={1.6}
+          className={`shrink-0 ${
+            isLoading ? "text-news-skeleton" : "text-text"
+          }`}
+        />
 
+  {isLoading ? (
+    <span className="mx-2 h-4 w-24 rounded-full bg-news-skeleton animate-pulse" />
+  ) : (
         <input
           type="search"
           value={searchQuery}
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder="متن ورودی"
           className="min-w-0  flex-1 text-sm
-        text-text outline-none placeholder-text px-2"
-        />
+         outline-none placeholder-text px-2 text-text"
+        />)}
       </div>
 
       <div className="hidden lg:flex relative order-3 w-full shrink-0 sm:w-auto">
         <button
           type="button"
           onClick={() => setIsSortOpen((prev) => !prev)}
-          className="flex h-12 w-full items-center justify-between
-      gap-2 rounded-2xl bg-input-background px-5
-      text-sm text-text sm:w-auto"
+          className={`flex h-12 w-full items-center justify-between gap-2 rounded-2xl bg-input-background px-5 text-sm sm:w-auto ${
+            isLoading ? "text-news-skeleton" : "text-text"
+          }`}
         >
           <Rows3 size={23} strokeWidth={1.8} />
 
-          <span className="whitespace-nowrap">{selectedSort.label}</span>
+          {isLoading ? (
+            <span className="bg-news-skeleton h-4 w-25 rounded-md animate-pulse"></span>
+          ) : (
+            <span className="whitespace-nowrap">{selectedSort.label}</span>
+          )}
 
           <motion.div
             animate={{ rotate: isSortOpen ? 180 : 0 }}
@@ -93,9 +112,7 @@ export default function SortingHeader({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
               transition={{ duration: 0.2 }}
-              className="absolute right-0 top-full z-20 mt-2
-          overflow-hidden rounded-2xl border border-neutral-200
-          bg-input-background p-1 shadow-lg sm:w-44 lg:w-full"
+              className="bg-input-background absolute right-0 top-full z-20 mt-2 overflow-hidden rounded-2xl p-1 sm:w-44 lg:w-full"
             >
               {sortOptions.map((option) => (
                 <button
@@ -106,14 +123,12 @@ export default function SortingHeader({
                     onSortChange?.(option.value);
                     setIsSortOpen(false);
                   }}
-                  className={`w-full rounded-lg px-3 py-2.5
-              text-right text-sm hover:bg-primary-default ${
-                selectedSortValue === option.value
-                  ? "bg-[#E7F8FC] text-[#07687C]"
-                  : "text-text"
-              }`}
+                  className={`w-full rounded-lg px-3 py-2 text-right text-sm ${
+                    selectedSortValue === option.value
+                      ? "bg-[#E7F8FB] text-[#07687C]"
+                      : "text-text"
+                  }`}
                 >
-                  {" "}
                   {option.label}
                 </button>
               ))}
@@ -124,7 +139,7 @@ export default function SortingHeader({
 
       <Button
         theme="light_default_primary"
-        className="!mt-0 order-4 w-auto h-12 self-start sm: text-base font-bold px-4 lg:hidden  text-[20px] rounded-2xl "
+        className="!mt-0 order-4 w-auto h-12 self-start sm:text-base font-bold px-4 lg:hidden  text-[20px] rounded-2xl "
       >
         ترتیب و فیلتر
       </Button>

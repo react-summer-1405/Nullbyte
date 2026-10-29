@@ -1,56 +1,79 @@
+
 import { useState } from "react";
-import { ChevronDown, Filter, Search, Check } from "lucide-react";
+import { ChevronDown, Filter, Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { useQuery } from "@tanstack/react-query";
 
-const lessons = ["react js", "java", "java script", "python", "html", "css"];
+import { getNewsCategories } from "../../../core/service/Get";
 
-export default function NewsFilter({ searchQuery, onSearchChange }) {
+export default function NewsFilter({
+  searchQuery,
+  onSearchChange,
+  selectedCategory = null,
+  onCategoriesChange,
+}) {
   const [categoriesOpen, setCategoriesOpen] = useState(false);
-  const [lessonsOpen, setLessonsOpen] = useState(true);
-  const [showMore, setShowMore] = useState(false);
-  const [selectedLessons, setSelectedLessons] = useState(["react js"]);
-  const [catSearch, setcatSearch] = useState("");
-  const filteredLessons = lessons.filter((lesson) =>
-    lesson.toLowerCase().includes(catSearch.trim().toLowerCase()),
-  );
 
-  const toggleLesson = (lesson) => {
-    setSelectedLessons((prev) =>
-      prev.includes(lesson)
-        ? prev.filter((item) => item !== lesson)
-        : [...prev, lesson],
-    );
+  const {
+    data: categories = [],
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["news-categories"],
+    queryFn: getNewsCategories,
+  });
+
+  const toggleCategory = (id) => {
+    onCategoriesChange(selectedCategory === id ? null : id);
   };
 
   return (
-    <div className="w-full bg-background-carts rounded-2xl shadow-2xl p-5 text-text">
-      <div className="  flex items-center rounded-xl bg-input-background px-3 py-2 gap-3">
-        <Filter className="h-5 w-5 shrink-0 text-input-text" />
+    <div className="w-full rounded-2xl bg-background-carts p-5 text-text shadow-2xl">
+
+      
+      {/* Search */}
+      <div className="flex items-center gap-3 rounded-xl bg-input-background px-3 py-2">
+        <Filter className={`h-5 w-5 shrink-0 ${
+      isLoading ? "text-news-skeleton" : "text-input-text"
+    }`} />
+
+{isLoading ? (
+    <span className="mx-2 h-4 w-24 rounded-full bg-news-skeleton animate-pulse" />
+  ) : (
         <input
           type="text"
-          placeholder="متن ورودی"
+          placeholder="جستجوی اخبار"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           className="w-full min-w-0 bg-transparent text-base outline-none placeholder-text"
-        />
+        />)}
+      
       </div>
 
+      {/* Categories */}
       <div className="mt-7">
         <button
           type="button"
           onClick={() => setCategoriesOpen(!categoriesOpen)}
           className="flex w-full items-center justify-between py-1 text-lg"
         >
-          <span>دسته بندی ها</span>
+           {isLoading ? (
+    <span className="h-4 w-28 rounded-full bg-news-skeleton animate-pulse" />
+  ) : (
+    <span>دسته‌بندی اخبار</span>
+  )}
+
           <motion.div
             animate={{ rotate: categoriesOpen ? 180 : 0 }}
             transition={{ duration: 0.3 }}
           >
-            <ChevronDown size={24} />
+            <ChevronDown size={24} className={
+        isLoading ? "text-news-skeleton" : "text-text"} />
+
           </motion.div>
         </button>
 
-        <AnimatePresence initial={false}>
+        <AnimatePresence>
           {categoriesOpen && (
             <motion.div
               key="categories"
@@ -60,103 +83,46 @@ export default function NewsFilter({ searchQuery, onSearchChange }) {
               transition={{ duration: 0.3 }}
               className="overflow-hidden"
             >
-              <div className="py-3 text-sm text-input-text">
-                دسته‌بندی‌ها به‌زودی اضافه می‌شوند.
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              <div className="mt-5 space-y-5">
+                {(categories ?? []).map((category) => {
+                  const checked = selectedCategory === category.id;
 
-        <div className="mt-2 border-b border-gray-300" />
-      </div>
+                  return (
+                    <label
+                      key={category.id}
+                      className="flex cursor-pointer items-center gap-3"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => toggleCategory(category.id)}
+                        className="hidden"
+                      />
 
-      <div className="mt-8">
-        <button
-          type="button"
-          onClick={() => setLessonsOpen(!lessonsOpen)}
-          className="flex justify-between items-center w-full py-1 text-lg"
-        >
-          <span>دروس</span>
-          <motion.div
-            animate={{ rotate: lessonsOpen ? 180 : 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <ChevronDown size={24} />
-          </motion.div>
-        </button>
-
-        <AnimatePresence initial={false}>
-          {lessonsOpen && (
-            <motion.div
-              key="lessons"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden"
-            >
-              <div className="mt-5">
-                <div className="bg-input-background  flex items-center rounded-xl px-4 py-2 gap-3 ">
-                  <Search className="h-7 w-5 shrink-0 text-input-text" />
-                  <input
-                    type="text"
-                    placeholder=""
-                    value={catSearch}
-                    onChange={(e) => setcatSearch(e.target.value)}
-                    className="w-full min-w-0  text-base outline-none"
-                  />
-                </div>
-
-                <div className="mt-6 space-y-5">
-                  {(showMore || catSearch
-                    ? filteredLessons
-                    : filteredLessons.slice(0, 3)
-                  ).map((lesson) => {
-                    const checked = selectedLessons.includes(lesson);
-
-                    return (
-                      <label
-                        key={lesson}
-                        className="flex cursor-pointer items-center gap-3"
+                      <span
+                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                          checked
+                            ? "border-primary-default bg-[#E8FAFE]"
+                            : "border-[#AAA] bg-[#E8FAFE]"
+                        }`}
                       >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleLesson(lesson)}
-                          className=" hidden"
-                        />
+                        {checked && (
+                          <Check size={18} className="text-primary-default" />
+                        )}
+                      </span>
 
-                        <span
-                          className={`flex items-center justify-center h-5 w-5 shrink-0 rounded-md border ${
-                            checked
-                              ? "border-primary-default bg-[#E8FAFE]"
-                              : "border-[#AAA] bg-[#E8FAFE]"
-                          }`}
-                        >
-                          {checked && (
-                            <Check size={18} className="text-primary-default" />
-                          )}
-                        </span>
-
-                        <span className="text-base text-text">{lesson}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-2 border-t border-gray-300 pt-8">
-                  <button
-                    type="button"
-                    onClick={() => setShowMore(!showMore)}
-                    className="text-base text-primary-default"
-                  >
-                    {showMore ? "مشاهده کمتر" : "مشاهده‌ی بیشتر"}
-                  </button>
-                </div>
+                      <span className="text-base text-text">
+                        {category.categoryName}
+                      </span>
+                    </label>
+                  );
+                })}
               </div>
             </motion.div>
           )}
         </AnimatePresence>
+
+        <div className="mt-5 border-b border-gray-300" />
       </div>
     </div>
   );

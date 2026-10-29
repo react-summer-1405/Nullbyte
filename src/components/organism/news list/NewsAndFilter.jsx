@@ -6,18 +6,32 @@ import SortingHeader from "../../molecule/sorting header/SortingHeader";
 import LastedNewsCard from "../../molecule/lastedNewsCards/lastedNewsCard";
 import useNews from "../../../core/hooks/useNews";
 import Pagination from "../../molecule/Pagination/Pagination";
+import ErrorPage from "../../../pages/error/ErrorPage";
 
 export default function NewsAndFilter() {
   const [viewMode, setViewMode] = useState("grid");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("popular");
   const [currentPage, setCurrentPage] = useState(1);
+const [selectedCategory, setSelectedCategory] = useState(null); 
 
-  const { data, isPending, isError, error } = useNews(currentPage, searchQuery);
+  const { data, isLoading, isFetching, } = useNews(currentPage, searchQuery, selectedCategory);
 
   const itemsPerPage = 12;
 
   const currentNews = data?.news ?? [];
+
+  const sortedNews = [...currentNews].sort((a, b) => {
+  if (sortBy === "popular") {
+    return (b.newsRate?.avg ?? 0) - (a.newsRate?.avg ?? 0);
+  }
+
+  if (sortBy === "mostViewed") {
+    return (b.currentView ?? 0) - (a.currentView ?? 0);
+  }
+
+  return 0;
+});
 
   const totalPages = Math.max(
     1,
@@ -30,21 +44,25 @@ export default function NewsAndFilter() {
   };
 
   return (
-    <section
-      dir="rtl"
-      className="w-full bg-background-default px-6 sm:px-8 lg:px-6"
+    <section className="w-full bg-background-default px-6 sm:px-8 lg:px-6"
     >
       <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
         {/* Filters */}
         <div className="hidden min-w-0 lg:block">
           <NewsFilter
-            searchQuery={searchQuery}
-            onSearchChange={handleSearchChange}
-          />
+  searchQuery={searchQuery}
+  onSearchChange={handleSearchChange}
+  selectedCategory={selectedCategory}
+  onCategoriesChange={(categoryId) => {
+    setSelectedCategory(categoryId);
+    setCurrentPage(1);
+  }}
+/>
         </div>
 
         {/* News */}
         <div className="min-w-0">
+
           <SortingHeader
             searchQuery={searchQuery}
             onSearchChange={handleSearchChange}
@@ -52,25 +70,14 @@ export default function NewsAndFilter() {
             onSortChange={setSortBy}
             viewMode={viewMode}
             onViewModeChange={setViewMode}
+              isLoading={isLoading || isFetching}
           />
 
-          {isPending ? (
-            <p className="mt-6 text-center">در حال دریافت اخبار...</p>
-          ) : isError ? (
-            <p className="mt-6 text-center text-red-500">
-              خطا در دریافت اخبار: {error.message}
-            </p>
-          ) : (
             <>
               <LayoutGroup>
                 <motion.div
                   layout
-                  dir="ltr"
-                  className={`mt-6 grid gap-4 ${
-                    viewMode === "grid"
-                      ? "grid-cols-1 min-[1400px]:grid-cols-3"
-                      : "grid-cols-1"
-                  }`}
+                  className={`mt-6 grid gap-4 ${ viewMode === "grid"  ? "grid-cols-1 min-[1400px]:grid-cols-3"  : "grid-cols-1"}`}
                   transition={{
                     layout: {
                       duration: 0.85,
@@ -78,22 +85,21 @@ export default function NewsAndFilter() {
                     },
                   }}
                 >
-                  {currentNews.map((item, index) => (
+                  {sortedNews.map((item, index) => (
                     <motion.div
                       key={item.id ?? index}
                       layout
                       initial={false}
-                      dir="rtl"
                       animate={{
-                        opacity: viewMode === "grid" ? 1 : 0.92,
+                        opacity: viewMode === "grid" ? 1 : 0.90,
                       }}
                       transition={{
                         layout: {
-                          duration: 0.85,
+                          duration: 0.90,
                           ease: [0.22, 1, 0.36, 1],
                         },
                         opacity: {
-                          duration: 0.35,
+                          duration: 0.30,
                         },
                       }}
                       className="min-w-0 [&>div]:!w-full [&>div]:hover:!w-full"
@@ -106,8 +112,8 @@ export default function NewsAndFilter() {
                             : item.miniDescribe
                         }
                         image={item.currentImageAddress}
-                        views={item.newsRate?.count ?? 0}
-                        lessons={0}
+                        views={item.currentView ?? 0}
+                        category={item.newsCatregoryName}
                       />
                     </motion.div>
                   ))}
@@ -120,7 +126,7 @@ export default function NewsAndFilter() {
                 onPageChange={setCurrentPage}
               />
             </>
-          )}
+          
         </div>
       </div>
     </section>
