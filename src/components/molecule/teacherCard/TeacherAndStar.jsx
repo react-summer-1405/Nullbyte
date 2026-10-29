@@ -1,13 +1,11 @@
 import Button from "../../atom/button/Button";
 import Star from "../../atom/star/Star";
-const TeacherAndStar = ({ className, teacherName, star }) => {
-  var newWidth = (star / 5) * 83 + "px";
+const TeacherAndStar = ({ className, teacherName, rating }) => {
   return (
     <div
-      className={`${className} relative  h-4 flex flex-row items-center w-83 justify-between`}
+      className={`${className} relative  h-4 flex flex-row-reverse items-center w-83 justify-between`}
     >
-      <Star fill={"#D9D9D9"} className={"absolute"} />
-      <div className={` w- [${newWidth}]  overflow-hidden h-4 absolute `}></div>
+      <Star rating={rating} />
       <Button
         className={"flex justify-center    items-center rounded-lg  h-8"}
         theme={"light_default_primary"}

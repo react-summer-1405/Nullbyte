@@ -9,7 +9,8 @@ const CardDefault = ({
   upPrice,
   teacherName,
   capacity,
-  star,
+
+  rating,
 }) => {
   return (
     <div className="bg-form-background relative animate__animated animate__rotateInDownRight     rounded-2xl flex flex-col w-74.25 h-100 max-w-349">
@@ -25,8 +26,8 @@ const CardDefault = ({
         </p>
         <TeacherAndStar
           teacherName={teacherName}
-          star={star}
           className={"w-full  h-5"}
+          rating={rating}
         />
         <div className="flex flex-row items-center justify-between bg-form-background text-primary-default gap-4">
           <Member capacity={capacity} />

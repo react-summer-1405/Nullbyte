@@ -6,9 +6,9 @@ const DardDetail = ({
   title,
   describe,
   teacherName,
-  costPrice,
-  upPrice,
+  price,
   capacity,
+  rating,
 }) => {
   return (
     <div className="w-lg max-h-73  gap-4 flex flex-col justify-center items-start relative text-landing-title-text-heading">
@@ -22,14 +22,15 @@ const DardDetail = ({
         </p>
       </div>
       <div className="flex justify-between w-[97%] h-14   items-center ">
-        <Price />
+        <Price price={price} />
         <Member capacity={capacity} />
       </div>
-      {/* 
+
       <TeacherAndStar
         teacherName={teacherName}
         className={"w-full h-8 flex-row-reverse"}
-      /> */}
+        rating={rating}
+      />
       <div className="flex items-end justify-end w-full">
         <Button
           theme="light_default_primary"

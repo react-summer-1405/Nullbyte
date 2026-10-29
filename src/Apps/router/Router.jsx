@@ -12,6 +12,7 @@ import ErrorPage from "../../pages/error/ErrorPage";
 import NewsList from "../../pages/NewsList";
 import CoursesList from "../../pages/coursesList/CoursesList";
 import ContractUs from "../../pages/contractUs/ContractUs";
+import Skeleton from "../../components/organism/courses/skeleton/Skeleton";
 const Router = createBrowserRouter([
   { element: <Login />, path: "/login" },
   { element: <SignUp />, path: "/sendverifymessage" },
@@ -19,12 +20,12 @@ const Router = createBrowserRouter([
   { element: <ResetPassword />, path: "/forgetpassword" },
   { element: <VerifyMessage />, path: "/sendcode" },
   { element: <SetNewPassword />, path: "/resetpassword/:code" },
-
+  { element: <Skeleton />, path: "/skeleton" },
   {
     element: <MainLayout />,
     children: [
       { element: <Landing />, path: "/" },
-      { element: <CourseDetail />,path: "/course/:courseId" }    
+      { element: <CourseDetail />, path: "/course/:courseId" },
     ],
   },
 
