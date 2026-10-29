@@ -9,8 +9,7 @@ const TeachersFilter = () => {
   const [text, settext] = useState("");
   const { data } = useTeachers();
   const teachers = data ?? [];
-  console.log(teachers);
-  console.log(data);
+
   const handleSearch = (value) => {
     settext(value.target.value);
   };
@@ -19,7 +18,7 @@ const TeachersFilter = () => {
   );
   return (
     <div
-      className={`w-74 ${open ? "max-h-100 overflow-y-auto" : ""} duration-500 max-h-10 overflow-hidden cursor-pointer  border-b border-[#CCCCCC] pb-4`}
+      className={`w-74 ${open ? "max-h-35 overflow-y-auto" : ""} scrollbar-none duration-500 max-h-10 overflow-hidden cursor-pointer  border-b border-[#CCCCCC] pb-4`}
     >
       <div onClick={() => setopen((prev) => !prev)}>
         <FilterHeader open={open} text={"اساتید"} />

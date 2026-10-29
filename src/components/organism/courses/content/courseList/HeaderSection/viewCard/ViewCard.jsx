@@ -10,9 +10,9 @@ const ViewCard = ({ setpageNumber }) => {
     setpageNumber(1);
   };
   return (
-    <div className="w-25 h-12  flex  gap-2.5 justify-center items-center rounded-2xl  bg-input-background ">
+    <div className="w-25 h-12 max-sm:hidden   flex  gap-2.5 justify-center items-center rounded-2xl  bg-input-background ">
       <div
-        className={`w-10 h-10 cursor-pointer  ${view === "grid" ? "bg-viewCard-focus" : "bg-transparent"}   drop-shadow-xl rounded-2xl flex px-1.5 items-center`}
+        className={` max-sm:hidden w-10 h-10 cursor-pointer  ${view === "grid" ? "bg-viewCard-focus" : "bg-transparent"}   drop-shadow-xl rounded-2xl flex px-1.5 items-center`}
         onClick={() => handleChangeView("grid")}
       >
         <svg
@@ -54,7 +54,7 @@ const ViewCard = ({ setpageNumber }) => {
         </svg>
       </div>
       <div
-        className={`w-10 cursor-pointer h-10 ${view === "list" ? "bg-viewCard-focus" : "bg-transparent"}  drop-shadow-xl rounded-2xl flex px-2 items-center`}
+        className={`w-10 cursor-pointer max-sm:hidden h-10 ${view === "list" ? "bg-viewCard-focus" : "bg-transparent"}  drop-shadow-xl rounded-2xl flex px-2 items-center`}
         onClick={() => handleChangeView("list")}
       >
         <svg

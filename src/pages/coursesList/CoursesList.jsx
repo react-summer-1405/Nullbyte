@@ -5,7 +5,7 @@ import Header from "../../components/organism/header/Header";
 
 const CoursesList = () => {
   return (
-    <div className="bg-landing-background  flex  content-center flex-col  relative  ">
+    <div className="bg-landing-background  flex   flex-col  relative  ">
       <Header />
       <div className="flex animate__animated animate__slideInUp flex-col items-center">
         <MainSub />

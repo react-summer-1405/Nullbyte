@@ -1,5 +1,12 @@
 import Check from "../../../assets/icon/check.png";
-const CheckBox = ({ rememberMe, setrememberMe, text, children, className }) => {
+const CheckBox = ({
+  id,
+  rememberMe,
+  setrememberMe,
+  text,
+  children,
+  className,
+}) => {
   return (
     <div className="flex w-[clamp(90px,70vw,370px)] my-5 @max-[350px]:w-70 justify-between">
       <div className="flex gap-2">

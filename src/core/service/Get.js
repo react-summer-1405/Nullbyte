@@ -1,4 +1,3 @@
-
 import apiClient from "./Service";
 
 export const getNews = async (params) => {
@@ -10,10 +9,9 @@ export const getNews = async (params) => {
 };
 
 export const getCourses = async (params) => {
-  const response = await apiClient.get(
-    "/Home/GetCoursesWithPagination",
-    { params }
-  );
+  const response = await apiClient.get("/Home/GetCoursesWithPagination", {
+    params,
+  });
 
   return response.data;
 };
@@ -46,9 +44,7 @@ export const getCourseDetails = async (courseId) => {
 };
 
 export const getCourseComments = async (courseId) => {
-  const response = await apiClient.get(
-    `/Course/GetCourseCommnets/${courseId}`
-  );
+  const response = await apiClient.get(`/Course/GetCourseCommnets/${courseId}`);
 
   return response.data;
 };
@@ -61,4 +57,17 @@ export const getCourseReplies = async (courseId, commentId) => {
   );
 
   return response.data;
+};
+
+export const getCourseLevel = async (values) => {
+  const response = await apiClient.get(
+    "/CourseLevel/GetAllCourseLevel",
+    values,
+  );
+  return response;
+};
+
+export const getCourseType = async (values) => {
+  const response = await apiClient.get("/CourseType/GetCourseTypes", values);
+  return response;
 };
