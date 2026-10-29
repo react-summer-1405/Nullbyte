@@ -5,7 +5,7 @@ const CourseSearch = ({ onChange }) => {
     <div>
       <Formik initialValues={{ values: null }}>
         <Form>
-          <div className="w-153">
+          <div className="w-153 max-sm:w-54.5 ">
             <InputAtom
               onChange={(text) => onChange(text.target.value)}
               name={"values"}
