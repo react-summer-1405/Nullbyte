@@ -53,10 +53,12 @@ export const getCourseComments = async (courseId) => {
   return response.data;
 };
 
-export const addCourseLike = async (courseId) => {
-  const response = await apiClient.post("/Course/AddCourseLike", null, {
-    params: { CourseId: courseId },
-  });
+
+
+export const getCourseReplies = async (courseId, commentId) => {
+  const response = await apiClient.get(
+    `/Course/GetCourseReplyCommnets/${courseId}/${commentId}`
+  );
 
   return response.data;
 };
