@@ -55,7 +55,7 @@ const Header = () => {
   const navItems = [
     { label: "خانه", to: "/" },
     { label: "دوره‌ها", to: "/courses" },
-    { label: " اساتید", to: "/" },
+    { label: " اساتید", to: "/teacherslist" },
     { label: " اخبار و مقالات ", to: "/" },
     { label: "  ارتباط با ما  ", to: "/contractus" },
   ];
