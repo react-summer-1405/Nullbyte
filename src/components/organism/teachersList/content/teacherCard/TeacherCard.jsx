@@ -1,0 +1,20 @@
+import teacherImg from "../../../../../../public/images/teacher.png";
+const TeacherCard = ({ name, category, courseCount }) => {
+  return (
+    <div className="flex flex-col gap-5">
+      <div>
+        <img className="w-[298px] h-[386px] " src={teacherImg} />
+      </div>
+      <h2 className="text-[32px] font-bold text-text-form ">{name}</h2>
+      <div>
+        <p className="text-[24px] text-text-form ">{category}</p>
+        <p className="text-text-form text-[24px]">
+          {" "}
+          {`تعداد دوره ها:${courseCount}`}{" "}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default TeacherCard;

@@ -6,6 +6,15 @@ export const getNews = async (params) => {
 
   return response.data;
 };
+
+export const getCourses = async (params) => {
+  const response = await apiClient.get("/Home/GetCoursesWithPagination", {
+    params,
+  });
+
+  return response.data;
+};
+
 export const getTeachers = async () => {
   const response = await apiClient.get("/Home/GetTeachers");
   return response.data;
@@ -14,4 +23,54 @@ export const getTeachers = async () => {
 export const getNewsCategories = async () => {
   const response = await apiClient.get("/News/GetListNewsCategory");
   return response.data;
+};
+export const getTopCourses = async () => {
+  const response = await apiClient.get("/Home/GetCoursesTop");
+
+  return response.data;
+};
+
+export const getTechnologies = async () => {
+  const response = await apiClient.get("/Home/GetTechnologies");
+
+  return response.data;
+};
+
+export const getCourseDetails = async (courseId) => {
+  const response = await apiClient.get("/Home/GetCourseDetails", {
+    params: {
+      CourseId: courseId,
+    },
+  });
+
+  return response.data;
+};
+
+export const getCourseComments = async (courseId) => {
+  const response = await apiClient.get(`/Course/GetCourseCommnets/${courseId}`);
+
+  return response.data;
+};
+
+
+
+export const getCourseReplies = async (courseId, commentId) => {
+  const response = await apiClient.get(
+    `/Course/GetCourseReplyCommnets/${courseId}/${commentId}`
+  );
+
+  return response.data;
+};
+
+export const getCourseLevel = async (values) => {
+  const response = await apiClient.get(
+    "/CourseLevel/GetAllCourseLevel",
+    values,
+  );
+  return response;
+};
+
+export const getCourseType = async (values) => {
+  const response = await apiClient.get("/CourseType/GetCourseTypes", values);
+  return response;
 };

@@ -13,7 +13,7 @@ export default function CourseDetail() {
         className="flex flex-col min-[800px]:flex-row justify-between  mt-5
                w-full h-auto  px-[3vw] pt-[2vw] gap-8"
       >
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col w-[100%] gap-10">
           <AboutCourse courseId={courseId} />
           <CourseDescription courseId={courseId} />
         </div>

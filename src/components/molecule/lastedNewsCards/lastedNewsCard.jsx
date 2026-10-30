@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 
 function LastedNewsCard({
@@ -9,10 +8,30 @@ function LastedNewsCard({
    isLoading,
    isError,
 }) {
-  const [isImageLoaded, setIsImageLoaded] = useState(false);
+  const [cardImage, setCardImage] = useState("/python-img.jpg");
 
   useEffect(() => {
-    setIsImageLoaded(false);
+    let isActive = true;
+    const img = new Image();
+
+    img.onload = () => {
+      if (isActive) {
+        setCardImage(image);
+      }
+    };
+
+    img.onerror = () => {
+      if (isActive) {
+        setCardImage("/python-img.jpg");
+      }
+    };
+    
+    if (image) {
+      img.src = image;
+    } 
+    return () => {
+      isActive = false;
+    };
   }, [image]);
 
   return (
@@ -25,32 +44,9 @@ function LastedNewsCard({
         min-[1050px]:hover:w-[440px]
         min-[1000px]:hover:w-[400px]
         hover:w-[450px]
-        transition-all duration-1000 ease-in-out"
+        transition-all duration-1000 ease-in-out bg-cover bg-center"
+      style={{ backgroundImage: `url("${cardImage}")` }}
     >
-
-
-      {/* Default Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/python-img.jpg')",
-        }}
-      />
-
-      {/* API Image */}
-      {image && (
-        <img
-          key={image}
-          src={image}
-          onLoad={() => setIsImageLoaded(true)}
-          onError={() => setIsImageLoaded(false)}
-          className={`absolute inset-0 h-full w-full object-cover
-            transition-opacity duration-700
-            ${isImageLoaded ? "opacity-100" : "opacity-0"}`}
-        />
-      )}
-
-      {/* Gradient */}
       <div
         className="absolute inset-0"
         style={{
@@ -59,13 +55,12 @@ function LastedNewsCard({
         }}
       />
 
-      {/* Content */}
-      <div className="relative z-10 flex w-full flex-col gap-[20px]">
-        <h3 className="font-bold min-[1024px]:text-[24px] min-[850px]:text-[18px]">
+      <div className="z-10 flex w-full flex-col gap-[20px]">
+        <h3 className="font-bold min-[1024px]:text-[20px] min-[850px]:text-[16px]">
           {title}
         </h3>
 
-        <p className="w-auto font-bold min-[1024px]:text-[16px] min-[850px]:text-[14px]">
+        <p className="w-auto line-clamp-3 font-bold min-[1024px]:text-[14px] min-[850px]:text-[12px]">
           {description}
         </p>
 
@@ -75,7 +70,6 @@ function LastedNewsCard({
             <p>{views} بازدید</p>
           </div>
 
-          
         </div>
       </div>
     </div>

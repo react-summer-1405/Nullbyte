@@ -1,7 +1,7 @@
 import { Form, Formik } from "formik";
 import InputAtom from "../../../../../atom/codeInput/InputAtom";
 
-const SearchBar = () => {
+const SearchBar = ({ setText }) => {
   return (
     <div className=" ">
       <Formik>
@@ -11,6 +11,9 @@ const SearchBar = () => {
             className={
               "w-74 rounded-xl h-10 outline-none placeholder-form-text-timer "
             }
+            onChange={(text) => {
+              setText(text.target.value);
+            }}
           >
             <svg
               width="22"

@@ -1,42 +1,43 @@
-import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import CoursesItemsCard from "../../../molecule/courseCards/CoursesItemsCard";
-// import NewCoursesData from "./NewCoursesData";
-import { Link } from "react-router-dom";
 import SectionHeader from "../../landing/SectionHeader";
+import useSimilarCourses from "../../../../core/hooks/useCourseDetail/useSimilarCourses";
 
 export default function SimilarCourses() {
-  const [courses, setCourses] = useState([]);
-  useEffect(() => {
-  fetch(
-    "https://fe-api.hexorix.net/Home/GetCoursesWithPagination?RowsOfPage=9&PageNumber=1"
-  )
-    .then((response) => response.json())
-    .then((data) => {
-     console.log("اطلاعات دوره‌ها:", data.courseFilterDtos);
-      setCourses(data.courseFilterDtos.slice(0, 6));
-    })
+  const { courseId } = useParams();
 
-}, []);
+  const {
+    data: courses = [],
+    isLoading,
+    isError,
+  } = useSimilarCourses(courseId);
+
   return (
-    <section className=" w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10 ">
-      <div className="flex w-full flex-col items-center ">
-      <div className="mx-auto w-full max-w-141  px-6">
+    <section className="w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10">
+      <div className="flex w-full flex-col items-center">
+        <div className="mx-auto w-full max-w-141 px-6">
           <SectionHeader
-            title="   دوره های مشابه"
+            title="دوره های مشابه"
             description=""
             img={true}
-          ></SectionHeader>
+          />
         </div>
 
-        <div className=" w-[95%] mt-7 grid grid-cols-1 gap-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 justify-items-center max-[450px]:grid">
-            {courses.map((course) => (
-            <Link
-            key={course.courseId}
-            to={`/course/${course.courseId}`}
-            className="block w-full"
-          >             
+        <div className="mt-7 grid w-[95%] grid-cols-1 justify-items-center gap-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 max-[450px]:grid">
+          {isLoading ? (
+            <p>در حال دریافت دوره‌های مشابه...</p>
+          ) : isError ? (
+            <p>دریافت دوره‌های مشابه با خطا مواجه شد.</p>
+          ) : courses.length === 0 ? (
+            <p>دوره مشابهی پیدا نشد.</p>
+          ) : (
+            courses.map((course) => (
+              <Link
+                key={course.courseId}
+                to={`/course/${course.courseId}`}
+                className="block w-full"
+              >
                 <CoursesItemsCard
-                  key={course.courseId}
                   title={course.title}
                   courseRate={course.courseRate?.avg}
                   description={course.describe}
@@ -46,11 +47,10 @@ export default function SimilarCourses() {
                   price={course.cost}
                   newPrice={course.cost}
                 />
-                </Link>
-              ))}
-                  
+              </Link>
+            ))
+          )}
         </div>
-        
       </div>
     </section>
   );

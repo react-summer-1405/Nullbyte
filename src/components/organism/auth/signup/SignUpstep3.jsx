@@ -1,5 +1,5 @@
 import Primary from "../Primary";
-
+import { Link } from "react-router-dom";
 import SignUpFormPassword from "../../../form/authForm/SignUpFormPassword";
 const SignUpstep3 = () => {
   return (
@@ -11,7 +11,8 @@ const SignUpstep3 = () => {
         min-h-[clamp(600px,85vh,725px)]
         px-4 py-8
         shadow-lg
-        bg-form-background rounded-3xl  "
+        bg-form-background rounded-3xl
+        animate__animated animate__fadeInUp  "
     >
       <Primary
         title={"ایجاد حساب کاربری"}
@@ -20,7 +21,9 @@ const SignUpstep3 = () => {
       <SignUpFormPassword />
       <div className="relative flex flex-wrap justify-center gap-1 text-[clamp(12px,3.5vw,16px)]">
         <p className="text-text-remember">حساب کاربری دارید؟</p>
-        <p className="text-link-signup cursor-pointer">وارد شوید</p>
+        <Link to={"/login"} className="text-link-signup cursor-pointer">
+          وارد شوید
+        </Link>
       </div>
     </div>
   );

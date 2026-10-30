@@ -1,12 +1,12 @@
 import { useState } from "react";
 import Button from "../../../../../../atom/button/Button";
+import { useDispatch } from "react-redux";
+import { setRowsOfPage } from "../../../../../../store/courses/CoursesStateManagment";
 const Trend = () => {
   const [open, setopen] = useState(false);
-  const [items, setItems] = useState([
-    "محبوب ترین ها",
-    "جدیدترین ها",
-    "گران ترین ها",
-  ]);
+  const [items, setItems] = useState(["ارزان ترین ها", "گران ترین ها"]);
+
+  const dispatch = useDispatch();
 
   const handleSwap = (index) => {
     setItems((prev) => {
@@ -14,16 +14,18 @@ const Trend = () => {
       [next[0], next[index]] = [next[index], next[0]];
       return next;
     });
+
     setopen(false);
   };
+
   return (
-    <div className=" ">
+    <div>
       <Button
         theme={"default"}
         onClick={() => {
           setopen((prev) => !prev);
         }}
-        className={`z-1000 relative bg-input-background flex items-center  justify-center rounded-xl    h-12.5 w-53`}
+        className={`z-1000 max-sm:hidden  relative bg-input-background flex items-center  justify-center rounded-xl    h-12.5 w-53`}
       >
         <svg
           width="22"
@@ -77,23 +79,25 @@ const Trend = () => {
         </div>
       </Button>
       <div
-        className={`bg-input-background p-5 ${
+        className={`bg-input-background max-sm:hidden p-5 ${
           open ? "opacity-100 translate-y-0 " : "opacity-0 -translate-y-2 "
-        }  transition-[2s]  relative bottom-5 rounded-xl z-500 h-23 flex  flex-col gap-3 text-[18px] items-center `}
+        }  transition-[2s]  relative bottom-5 rounded-xl z-500 h-14 flex  flex-col gap-3 text-[18px] items-center `}
       >
         <p
           onClick={() => {
             handleSwap(1);
+
+            if (items[0] === "ارزان ترین ها") {
+              dispatch(setRowsOfPage({ key: "SortType", value: "asc" }));
+            }
+            if (items[1] === "گران ترین ها") {
+              dispatch(setRowsOfPage({ key: "SortType", value: "desc" }));
+              console.log("first");
+            }
           }}
           className="  text-form-text-timer cursor-pointer"
         >
           {items[1]}
-        </p>
-        <p
-          onClick={() => handleSwap(2)}
-          className=" text-form-text-timer cursor-pointer"
-        >
-          {items[2]}
         </p>
       </div>
     </div>

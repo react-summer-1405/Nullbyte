@@ -1,5 +1,5 @@
 @import "tailwindcss";
-
+@import "animate.css";
 html {
   font-family: IranYekan;
 }
@@ -16,6 +16,7 @@ body {
   --shadow-card:
     0px 5px 15px 0px #0000000a, 0px 20px 30px 0px #0000000a,
     0px 40px 45px 0px #00000005, 0px 60px 60px 0px #00000003;
+
   --range-thumb: #0cbde2;
   --default-primary-default: #0cbde2;
   --default-primary-hover: #0bacce;
@@ -251,6 +252,8 @@ body {
   --address-bg: #ffffff;
 
   --news-skeleton:#E4E4E4;
+  --comment-reply-background: #efeeee;
+
 }
 
 .dark {
@@ -536,9 +539,7 @@ body {
   --color-link-signup: var(--form-text-link-sign-up);
   --color-landing-background: var(--landing-background);
   --color-landing-comment-background: var(--landing-comment-background);
-  --color-landing-comment-background-cart: var(
-    --landing-comment-background-cart
-  );
+  --color-landing-comment-background-cart: var(--landing-comment-background-cart);
   --color-filter-icon: var(--filter-icon);
   --shadow-card: var(--shadow-card);
   --color-viewCard-icon: var(--viewCard-icon);
@@ -551,6 +552,7 @@ body {
   --color-address-bg: var(--address-bg);
   --color-text-address: var(--text-address);
   --color-news-skeleton:var(--news-skeleton);
+  --color-comment-reply-background: var(--comment-reply-background);
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -596,6 +598,12 @@ body {
     border-radius: 40px !important  ;
   }
 }
+
+
+
+
+
+
 
 ::view-transition-group(root) {
   animation-duration: 1000ms;
@@ -647,6 +655,11 @@ html:not(.dark)::view-transition-new(root) {
   }
 }
 
+
+
+
+
+
 @keyframes slideLeft {
   from {
     transform: translateX(10%);
@@ -691,6 +704,7 @@ html:not(.dark)::view-transition-new(root) {
   &::-webkit-slider-runnable-track {
     background: transparent;
   }
+
   &::-moz-range-track {
     background: transparent;
   }
@@ -724,4 +738,37 @@ html:not(.dark)::view-transition-new(root) {
     border-color: #ccc;
     cursor: not-allowed;
   }
+}
+
+.about-course {
+  width: 100%;
+  max-width: 850px;
+}
+
+.about-course__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 850 / 600;
+  object-fit: cover;
+
+  --r: 24px;
+  --nw: 190px;
+  --nh: 60px;
+  --nr: 20px;
+
+  clip-path: shape(
+    from var(--r) 0,
+    hline to calc(100% - var(--r)),
+    arc to 100% var(--r) of var(--r) cw,
+    vline to calc(100% - var(--r)),
+    arc to calc(100% - var(--r)) 100% of var(--r) cw,
+    hline to calc(var(--nw) + var(--nr)),
+    arc to var(--nw) calc(100% - var(--nr)) of var(--nr) cw,
+    vline to calc(100% - var(--nh) + var(--nr)),
+    arc to calc(var(--nw) - var(--nr)) calc(100% - var(--nh)) of var(--nr) ccw,
+    hline to var(--r),
+    arc to 0 calc(100% - var(--nh) - var(--r)) of var(--r) cw,
+    vline to var(--r),
+    arc to var(--r) 0 of var(--r) cw
+  );
 }
