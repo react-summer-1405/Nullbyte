@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, ScrollRestoration } from "react-router-dom";
 import Header from "../components/organism/header/Header";
 import Footer from "../components/organism/footer/Footer";
 
@@ -9,6 +9,7 @@ function MainLayout() {
 
       <main>
         <Outlet />
+        <ScrollRestoration />
       </main>
 
       <Footer />

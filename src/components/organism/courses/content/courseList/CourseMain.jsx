@@ -38,6 +38,8 @@ const CourseMain = () => {
               costPrice={value.cost}
               capacity={value.capacity}
               rating={Number(value.courseRate.avg)}
+              teacherId={value.teacherId}
+              courseId={value.courseId}
             />
           ) : (
             <CardList
@@ -50,6 +52,7 @@ const CourseMain = () => {
               star={value.courseRate?.avg ?? 0}
               price={value.cost}
               rating={Number(value.courseRate.avg)}
+              courseId={value.courseId}
             />
           ),
         )}

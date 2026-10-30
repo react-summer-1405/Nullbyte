@@ -15,6 +15,7 @@ import ContractUs from "../../pages/contractUs/ContractUs";
 import Skeleton from "../../components/organism/courses/skeleton/Skeleton";
 import TeachersList from "../../pages/teachersList/TeachersList";
 import NewsDetail from "../../pages/NewsDetail";
+import TeacherDetails from "../../pages/teacherDetails/TeacherDetails";
 const Router = createBrowserRouter([
   { element: <Login />, path: "/login" },
   { element: <SignUp />, path: "/sendverifymessage" },
@@ -30,6 +31,7 @@ const Router = createBrowserRouter([
       { element: <NewsDetail  />, path: "/news/:newsId" },
       { element: <CourseDetail />, path: "/course/:courseId" },
       { element: <TeachersList />, path: "/teacherslist" },
+      { element: <TeacherDetails />, path: "/teacherdetails/:teacherId" },
     ],
   },
 
