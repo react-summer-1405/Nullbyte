@@ -1,37 +1,24 @@
 import axios from "axios";
 
+// const baseUrl = "https://fe-api.hexorix.net/";
+const baseUrl = "http://87.107.2.216:3001/";
 const apiClient = axios.create({
-  baseURL: "http://87.107.2.216:3001/",
-  timeout: 15000,
+  baseURL: baseUrl,
 });
 
 apiClient.interceptors.request.use((config) => {
-  const storedToken = localStorage.getItem("token");
-
-  if (!storedToken) return config;
-
-  let token;
+  let token = null;
 
   try {
-    token = JSON.parse(storedToken);
+    token = JSON.parse(localStorage.getItem("token"));
   } catch {
-    if (/^[\w-]+\.[\w-]+\.[\w-]+$/.test(storedToken)) {
-      token = storedToken;
-    }
+    localStorage.removeItem("token");
   }
 
-  if (
-    typeof token === "string" &&
-    token.trim() &&
-    token !== "undefined" &&
-    token !== "null"
-  ) {
+  if (token) {
     config.headers.Authorization = `Bearer ${token}`;
-  } else {
-    localStorage.removeItem("token");
   }
 
   return config;
 });
-
 export default apiClient;
