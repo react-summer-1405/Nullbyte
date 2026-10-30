@@ -1,5 +1,15 @@
 import SectionHeader from "../landing/SectionHeader";
+import { useState, useEffect } from "react";
 export default function HeroSection() {
+  const [showSkeleton, setShowSkeleton] = useState(true);
+
+useEffect(() => {
+  const timer = setTimeout(() => {
+    setShowSkeleton(false);
+  }, 2000);
+
+  return () => clearTimeout(timer);
+}, []);
   return (
     <section className="w-full bg-background-default px-4 py-11 sm:px-8 lg:px-23 lg:py-12 ">
       <div className="mx-auto w-full max-w-[1237px] grid items-center grid-cols-1  lg:grid-cols-2 gap-11 lg:gap-15.5">
@@ -12,23 +22,19 @@ export default function HeroSection() {
           />
         </div>
 
-        <div className=" mx-auto w-full max-w-[611px] relative row-start-1 lg:col-start-2 lg:row-start-1 ">
+        <div className={`mx-auto w-full max-w-[611px] relative row-start-1 lg:col-start-2 lg:row-start-1 ${
+    showSkeleton ? "bg-[#E4E4E4] animate-pulse rounded-3xl" : ""
+  }`}>
           <img
             src="/images/NewsListHerosecImg.png"
-            alt="دانشجویان در حال یادگیری"
-            className="block h-auto w-full"
+           className={`block h-auto w-full ${
+      showSkeleton ? "invisible" : ""
+    }`}
           />
 
           <div
-            className="
-      absolute
-      bottom-1 left-0
-      w-[13%] aspect-square
-      rounded-[24%]
-      bg-[#56D0E7]
-      flex items-center justify-center
-    "
-          >
+            className={`absolute bottom-1 left-0 w-[13%] aspect-square rounded-[24%] bg-[#56D0E7] flex items-center justify-center ${
+    showSkeleton ? "invisible" : "" }`}>
             <img
               src="/command-line.svg"
               alt="Code icon"

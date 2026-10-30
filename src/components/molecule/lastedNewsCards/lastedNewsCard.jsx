@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 
 function LastedNewsCard({
   title,
   description,
   image,
   views,
-  lessons,
+   isLoading,
+   isError,
 }) {
   const [cardImage, setCardImage] = useState("/python-img.jpg");
 
@@ -24,7 +25,7 @@ function LastedNewsCard({
         setCardImage("/python-img.jpg");
       }
     };
-
+    
     if (image) {
       img.src = image;
     } 
@@ -38,13 +39,12 @@ function LastedNewsCard({
       className="relative h-[491px] w-[315px]
         min-[1000px]:h-[420px]
         min-[1000px]:w-[270px]
-        bg-cover bg-center
         rounded-3xl overflow-hidden shadow-2xl
         flex flex-col justify-end items-start p-5 text-white
         min-[1050px]:hover:w-[440px]
         min-[1000px]:hover:w-[400px]
         hover:w-[450px]
-        transition-all duration-1000 ease-in-out"
+        transition-all duration-1000 ease-in-out bg-cover bg-center"
       style={{ backgroundImage: `url("${cardImage}")` }}
     >
       <div

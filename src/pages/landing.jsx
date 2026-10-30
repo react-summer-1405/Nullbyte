@@ -1,7 +1,7 @@
 import HeroSection from "../components/organism/landing/hero/HeroSection";
 import NewCoursesSection from "../components/organism/landing/NewCourses/NewCoursesSection";
 import TeachersSection from "../components/organism/landing/Teachers/TeachersSection";
-import Description from "../components/organism/landing/description/DescriptionSection";
+import LearningCommunitySection from "../components/organism/landing/description/LearningCommunitySection";
 import YourRoadmap from "../components/organism/landing/yourRoadmap/YourRoadmap";
 import TopCoursesSection from "../components/organism/landing/TopCourses/TopCoursesSection";
 import PopularCat from "../components/organism/landing/popularCat/PopularCat";
@@ -15,12 +15,12 @@ export default function Landing() {
       <HeroSection />
       <NewCoursesSection />
       <TeachersSection />
-      <Description />
+      <LearningCommunitySection />
       <YourRoadmap />
       <TopCoursesSection />
       <PopularCat />
-      <LastedNewsSection />
       <CommentsSection />
+      <LastedNewsSection />
     </div>
   );
 }
