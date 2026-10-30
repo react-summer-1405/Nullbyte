@@ -7,6 +7,8 @@ const CardList = ({
   price,
   capacity,
   rating,
+  onClick,
+  courseId,
 }) => {
   return (
     <div className="max-w-240 max-sm:hidden   rounded-2xl w-[98%] items-center h-[320px] animate__animated animate__slideInRight flex justify-center bg-form-background drop-shadow-xl ">
@@ -26,6 +28,8 @@ const CardList = ({
         capacity={capacity}
         rating={rating}
         price={price}
+        onClick={onClick}
+        courseId={courseId}
       />
     </div>
   );

@@ -2,10 +2,12 @@
 @import "animate.css";
 html {
   font-family: IranYekan;
+  scroll-behavior: smooth;
 }
 body {
   margin: 0;
   font-family: "IranYekan";
+  scroll-behavior: smooth;
 }
 
 @theme {
@@ -238,7 +240,7 @@ body {
   --landing-top-comment-stars-score: #272727;
   --landing-top-comment-profile-btn: #5cd3ec;
   --landing-top-comment-profile-btn-number: #054f5f;
-
+  --text-describe: #b5b5b5;
   --landing-title-text-heading: #272727;
   --landing-title-text-caption: #a6a6a6;
   --landing-title-line: #0cbde2;
@@ -253,6 +255,7 @@ body {
 }
 
 .dark {
+  --text-describe: #ffffff;
   --default-primary-default: #07687c;
   --default-primary-hover: #054f5f;
   --default-primary-focus: #054f5f;
@@ -548,6 +551,7 @@ body {
   --color-map-bg: var(--default-map-bg);
   --color-address-bg: var(--address-bg);
   --color-text-address: var(--text-address);
+  --color-text-describe: var(--text-describe);
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -593,12 +597,6 @@ body {
     border-radius: 40px !important  ;
   }
 }
-
-
-
-
-
-
 
 ::view-transition-group(root) {
   animation-duration: 1000ms;
@@ -649,11 +647,6 @@ html:not(.dark)::view-transition-new(root) {
     clip-path: circle(0 at var(--theme-x) var(--theme-y));
   }
 }
-
-
-
-
-
 
 @keyframes slideLeft {
   from {

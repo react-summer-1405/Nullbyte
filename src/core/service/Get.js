@@ -69,3 +69,10 @@ export const getCourseType = async (values) => {
   const response = await apiClient.get("/CourseType/GetCourseTypes", values);
   return response;
 };
+
+export const getteacherDetails = async (values) => {
+  const response = await apiClient.get("/Home/GetTeacherDetails", {
+    params: { TeacherId: values },
+  });
+  return response;
+};
