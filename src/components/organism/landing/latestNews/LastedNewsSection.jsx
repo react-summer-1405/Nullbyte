@@ -4,11 +4,15 @@ import LastedNewsCard from "../../../molecule/lastedNewsCards/lastedNewsCard";
 import SectionHeader from "../SectionHeader";
 import useNews from "../../../../core/hooks/useNews";
 import LastedNewsSectionSkeleton from "./LastedNewsSectionSkeleton";
+import { Link } from "react-router-dom";
 
 export default function LastedNewsSection() {
-  const { data, isLoading, isError, error } = useNews(1);
+const { data, isLoading, isError, error } = useNews(1, "");
 
   const newsList = data?.news || [];
+  const sliderNews = newsList
+  .filter((news) => news.isSlider === true)
+  .slice(0, 3);
   const [showSkeleton, setShowSkeleton] = useState(true);
 
   useEffect(() => {
@@ -64,11 +68,15 @@ export default function LastedNewsSection() {
         </div>
 
         <div className="mt-12 flex w-full flex-col items-center justify-center gap-5 min-[1000px]:flex-row">
-          {newsList.slice(1, 4).map((news) => (
+         {sliderNews.map((news) => (
             <LastedNewsCard
               key={news.id}
               title={news.title}
-              description={news.miniDescribe}
+              description={
+  news.miniDescribe?.length > 60
+    ? news.miniDescribe.slice(0, 60) + "..."
+    : news.miniDescribe
+}
               image={
                 news.currentImageAddressTumb ||
                 news.currentImageAddress ||
@@ -79,12 +87,13 @@ export default function LastedNewsSection() {
           ))}
         </div>
 
+          <Link to="/newsList">
         <Button
           theme="light_default_primary"
           className="!mx-0 !mb-0 mt-16 rounded-4xl px-4 py-4 text-base font-semibold hover:bg-primary-hover lg:mt-10"
         >
           دوست داری بیشتر ببینی
-        </Button>
+        </Button></Link>
       </div>
     </section>
   );

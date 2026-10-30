@@ -1,5 +1,4 @@
 import apiClient from "./Service";
-
 export const getNews = async (params) => {
   const response = await apiClient.get("/News", {
     params,
@@ -21,6 +20,10 @@ export const getTeachers = async () => {
   return response.data;
 };
 
+export const getNewsCategories = async () => {
+  const response = await apiClient.get("/News/GetListNewsCategory");
+  return response.data;
+};
 export const getTopCourses = async () => {
   const response = await apiClient.get("/Home/GetCoursesTop");
 

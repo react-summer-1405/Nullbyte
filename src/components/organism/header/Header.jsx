@@ -84,7 +84,7 @@ const Header = () => {
     { label: "خانه", to: "/" },
     { label: "دوره‌ها", to: "/courses" },
     { label: " اساتید", to: "/teacherslist" },
-    { label: " اخبار و مقالات ", to: "/" },
+    { label: " اخبار و مقالات ", to: "/newsList" },
     { label: "  ارتباط با ما  ", to: "/contractus" },
   ];
 
