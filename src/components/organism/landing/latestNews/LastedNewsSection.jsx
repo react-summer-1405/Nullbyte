@@ -4,6 +4,7 @@ import LastedNewsCard from "../../../molecule/lastedNewsCards/lastedNewsCard";
 import SectionHeader from "../SectionHeader";
 import useNews from "../../../../core/hooks/useNews";
 import LastedNewsSectionSkeleton from "./LastedNewsSectionSkeleton";
+import { Link } from "react-router-dom";
 
 export default function LastedNewsSection() {
 const { data, isLoading, isError, error } = useNews(1, "");
@@ -86,12 +87,13 @@ const { data, isLoading, isError, error } = useNews(1, "");
           ))}
         </div>
 
+          <Link to="/newsList">
         <Button
           theme="light_default_primary"
           className="!mx-0 !mb-0 mt-16 rounded-4xl px-4 py-4 text-base font-semibold hover:bg-primary-hover lg:mt-10"
         >
           دوست داری بیشتر ببینی
-        </Button>
+        </Button></Link>
       </div>
     </section>
   );

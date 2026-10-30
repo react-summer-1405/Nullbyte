@@ -11,6 +11,7 @@ export default function NewsFilter({
   onSearchChange,
   selectedCategory = null,
   onCategoriesChange,
+   showSearch = true,
 }) {
   const [categoriesOpen, setCategoriesOpen] = useState(false);
 
@@ -32,10 +33,12 @@ export default function NewsFilter({
 
       
       {/* Search */}
+      {showSearch && (
       <div className="flex items-center gap-3 rounded-xl bg-input-background px-3 py-2">
         <Filter className={`h-5 w-5 shrink-0 ${
       isLoading ? "text-news-skeleton" : "text-input-text"
     }`} />
+
 
 {isLoading ? (
     <span className="mx-2 h-4 w-24 rounded-full bg-news-skeleton animate-pulse" />
@@ -49,6 +52,7 @@ export default function NewsFilter({
         />)}
       
       </div>
+      )}
 
       {/* Categories */}
       <div className="mt-7">
