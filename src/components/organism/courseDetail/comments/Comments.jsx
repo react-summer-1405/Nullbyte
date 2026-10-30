@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -183,10 +182,6 @@ export default function Comments() {
     }
   };
 
-
-
-
-
   const handleSubmitReply = async (event, comment) => {
     event.preventDefault();
 
@@ -273,16 +268,15 @@ export default function Comments() {
           <textarea
             value={commentText}
             onChange={(event) => {
-              setCommentText(event.target.value)
+              setCommentText(event.target.value);
               event.target.style.height = "auto";
               event.target.style.height =
-              event.target.scrollHeight + "px";
+                event.target.scrollHeight + "px";
             }}
             placeholder="متن دیدگاه خود را بنویسید..."
             rows={2}
             className="w-full resize-none rounded-xl bg-comment-reply-background p-3 text-sm text-text outline-none"
           />
-         
 
           <div className="flex justify-end gap-3">
             <button
@@ -326,6 +320,7 @@ export default function Comments() {
                   key={comment.id}
                   className="flex flex-col gap-5 rounded-[28px] bg-form-background p-5 shadow-card"
                 >
+
                   <CommentDetailCard
                     comment={{
                       id: comment.id,
@@ -337,48 +332,7 @@ export default function Comments() {
                     }}
                   />
 
-                  {commentReplies.map((reply) => (
-                    <div
-                      key={reply.id}
-                      className="mr-5 rounded-2xl border-r-3 border-primary-disabled bg-comment-reply-background pr-4"
-                    >
-                      <CommentDetailCard
-                        comment={{
-                          id: reply.id,
-                          fullName: reply.author,
-                          username: `کاربر ${reply.userId}`,
-                          message: reply.describe,
-                          title: reply.title,
-                          avatar: reply.pictureAddress,
-                        }}
-                      />
-                    </div>
-                  ))}
-
                   <div className="flex items-center gap-10">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setReplyingTo(
-                          replyingTo === comment.id ? null : comment.id
-                        );
-                        setReplyText("");
-                      }}
-                      aria-label="پاسخ به کامنت"
-                      aria-expanded={replyingTo === comment.id}
-                    >
-                      <img
-                        className="h-8 w-8 dark:hidden"
-                        src="/CourseDetail/reply.png"
-                        alt="پاسخ"
-                      />
-                      <img
-                        className="hidden h-8 w-8 dark:block"
-                        src="/CourseDetail/reply-dark.png"
-                        alt="پاسخ"
-                      />
-                    </button>
-
                     <div className="flex gap-5">
                       <button
                         type="button"
@@ -436,48 +390,94 @@ export default function Comments() {
                         </span>
                       </button>
                     </div>
-                  </div>
 
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setReplyingTo(
+                          replyingTo === comment.id ? null : comment.id
+                        );
+                        setReplyText("");
+                      }}
+                      aria-label="پاسخ به کامنت"
+                      aria-expanded={replyingTo === comment.id}
+                      className="flex items-center gap-2 text-sm text-text"
+                    >
+                      <img
+                        className="h-6 w-6 dark:hidden"
+                        src="/CourseDetail/reply.png"
+                        alt="پاسخ"
+                      />
+                      <img
+                        className="hidden h-6 w-6 dark:block"
+                        src="/CourseDetail/reply-dark.png"
+                        alt="پاسخ"
+                      />
+                      پاسخ
+                    </button>
+                  </div>
                   {replyingTo === comment.id && (
                     <form
-                      onSubmit={(event) => handleSubmitReply(event, comment)}
-                      className="flex flex-col gap-3 rounded-2xl border border-form-text-caption p-4"
+                      onSubmit={(event) =>
+                        handleSubmitReply(event, comment)
+                      }
+                      className="flex flex-col gap-3"
                     >
                       <textarea
                         value={replyText}
-                        onChange={(event) => {
-                          setReplyText(event.target.value);
-                          event.target.style.height = "auto";
-                          event.target.style.height =
-                            event.target.scrollHeight + "px";
-                        }}
+                        onChange={(event) =>
+                          setReplyText(event.target.value)
+                        }
                         placeholder="پاسخ خود را بنویسید..."
-                        rows={1}
-                        className="w-full resize-none overflow-hidden rounded-xl bg-comment-reply-background p-3 text-sm text-text outline-none"
+                        rows={3}
+                        className="w-full resize-none rounded-2xl border border-light-gray bg-form-background p-4 text-sm text-text outline-none focus:border-primary-default"
                       />
 
-                      <div className="flex justify-end gap-3">
+                      <div className="flex gap-3">
+                        <button
+                          type="submit"
+                          disabled={isSendingReply}
+                          className="rounded-xl bg-primary-default px-5 py-2 text-white disabled:opacity-50"
+                        >
+                          {isSendingReply
+                            ? "در حال ارسال..."
+                            : "ارسال پاسخ"}
+                        </button>
+
                         <button
                           type="button"
                           onClick={() => {
                             setReplyingTo(null);
                             setReplyText("");
                           }}
-                          className="rounded-xl px-4 py-2 text-sm text-text"
+                          className="rounded-xl border border-light-gray px-5 py-2 text-text"
                         >
                           انصراف
-                        </button>
-
-                        <button
-                          type="submit"
-                          disabled={isSendingReply}
-                          className="rounded-xl bg-primary-default px-4 py-2 text-sm text-white disabled:opacity-50"
-                        >
-                          {isSendingReply ? "در حال ارسال..." : "ارسال پاسخ"}
                         </button>
                       </div>
                     </form>
                   )}
+
+                  {commentReplies.map((reply) => (
+                    <div
+                      key={reply.id}
+                      className="mr-5 rounded-2xl border-r-3 border-primary-disabled bg-comment-reply-background pr-4"
+                    >
+                      <CommentDetailCard
+                        comment={{
+                          id: reply.id,
+                          fullName: reply.author,
+                          username: `کاربر ${reply.userId}`,
+                          message: reply.describe,
+                          title: reply.title,
+                          avatar: reply.pictureAddress,
+                        }}
+                      />
+                    </div>
+                  ))}
+
+
+
                 </div>
               );
             })

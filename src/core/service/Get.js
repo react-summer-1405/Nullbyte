@@ -7,6 +7,34 @@ export const getNews = async (params) => {
   return response.data;
 };
 
+
+export const getNewsDetails = async (newsId) => {
+  const response = await apiClient.get(`/News/${newsId}`);
+
+  return response.data;
+};
+
+
+export const getNewsComments = async (newsId) => {
+  const response = await apiClient.get("/News/GetNewsComments", {
+    params: {
+      NewsId: newsId,
+    },
+  });
+
+  return response.data;
+};
+
+
+export const getNewsReplies = async (newsId) => {
+  const response = await apiClient.get("/News/GetRepliesComments", {
+    params: { NewsId: newsId },
+  });
+
+  return response.data;
+};
+
+
 export const getCourses = async (params) => {
   const response = await apiClient.get("/Home/GetCoursesWithPagination", {
     params,

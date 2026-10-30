@@ -37,7 +37,6 @@ export default function NewCoursesSection() {
           />
         </div>
 
-        {/* اسلایدر دسکتاپ */}
         <div className="block h-auto w-full max-w-271.5 max-[600px]:hidden">
           {showSkeleton || isPending || isError ? (
             <SliderCardSkeleton />
@@ -83,7 +82,6 @@ export default function NewCoursesSection() {
           )}
         </div>
 
-        {/* کارت‌های موبایل */}
         <div className="mt-12 hidden w-[95%] grid-cols-1 justify-items-center gap-8 gap-y-14 max-[600px]:grid lg:grid-cols-3 sm:grid-cols-1">
           {showSkeleton || isPending || isError
             ? Array.from({ length: 3 }).map((_, index) => (
