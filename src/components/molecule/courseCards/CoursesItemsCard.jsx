@@ -6,7 +6,6 @@ function CoursesItemsCard({
   description,
   teacher,
   views,
-  price,
   newPrice,
   courseRate,
   image,
@@ -103,9 +102,7 @@ function CoursesItemsCard({
             <p className="font-bold text-[12px] text-[#0cbde2]">{views} </p>
           </div>
           <div className="relative flex justify-end items-center gap-[12px] w-auto h-[32px]  ">
-            <p className="font-bold text-[12px] text-price-courses">{price} تومان</p>
-            <p className="font-bold text-[12px] text-new-price-courses">{newPrice} تومان</p>
-            <span className="absolute right-0 top-1/2 h-[1px] w-[70px] rotate-[-12deg] bg-price-courses"></span>
+            <p className="font-bold text-[16px] text-new-price-courses">{newPrice} تومان</p>
           </div>
         </div>
       </div>

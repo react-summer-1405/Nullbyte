@@ -4,7 +4,7 @@ import LastedNewsCard from "../../../molecule/lastedNewsCards/lastedNewsCard";
 import SectionHeader from "../SectionHeader";
 import useNews from "../../../../core/hooks/useNews";
 import LastedNewsSectionSkeleton from "./LastedNewsSectionSkeleton";
-
+import { Link } from "react-router-dom";
 export default function LastedNewsSection() {
   const { data, isLoading, isError, error } = useNews(1);
 
@@ -65,17 +65,22 @@ export default function LastedNewsSection() {
 
         <div className="mt-12 flex w-full flex-col items-center justify-center gap-5 min-[1000px]:flex-row">
           {newsList.slice(1, 4).map((news) => (
-            <LastedNewsCard
+
+            <Link
               key={news.id}
-              title={news.title}
-              description={news.miniDescribe}
-              image={
+              to={`/news/${news.id}`}
+            >
+              <LastedNewsCard
+                title={news.title}
+                description={news.miniDescribe}
+                image={
                 news.currentImageAddressTumb ||
                 news.currentImageAddress ||
                 "/python-img.jpg"
-              }
-              views={news.currentView}
-            />
+                }
+                views={news.currentView}
+              />
+            </Link>
           ))}
         </div>
 

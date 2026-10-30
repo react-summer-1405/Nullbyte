@@ -5,7 +5,6 @@ function LastedNewsCard({
   description,
   image,
   views,
-  lessons,
 }) {
   const [cardImage, setCardImage] = useState("/python-img.jpg");
 
