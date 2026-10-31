@@ -4,12 +4,16 @@ import { useCourseType } from "../../hooks/Usecourses";
 import CheckBox from "../../../../../atom/codeInput/CheckBox";
 import { useDispatch } from "react-redux";
 import { setRowsOfPage } from "../../../../../store/courses/CoursesStateManagment";
+
 const CourseHoliding = () => {
   const [open, setopen] = useState(false);
   const [filter, setfilter] = useState([]);
-  const { data } = useCourseType();
+
+  const { data, isLoading, isFetching } = useCourseType();
+
   const dispatch = useDispatch();
   const courseType = data?.data ?? [];
+  const showSkeleton = isLoading || isFetching;
 
   const handleFilter = (id) => {
     const newFilter = filter.includes(id)
@@ -17,12 +21,20 @@ const CourseHoliding = () => {
       : [id];
 
     setfilter(newFilter);
-    dispatch(setRowsOfPage({ key: "CourseTypeId", value: String(filter) }));
+
+    dispatch(
+      setRowsOfPage({
+        key: "CourseTypeId",
+        value: String(newFilter),
+      }),
+    );
   };
 
   return (
     <div
-      className={`w-74 ${open ? "max-h-70 " : "max-h-10"} scrollbar-none duration-500  overflow-y-auto  cursor-pointer  border-b border-[#CCCCCC] `}
+      className={`w-74 ${
+        open ? "max-h-70" : "max-h-10"
+      } scrollbar-none duration-500 overflow-y-auto cursor-pointer border-b border-[#CCCCCC]`}
     >
       <div
         onClick={() => {
@@ -31,16 +43,27 @@ const CourseHoliding = () => {
       >
         <FilterHeader open={open} text={"نحوه برگزاری"} />
       </div>
+
       <div>
-        {courseType.map((value) => {
-          return (
+        {showSkeleton ? (
+          <div className="flex flex-col gap-4 py-3 animate-pulse">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div key={index} className="flex items-center gap-3">
+                <div className="h-5 w-5 shrink-0 rounded-md bg-[#E4E4E4]" />
+                <div className="h-4 w-32 rounded-md bg-[#E4E4E4]" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          courseType.map((value) => (
             <CheckBox
+              key={value.id}
               rememberMe={filter.includes(value.id)}
               setrememberMe={() => handleFilter(value.id)}
               text={value.typeName}
             />
-          );
-        })}
+          ))
+        )}
       </div>
     </div>
   );

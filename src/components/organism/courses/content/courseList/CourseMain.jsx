@@ -5,7 +5,7 @@ import CardList from "./courseCard/CardList";
 import { useState } from "react";
 import { useCourses } from "../hooks/Usecourses";
 import { setRowsOfPage } from "../../../../store/courses/CoursesStateManagment";
-import  SliderCardSkeleton from "../../../../molecule/courseCards/SliderCardSkeleton";
+import SliderCardSkeleton from "../../../../molecule/courseCards/SliderCardSkeleton";
 import CardDefaultSkeleton from "./courseCard/CardDefaultSkeleton.";
 
 const CourseMain = () => {
@@ -23,9 +23,9 @@ const CourseMain = () => {
   );
 
   const handleSearch = (value) => {
-  setText(value);
-  dispatch(setRowsOfPage({ key: "Query", value }));
-};
+    setText(value);
+    dispatch(setRowsOfPage({ key: "Query", value }));
+  };
 
   return (
     <div className="flex  flex-col gap-10">
@@ -33,38 +33,69 @@ const CourseMain = () => {
 
       <div className=" flex gap-5 flex-wrap max-sm:w-[369px]  max-h-1000 overflow-auto scrollbar-none flex-row w-full ">
         {showSkeleton
-    ? Array.from({ length: 6 }).map((_, index) =>
-        view === "grid" ? (
-          <CardDefaultSkeleton key={index} />
-        ) : (
-          <SliderCardSkeleton key={index} />
-        )
-      )
-    : filteredCourses.map((value) =>
-        view === "grid" ? (
-          <CardDefault
-            key={value.courseId}
-            title={value.title}
-            teacherName={value.teacherName}
-            describe={value.miniDescribe}
-            costPrice={value.cost}
-            capacity={value.capacity}
-            rating={Number(value.courseRate?.avg ?? 0)}
-          />
-        ) : (
-          <CardList
-            key={value.courseId}
-            title={value.title}
-            teacherName={value.teacherName}
-            describe={value.miniDescribe}
-            costPrice={value.cost}
-            capacity={value.capacity}
-            star={value.courseRate?.avg ?? 0}
-            price={value.cost}
-            rating={Number(value.courseRate?.avg ?? 0)}
-          />
-        )
-      )}
+          ? Array.from({ length: 6 }).map((_, index) =>
+              view === "grid" ? (
+                <CardDefaultSkeleton key={index} />
+              ) : (
+                <div
+                  key={index}
+                  className="
+    max-w-240 max-sm:hidden
+    w-[98%] h-[320px]
+    rounded-2xl bg-form-background drop-shadow-xl
+    flex items-center justify-center overflow-hidden
+
+    [&>div]:!w-full
+    [&>div]:!h-full
+    [&>div]:!mb-0
+    [&>div]:!justify-center
+
+    [&>div>div:first-child]:!h-[300px]
+    [&>div>div:first-child]:!min-h-[200px]
+    [&>div>div:first-child]:!min-w-[150px]
+    [&>div>div:first-child]:!max-w-[400px]
+
+    [&>div>div:first-child>div]:!w-[400px]
+    [&>div>div:first-child>div]:!h-[250px]
+    [&>div>div:first-child>div]:!min-h-[250px]
+    [&>div>div:first-child>div]:!ml-0
+
+    [&>div>div:nth-child(2)]:!w-lg
+    [&>div>div:nth-child(2)]:!max-h-73
+    [&>div>div:nth-child(2)]:!h-auto
+    [&>div>div:nth-child(2)]:!gap-4
+    [&>div>div:nth-child(2)]:!justify-center 
+  "
+                >
+                  <SliderCardSkeleton />
+                </div>
+              ),
+            )
+          : filteredCourses.map((value) =>
+              view === "grid" ? (
+                <CardDefault
+                  key={value.courseId}
+                  title={value.title}
+                  teacherName={value.teacherName}
+                  describe={value.miniDescribe}
+                  costPrice={value.cost}
+                  capacity={value.capacity}
+                  rating={Number(value.courseRate?.avg ?? 0)}
+                />
+              ) : (
+                <CardList
+                  key={value.courseId}
+                  title={value.title}
+                  teacherName={value.teacherName}
+                  describe={value.miniDescribe}
+                  costPrice={value.cost}
+                  capacity={value.capacity}
+                  star={value.courseRate?.avg ?? 0}
+                  price={value.cost}
+                  rating={Number(value.courseRate?.avg ?? 0)}
+                />
+              ),
+            )}
       </div>
     </div>
   );
