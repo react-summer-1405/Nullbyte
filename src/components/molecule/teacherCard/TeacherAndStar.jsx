@@ -1,11 +1,16 @@
 import Button from "../../atom/button/Button";
 import Star from "../../atom/star/Star";
-const TeacherAndStar = ({ className, teacherName, rating }) => {
+const TeacherAndStar = ({
+  className,
+  teacherName,
+  rating,
+  showSkeleton = false,
+}) => {
   return (
     <div
       className={`${className} relative  h-4 flex flex-row-reverse items-center w-83 justify-between`}
     >
-      <Star rating={rating} />
+      <Star rating={rating} showSkeleton={showSkeleton} />
       <Button
         className={"flex justify-center    items-center rounded-lg  h-8"}
         theme={"light_default_primary"}
@@ -48,9 +53,13 @@ const TeacherAndStar = ({ className, teacherName, rating }) => {
             stroke="white"
           />
         </svg>
-        <p className="  font-bold line-clamp-1 text-bold text-[12px] ">
-          {teacherName}
-        </p>
+        {showSkeleton ? (
+          <span className="block w-20 h-3 rounded-sm bg-[#E4E4E4] animate-pulse" />
+        ) : (
+          <p className="font-bold line-clamp-1 text-bold text-[12px]">
+            {teacherName}
+          </p>
+        )}
       </Button>
     </div>
   );
