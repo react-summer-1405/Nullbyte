@@ -14,6 +14,10 @@ import CoursesList from "../../pages/coursesList/CoursesList";
 import ContractUs from "../../pages/contractUs/ContractUs";
 import Skeleton from "../../components/organism/courses/skeleton/Skeleton";
 import TeachersList from "../../pages/teachersList/TeachersList";
+import NewsDetail from "../../pages/NewsDetail";
+
+import Profile from "../../components/organism/profile/Profile";
+
 import TeacherDetails from "../../pages/teacherDetails/TeacherDetails";
 import PanelLayout from "../../layouts/panel/PanelLayout";
 import Dashboard from "../../components/organism/panel/content/dashboard/Dashboard";
@@ -34,8 +38,10 @@ const Router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       { element: <Landing />, path: "/" },
+      { element: <NewsDetail  />, path: "/news/:newsId" },
       { element: <CourseDetail />, path: "/course/:courseId" },
       { element: <TeachersList />, path: "/teacherslist" },
+      { element: <Profile />, path: "/profile" },
       { element: <TeacherDetails />, path: "/teacherdetails/:teacherId" },
     ],
   },

@@ -1,29 +1,50 @@
+
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import Button from "../../../atom/button/Button";
+import useCourseDetails from "../../../../core/hooks/useCourseDetail/useCourseDetails";
 
-export default function AboutCourse() {
+export default function CourseDescription() {
   const { courseId } = useParams();
-  const [course, setCourse] = useState(null);
+
+  const { data, isLoading, isError } = useCourseDetails(courseId);
+
   const [isExpanded, setIsExpanded] = useState(false);
   const [showButton, setShowButton] = useState(false);
+
   const descriptionRef = useRef(null);
-  useEffect(() => {
-    fetch(
-      `https://fe-api.hexorix.net/Home/GetCourseDetails?CourseId=${courseId}`
-    )
-      .then((res) => res.json())
-      .then((data) => setCourse(data));
-  }, [courseId]);
+
+  const course = data?.courseDetailsDto || data;
+
+  let description = [];
+
+  if (course?.describe) {
+    try {
+      const parsed = JSON.parse(course.describe);
+
+      if (Array.isArray(parsed.blocks)) {
+        description = parsed.blocks;
+      } else {
+        description = [
+          { type: "paragraph", data: { text: course.describe } },
+        ];
+      }
+    } catch {
+      description = [
+        { type: "paragraph", data: { text: course.describe } },
+      ];
+    }
+  }
 
   useEffect(() => {
     if (descriptionRef.current) {
-      setShowButton(
-        descriptionRef.current.scrollHeight > 500
-      );
+      setShowButton(descriptionRef.current.scrollHeight > 500);
     }
   }, [course]);
-  if (!course) return null;
+
+  if (isLoading) return null;
+  if (isError || !course) return null;
+
   return (
     <section className="relative about-course h-full ml-0">
       <div className="mb-10 flex flex-col gap-5 max-[800px]:hidden">
@@ -31,7 +52,7 @@ export default function AboutCourse() {
           {course.title}
         </p>
 
-        <p className="text-[16px] font-normal text-form-text-caption">
+        <p className="text-[16px] font-normal leading-8 text-form-text-caption">
           {course.miniDescribe || ""}
         </p>
       </div>
@@ -42,19 +63,61 @@ export default function AboutCourse() {
         </p>
 
         <div
-          className={`relative flex flex-col overflow-hidden rounded-[32px] 
-            bg-form-background px-10 pt-10 pb-30 transition-[max-height] 
-            duration-1000 ease-in-out shadow-[0px_50px_100px_0px_rgba(72,72,72,0.16)] 
-            ${isExpanded ? "max-h-[5000px]" : "max-h-[500px]"}`
-
-          }
+          className={`relative flex flex-col overflow-hidden rounded-[32px]
+            bg-form-background px-10 pt-10 pb-30 transition-[max-height]
+            duration-1000 ease-in-out shadow-[0px_50px_100px_0px_rgba(72,72,72,0.16)]
+            ${isExpanded ? "max-h-[5000px]" : "max-h-[500px]"}`}
         >
           <div ref={descriptionRef} className="flex flex-col gap-5">
-            <p className="text-[21px] font-normal leading-9 text-form-text-caption whitespace-pre-line">
-              {course.describe || "توضیحاتی برای این دوره ثبت نشده است."}
-            </p>
+            {description.length > 0 ? (
+              description.map((block, index) => {
+                if (block.type === "header") {
+                  return (
+                    <h2
+                      key={index}
+                      className="text-[24px] font-bold leading-relaxed text-text"
+                    >
+                      {block.data.text}
+                    </h2>
+                  );
+                }
 
-            
+                if (block.type === "paragraph") {
+                  return (
+                    <p
+                      key={index}
+                      className="text-[18px] font-normal leading-10 text-form-text-caption whitespace-pre-line"
+                    >
+                      {block.data.text}
+                    </p>
+                  );
+                }
+
+                if (block.type === "list") {
+                  return (
+                    <ul
+                      key={index}
+                      className="mr-6 list-disc space-y-3"
+                    >
+                      {block.data.items?.map((item, itemIndex) => (
+                        <li
+                          key={itemIndex}
+                          className="text-[18px] leading-10 text-form-text-caption"
+                        >
+                          {typeof item === "string" ? item : item.content}
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                }
+
+                return null;
+              })
+            ) : (
+              <p className="text-[18px] font-normal leading-10 text-form-text-caption">
+                توضیحاتی برای این دوره ثبت نشده است.
+              </p>
+            )}
           </div>
 
           {!isExpanded && (
@@ -83,7 +146,7 @@ export default function AboutCourse() {
               theme="light_default_bordered"
               className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center !mx-0 mt-16 rounded-4xl border-[1.5px] text-base font-semibold max-[500px]:text-[11px] lg:mt-10"
             >
-              {isExpanded ? "نمایش کمتر" : "شروع یادگیری"}
+              {isExpanded ? "نمایش کمتر" : "نمایش بیشتر"}
 
               <img
                 src="/CourseDetail/left-icon.png"
