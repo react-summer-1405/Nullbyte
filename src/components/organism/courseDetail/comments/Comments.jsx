@@ -1,13 +1,33 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import CommentDetailCard from "../../../molecule/commentCourseDetail/CommentDetailCard";
-import CommentDetailReply from "../../../molecule/commentCourseDetail/CommentDetailReply";
 import Button from "../../../atom/button/Button";
 import useCourseComments from "../../../../core/hooks/useCourseDetail/useCourseComments";
+import { getCourseReplies } from "../../../../core/service/Get";
+import {
+  addCourseCommentLike,
+  addCourseCommentDissLike,
+  addReplyCourseComment,
+  addCommentCourse,
+} from "../../../../core/service/Post";
 
 export default function Comments() {
   const { courseId } = useParams();
+  const queryClient = useQueryClient();
+
   const [showAll, setShowAll] = useState(false);
+  const [message, setMessage] = useState("");
+  const [likedComments, setLikedComments] = useState({});
+  const [dislikedComments, setDislikedComments] = useState({});
+  const [replyingTo, setReplyingTo] = useState(null);
+  const [replyText, setReplyText] = useState("");
+  const [isSendingReply, setIsSendingReply] = useState(false);
+
+  const [showCommentForm, setShowCommentForm] = useState(false);
+  const [commentTitle, setCommentTitle] = useState("");
+  const [commentText, setCommentText] = useState("");
+  const [isSendingComment, setIsSendingComment] = useState(false);
 
   const {
     data: comments = [],
@@ -17,20 +37,208 @@ export default function Comments() {
 
   const mainComments = comments.filter((comment) => !comment.parentId);
 
+  const { data: repliesByComment = {} } = useQuery({
+    queryKey: [
+      "courseReplies",
+      courseId,
+      mainComments.map((comment) => comment.id),
+    ],
+    queryFn: async () => {
+      const replies = await Promise.all(
+        mainComments.map(async (comment) => {
+          const data = await getCourseReplies(courseId, comment.id);
+
+          return {
+            commentId: comment.id,
+            replies: data,
+          };
+        }),
+      );
+
+      const result = {};
+
+      replies.forEach((item) => {
+        result[item.commentId] = item.replies;
+      });
+
+      return result;
+    },
+    enabled: !!courseId && mainComments.length > 0,
+    staleTime: 60 * 1000,
+  });
+
+  useEffect(() => {
+    const liked = {};
+    const disliked = {};
+
+    comments.forEach((comment) => {
+      liked[comment.id] =
+        comment.currentUserIsLike === true ||
+        comment.currentUserIsLike === "1" ||
+        comment.currentUserIsLike === 1;
+
+      disliked[comment.id] =
+        comment.currentUserIsDissLike === true ||
+        comment.currentUserIsDissLike === "1" ||
+        comment.currentUserIsDissLike === 1;
+    });
+
+    setLikedComments(liked);
+    setDislikedComments(disliked);
+  }, [comments]);
+
+  useEffect(() => {
+    if (!message) return;
+
+    const timer = setTimeout(() => {
+      setMessage("");
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [message]);
+
+  const handleLike = async (comment) => {
+    try {
+      await addCourseCommentLike(comment.id);
+      setMessage("✅ لایک کامنت با موفقیت ثبت شد.");
+
+      setLikedComments((prev) => ({
+        ...prev,
+        [comment.id]: true,
+      }));
+
+      setDislikedComments((prev) => ({
+        ...prev,
+        [comment.id]: false,
+      }));
+
+      await queryClient.invalidateQueries({
+        queryKey: ["courseComments", courseId],
+      });
+    } catch (error) {
+      setMessage("ثبت لایک کامنت با خطا مواجه شد. ❌");
+      console.log("خطا در لایک کامنت:", error);
+    }
+  };
+
+  const handleDislike = async (comment) => {
+    try {
+      await addCourseCommentDissLike(comment.id);
+      setMessage("✅ دیسلایک کامنت با موفقیت ثبت شد.");
+
+      setDislikedComments((prev) => ({
+        ...prev,
+        [comment.id]: true,
+      }));
+
+      setLikedComments((prev) => ({
+        ...prev,
+        [comment.id]: false,
+      }));
+
+      await queryClient.invalidateQueries({
+        queryKey: ["courseComments", courseId],
+      });
+    } catch (error) {
+      setMessage("ثبت دیسلایک کامنت با خطا مواجه شد. ❌");
+      console.log("خطا در دیسلایک کامنت:", error);
+    }
+  };
+
+  const handleSubmitComment = async (event) => {
+    event.preventDefault();
+
+    if (!commentTitle.trim() || !commentText.trim()) {
+      setMessage("لطفاً عنوان و متن دیدگاه را وارد کن.");
+      return;
+    }
+
+    try {
+      setIsSendingComment(true);
+
+      const result = await addCommentCourse(
+        courseId,
+        commentTitle.trim(),
+        commentText.trim(),
+      );
+
+      console.log("پاسخ ثبت کامنت:", result);
+
+      setCommentTitle("");
+      setCommentText("");
+      setShowCommentForm(false);
+      setMessage("✅ دیدگاه با موفقیت ثبت شد.");
+
+      await queryClient.invalidateQueries({
+        queryKey: ["courseComments", courseId],
+      });
+    } catch (error) {
+      setMessage("ثبت دیدگاه با خطا مواجه شد. ❌");
+      console.log("خطا در ثبت دیدگاه:", error);
+    } finally {
+      setIsSendingComment(false);
+    }
+  };
+
+  const handleSubmitReply = async (event, comment) => {
+    event.preventDefault();
+
+    if (!replyText.trim()) {
+      setMessage("لطفاً متن پاسخ را بنویس.");
+      return;
+    }
+
+    try {
+      setIsSendingReply(true);
+
+      await addReplyCourseComment(comment.id, courseId, "", replyText.trim());
+
+      setReplyText("");
+      setReplyingTo(null);
+      setMessage("✅ پاسخ کامنت با موفقیت ثبت شد.");
+
+      await queryClient.invalidateQueries({
+        queryKey: ["courseReplies", courseId],
+      });
+    } catch (error) {
+      setMessage("ثبت پاسخ کامنت با خطا مواجه شد. ❌");
+      console.log("خطا در ثبت پاسخ:", error);
+    } finally {
+      setIsSendingReply(false);
+    }
+  };
+
+  if (isLoading) {
+    return <p>در حال دریافت نظرات...</p>;
+  }
+
+  if (isError) {
+    return <p>دریافت نظرات با خطا مواجه شد.</p>;
+  }
+
   return (
-    <section dir="rtl" className="max-w-[600px] pb-10">
-      <div></div>
+    <section dir="rtl" className="relative max-w-[600px] pb-10">
+      {message && (
+        <p
+          role="status"
+          className="fixed top-[40px] left-1/2 z-50 -translate-x-1/2 rounded-2xl bg-white px-5 py-3 text-sm text-gray-800 shadow-lg"
+        >
+          {message}
+        </p>
+      )}
+
       <div className="flex w-full justify-between">
         <h2 className="mb-6 text-[22px] font-bold text-text min-[640px]:text-[24px] min-[1024px]:text-[32px]">
           نظرات
         </h2>
 
         <Button
+          onClick={() => setShowCommentForm(!showCommentForm)}
           theme="light_default_primary"
-          className="!mx-0 !mb-0 !mt-0 h-[50px] rounded-2xl px-5 text-base font-semibold hover:bg-primary-hover"
+          className="!mx-0 !mb-0 !mt-0 h-[45px] rounded-2xl px-5 text-base font-semibold hover:bg-primary-hover"
         >
           <img
-            className="h-[30px] w-[24px]"
+            className="h-[24px] w-[24px]"
             src="/CourseDetail/comment add-02.png"
             alt=""
           />
@@ -38,59 +246,231 @@ export default function Comments() {
         </Button>
       </div>
 
+      {showCommentForm && (
+        <form
+          onSubmit={handleSubmitComment}
+          className="mb-5 flex flex-col gap-3 rounded-2xl bg-form-background p-5 shadow-card"
+        >
+          <input
+            value={commentTitle}
+            onChange={(event) => setCommentTitle(event.target.value)}
+            placeholder="عنوان دیدگاه"
+            className="w-full rounded-xl bg-comment-reply-background p-3 text-sm text-text outline-none"
+          />
+
+          <textarea
+            value={commentText}
+            onChange={(event) => {
+              setCommentText(event.target.value);
+              event.target.style.height = "auto";
+              event.target.style.height = event.target.scrollHeight + "px";
+            }}
+            placeholder="متن دیدگاه خود را بنویسید..."
+            rows={2}
+            className="w-full resize-none rounded-xl bg-comment-reply-background p-3 text-sm text-text outline-none"
+          />
+
+          <div className="flex justify-end gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setShowCommentForm(false);
+                setCommentTitle("");
+                setCommentText("");
+              }}
+              className="rounded-xl px-4 py-2 text-sm text-text"
+            >
+              انصراف
+            </button>
+
+            <button
+              type="submit"
+              disabled={isSendingComment}
+              className="rounded-xl bg-primary-default px-4 py-2 text-sm text-white disabled:opacity-50"
+            >
+              {isSendingComment ? "در حال ارسال..." : "ثبت دیدگاه"}
+            </button>
+          </div>
+        </form>
+      )}
+
       <div className="flex flex-col gap-5 rounded-[28px]">
-        {isLoading ? (
-          <p className="py-4 text-center text-form-text-caption">
-            در حال دریافت نظرات...
-          </p>
-        ) : isError ? (
-          <p className="py-4 text-center text-form-text-caption">
-            دریافت نظرات با خطا مواجه شد.
-          </p>
-        ) : mainComments.length === 0 ? (
+        {mainComments.length === 0 ? (
           <p className="py-4 text-center text-form-text-caption">
             هنوز نظری ثبت نشده است.
           </p>
         ) : (
           mainComments
             .slice(0, showAll ? mainComments.length : 2)
-            .map((comment) => (
-              <div
-                key={comment.id}
-                className="flex flex-col gap-5 rounded-[28px] bg-form-background p-5 shadow-card transition-[max-height] duration-1000 ease-in-out"
-              >
-                <CommentDetailCard
-                  comment={{
-                    id: comment.id,
-                    fullName: comment.author,
-                    username: `کاربر ${comment.userId}`,
-                    message: comment.describe,
-                    title: comment.title,
-                    avatar: comment.pictureAddress,
-                  }}
-                />
+            .map((comment) => {
+              const isLiked = likedComments[comment.id] ?? false;
+              const isDisliked = dislikedComments[comment.id] ?? false;
+              const commentReplies = repliesByComment[comment.id] ?? [];
 
-                {comments
-                  .filter((reply) => reply.parentId === comment.id)
-                  .map((reply) => (
-                    <CommentDetailReply
+              return (
+                <div
+                  key={comment.id}
+                  className="flex flex-col gap-5 rounded-[28px] bg-form-background p-5 shadow-card"
+                >
+                  <CommentDetailCard
+                    comment={{
+                      id: comment.id,
+                      fullName: comment.author,
+                      username: `کاربر ${comment.userId}`,
+                      message: comment.describe,
+                      title: comment.title,
+                      avatar: comment.pictureAddress,
+                    }}
+                  />
+
+                  {commentReplies.map((reply) => (
+                    <div
                       key={reply.id}
-                      comment={{
-                        id: reply.id,
-                        fullName: reply.author,
-                        username: `کاربر ${reply.userId}`,
-                        message: reply.describe,
-                        title: reply.title,
-                        avatar: reply.pictureAddress,
-                      }}
-                    />
+                      className="mr-5 rounded-2xl border-r-3 border-primary-disabled bg-comment-reply-background pr-4"
+                    >
+                      <CommentDetailCard
+                        comment={{
+                          id: reply.id,
+                          fullName: reply.author,
+                          username: `کاربر ${reply.userId}`,
+                          message: reply.describe,
+                          title: reply.title,
+                          avatar: reply.pictureAddress,
+                        }}
+                      />
+                    </div>
                   ))}
-              </div>
-            ))
+
+                  <div className="flex items-center gap-10">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setReplyingTo(
+                          replyingTo === comment.id ? null : comment.id,
+                        );
+                        setReplyText("");
+                      }}
+                      aria-label="پاسخ به کامنت"
+                      aria-expanded={replyingTo === comment.id}
+                    >
+                      <img
+                        className="h-8 w-8 dark:hidden"
+                        src="/CourseDetail/reply.png"
+                        alt="پاسخ"
+                      />
+                      <img
+                        className="hidden h-8 w-8 dark:block"
+                        src="/CourseDetail/reply-dark.png"
+                        alt="پاسخ"
+                      />
+                    </button>
+
+                    <div className="flex gap-5">
+                      <button
+                        type="button"
+                        onClick={() => handleLike(comment)}
+                        className="flex items-center gap-2"
+                      >
+                        <img
+                          className="h-6 w-6 dark:hidden"
+                          src={
+                            isLiked
+                              ? "/CourseDetail/like-active.png"
+                              : "/CourseDetail/like.png"
+                          }
+                          alt="لایک"
+                        />
+                        <img
+                          className="hidden h-6 w-6 dark:block"
+                          src={
+                            isLiked
+                              ? "/CourseDetail/like-dark-active.png"
+                              : "/CourseDetail/like-dark.png"
+                          }
+                          alt="لایک"
+                        />
+                        <span className="text-sm text-text">
+                          {comment.likeCount ?? 0}
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleDislike(comment)}
+                        className="flex items-center gap-2"
+                      >
+                        <img
+                          className="h-6 w-6 dark:hidden"
+                          src={
+                            isDisliked
+                              ? "/CourseDetail/dislike-active.png"
+                              : "/CourseDetail/dislike.png"
+                          }
+                          alt="دیسلایک"
+                        />
+                        <img
+                          className="hidden h-6 w-6 dark:block"
+                          src={
+                            isDisliked
+                              ? "/CourseDetail/dislike-dark-active.png"
+                              : "/CourseDetail/dislike-dark.png"
+                          }
+                          alt="دیسلایک"
+                        />
+                        <span className="text-sm text-text">
+                          {comment.disslikeCount ?? 0}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {replyingTo === comment.id && (
+                    <form
+                      onSubmit={(event) => handleSubmitReply(event, comment)}
+                      className="flex flex-col gap-3 rounded-2xl border border-form-text-caption p-4"
+                    >
+                      <textarea
+                        value={replyText}
+                        onChange={(event) => {
+                          setReplyText(event.target.value);
+                          event.target.style.height = "auto";
+                          event.target.style.height =
+                            event.target.scrollHeight + "px";
+                        }}
+                        placeholder="پاسخ خود را بنویسید..."
+                        rows={1}
+                        className="w-full resize-none overflow-hidden rounded-xl bg-comment-reply-background p-3 text-sm text-text outline-none"
+                      />
+
+                      <div className="flex justify-end gap-3">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setReplyingTo(null);
+                            setReplyText("");
+                          }}
+                          className="rounded-xl px-4 py-2 text-sm text-text"
+                        >
+                          انصراف
+                        </button>
+
+                        <button
+                          type="submit"
+                          disabled={isSendingReply}
+                          className="rounded-xl bg-primary-default px-4 py-2 text-sm text-white disabled:opacity-50"
+                        >
+                          {isSendingReply ? "در حال ارسال..." : "ارسال پاسخ"}
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </div>
+              );
+            })
         )}
       </div>
 
-      {mainComments.length > 2 && !isLoading && !isError && (
+      {mainComments.length > 2 && (
         <div dir="ltr" className="w-full pt-10">
           <Button
             onClick={() => setShowAll(!showAll)}

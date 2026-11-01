@@ -28,6 +28,7 @@ const LoginForm = () => {
     mutate(values, {
       onSuccess: (response) => {
         toast.success(response.data.message);
+        window.dispatchEvent(new Event("authChanged"));
         navigate("/");
       },
       onError: (error) => {

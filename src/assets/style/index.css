@@ -252,6 +252,10 @@ body {
   --landing-title-line: #0cbde2;
 
   --address-bg: #ffffff;
+
+  --news-skeleton:#E4E4E4;
+  --comment-reply-background: #efeeee;
+
 }
 
 .dark {
@@ -466,6 +470,7 @@ body {
   --input-send-Message: #ffffff;
 
   --comment-reply-background: #3c3c3c;
+  --news-skeleton:#2A2A2A;
 }
 
 @theme inline {
@@ -537,9 +542,7 @@ body {
   --color-link-signup: var(--form-text-link-sign-up);
   --color-landing-background: var(--landing-background);
   --color-landing-comment-background: var(--landing-comment-background);
-  --color-landing-comment-background-cart: var(
-    --landing-comment-background-cart
-  );
+  --color-landing-comment-background-cart: var(--landing-comment-background-cart);
   --color-filter-icon: var(--filter-icon);
   --shadow-card: var(--shadow-card);
   --color-viewCard-icon: var(--viewCard-icon);
@@ -552,6 +555,8 @@ body {
   --color-address-bg: var(--address-bg);
   --color-text-address: var(--text-address);
   --color-text-describe: var(--text-describe);
+  --color-news-skeleton:var(--news-skeleton);
+  --color-comment-reply-background: var(--comment-reply-background);
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
