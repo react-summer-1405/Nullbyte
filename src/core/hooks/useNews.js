@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { getNews } from "../service/Get";
 
 export default function useNews(page, searchQuery) {
-    
   return useQuery({
     queryKey: ["news", page, searchQuery],
     queryFn: () =>

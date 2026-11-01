@@ -76,3 +76,7 @@ export const getteacherDetails = async (values) => {
   });
   return response;
 };
+export const getUserInfo = async (values) => {
+  const response = await apiClient.get("/SharePanel/GetProfileInfo", values);
+  return response.data;
+};

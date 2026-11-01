@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import CommentDetailCard from "../../../molecule/commentCourseDetail/CommentDetailCard";
@@ -16,12 +15,11 @@ export default function Comments() {
     isError,
   } = useCourseComments(courseId);
 
-  const mainComments = comments.filter(
-    (comment) => !comment.parentId
-  );
+  const mainComments = comments.filter((comment) => !comment.parentId);
 
   return (
     <section dir="rtl" className="max-w-[600px] pb-10">
+      <div></div>
       <div className="flex w-full justify-between">
         <h2 className="mb-6 text-[22px] font-bold text-text min-[640px]:text-[24px] min-[1024px]:text-[32px]">
           نظرات

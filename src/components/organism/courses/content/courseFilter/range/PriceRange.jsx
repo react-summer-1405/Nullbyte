@@ -3,17 +3,18 @@ import FilterHeader from "../../../../../molecule/filterHeaderSection/FilterHead
 import CheckBox from "../../../../../atom/codeInput/CheckBox";
 import { useDispatch } from "react-redux";
 import { setRowsOfPage } from "../../../../../store/courses/CoursesStateManagment";
-const min = 0;
-const max = 10000000;
-const step = 100000;
+import Range from "./Range";
 
-const PriceRange = () => {
+const PriceRange = ({ className }) => {
+  const min = 0;
+  const max = 10000000;
+  const step = 100000;
   const [minPrice, setminPrice] = useState(0);
   const [maxPrice, setmaxPrice] = useState(10000000);
   const [open, setopen] = useState(true);
   const [checkedIds, setCheckedIds] = useState(["همه"]);
   const dispatch = useDispatch();
-  const PriceOption = ["همه", "رایگان", "فقط پولی"];
+  const PriceOption = ["همه"];
 
   const handleMin = (price) =>
     setminPrice(Math.min(Number(price.target.value), maxPrice - step));
@@ -41,47 +42,22 @@ const PriceRange = () => {
 
   return (
     <div
-      className={`w-74 ${open ? "max-h-100 overflow-y-auto" : ""}  max-h-10 overflow-hidden cursor-pointer  border-b border-[#CCCCCC] pb-4`}
+      className={`w-74 ${className} ${open ? "max-h-100 overflow-y-auto" : ""}  max-h-10 overflow-hidden cursor-pointer  border-b border-[#CCCCCC] pb-4`}
     >
       <div onClick={() => setopen((prev) => !prev)}>
         <FilterHeader open={open} text={"قیمت"} />
       </div>
-      <div className="relative   w-72 mt-6 h-2">
-        <div className="absolute inset-0 rounded-full  bg-rectangle-border" />
-
-        <div
-          className={`absolute h-full rounded-full  bg-range-thumb`}
-          style={{
-            insetInlineStart: `${minPercent}%`,
-            insetInlineEnd: `${100 - maxPercent}%`,
-          }}
-        />
-
-        <input
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          value={minPrice}
-          onChange={handleMin}
-          className="range-thumb z-10"
-        />
-
-        <input
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          value={maxPrice}
-          onChange={handleMax}
-          className="range-thumb z-10"
-        />
-      </div>
-
-      <div className="mt-4 flex text-primary-default justify-between px-4 text-sm">
-        <p>از {minPrice} تومان</p>
-        <p>تا {maxPrice} تومان</p>
-      </div>
+      <Range
+        min={min}
+        max={max}
+        minPercent={minPercent}
+        maxPercent={maxPercent}
+        minPrice={minPrice}
+        maxPrice={maxPrice}
+        step={step}
+        handleMax={handleMax}
+        handleMin={handleMin}
+      />
       <div className="  w-80 ">
         {PriceOption.map((value) => {
           return (

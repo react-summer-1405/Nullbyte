@@ -15,6 +15,13 @@ import ContractUs from "../../pages/contractUs/ContractUs";
 import Skeleton from "../../components/organism/courses/skeleton/Skeleton";
 import TeachersList from "../../pages/teachersList/TeachersList";
 import TeacherDetails from "../../pages/teacherDetails/TeacherDetails";
+import PanelLayout from "../../layouts/panel/PanelLayout";
+import Dashboard from "../../components/organism/panel/content/dashboard/Dashboard";
+import UserCourses from "../../components/organism/panel/content/userCourses/UserCourses";
+import UserFavoriteCourses from "../../components/organism/panel/content/userFavoriteCourses/UserFavoriteCourses";
+import UserFavoriteNews from "../../components/organism/panel/content/userFavoriteNews/UserFavoriteNews";
+import UserProfile from "../../components/organism/panel/content/userProfile/UserProfile";
+import UserReserved from "../../components/organism/panel/content/userReserved/UserReserved";
 const Router = createBrowserRouter([
   { element: <Login />, path: "/login" },
   { element: <SignUp />, path: "/sendverifymessage" },
@@ -30,6 +37,18 @@ const Router = createBrowserRouter([
       { element: <CourseDetail />, path: "/course/:courseId" },
       { element: <TeachersList />, path: "/teacherslist" },
       { element: <TeacherDetails />, path: "/teacherdetails/:teacherId" },
+    ],
+  },
+  {
+    element: <PanelLayout />,
+
+    children: [
+      { element: <Dashboard />, path: "/dashboard" },
+      { element: <UserCourses />, path: "/usercourses" },
+      { element: <UserFavoriteCourses />, path: "/userfavoritecourses" },
+      { element: <UserFavoriteNews />, path: "/userfavoritenews" },
+      { element: <UserProfile />, path: "/profile" },
+      { element: <UserReserved />, path: "/userreserved" },
     ],
   },
 

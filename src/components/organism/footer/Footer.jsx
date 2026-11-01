@@ -82,7 +82,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="flex flex-col items-start max-[900px]:hidden">
+          <div className="flex flex-col  items-start max-[900px]:hidden">
             <h2 className=" mb-3 text-lg font-bold text-footer-text">
               شرکت ما
             </h2>
