@@ -99,3 +99,7 @@ export const getCourseType = async (values) => {
   const response = await apiClient.get("/CourseType/GetCourseTypes", values);
   return response;
 };
+
+
+
+

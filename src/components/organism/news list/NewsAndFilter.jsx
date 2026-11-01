@@ -6,6 +6,7 @@ import SortingHeader from "../../molecule/sorting header/SortingHeader";
 import LastedNewsCard from "../../molecule/lastedNewsCards/lastedNewsCard";
 import useNews from "../../../core/hooks/useNews";
 import Pagination from "../../molecule/Pagination/Pagination";
+import { Link } from "react-router-dom";
 
 export default function NewsAndFilter() {
   const [viewMode, setViewMode] = useState("grid");
@@ -96,8 +97,12 @@ export default function NewsAndFilter() {
                           duration: 0.35,
                         },
                       }}
-                      className="min-w-0 [&>div]:!w-full [&>div]:hover:!w-full"
+                      className="min-w-0 [&>a>div]:!w-full [&>a>div]:hover:!w-full"
                     >
+                      <Link
+                        to={`/news/${item.id}`}
+                        className="block w-full"
+                      >
                       <LastedNewsCard
                         title={item.title}
                         description={
@@ -109,6 +114,7 @@ export default function NewsAndFilter() {
                         views={item.newsRate?.count ?? 0}
                         lessons={0}
                       />
+                      </Link>
                     </motion.div>
                   ))}
                 </motion.div>
