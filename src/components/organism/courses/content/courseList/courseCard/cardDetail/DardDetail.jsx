@@ -2,6 +2,7 @@ import Button from "../../../../../../atom/button/Button";
 import TeacherAndStar from "../../../../../../molecule/teacherCard/TeacherAndStar";
 import Price from "../../../../../../atom/price/Price";
 import Member from "../../../../../../molecule/member/Member";
+import { useNavigate } from "react-router-dom";
 const DardDetail = ({
   title,
   describe,
@@ -9,7 +10,10 @@ const DardDetail = ({
   price,
   capacity,
   rating,
+  onClick,
+  courseId,
 }) => {
+  const navigate = useNavigate();
   return (
     <div className="w-lg max-h-73  gap-4 flex flex-col justify-center items-start relative text-landing-title-text-heading">
       <div className="flex flex-col leading-5 gap-5">
@@ -30,9 +34,11 @@ const DardDetail = ({
         teacherName={teacherName}
         className={"w-full h-8 flex-row-reverse"}
         rating={rating}
+        onClick={onClick}
       />
       <div className="flex items-end justify-end w-full">
         <Button
+          onClick={() => navigate(`/course/${courseId}`)}
           theme="light_default_primary"
           className="mx-0! mb-0!   w-44 h-12     max-[605px]:hidden left-3 relative  text-base rounded-xl hover:bg-primary-hover font-semibold lg:mt-4 px-5 py-3 text-[16px]"
         >

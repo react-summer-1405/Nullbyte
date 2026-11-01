@@ -18,6 +18,7 @@ import NewsDetail from "../../pages/NewsDetail";
 
 import Profile from "../../components/organism/profile/Profile";
 
+import TeacherDetails from "../../pages/teacherDetails/TeacherDetails";
 const Router = createBrowserRouter([
   { element: <Login />, path: "/login" },
   { element: <SignUp />, path: "/sendverifymessage" },
@@ -34,6 +35,7 @@ const Router = createBrowserRouter([
       { element: <CourseDetail />, path: "/course/:courseId" },
       { element: <TeachersList />, path: "/teacherslist" },
       { element: <Profile />, path: "/profile" },
+      { element: <TeacherDetails />, path: "/teacherdetails/:teacherId" },
     ],
   },
 

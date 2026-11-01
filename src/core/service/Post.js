@@ -2,7 +2,21 @@ import apiClient from "./Service";
 
 export const loginVerify = async (values) => {
   const response = await apiClient.post("/Sign/Login", values);
-  localStorage.setItem("token", JSON.stringify(response.data.token));
+  const token = response.data?.token;
+
+  if (
+    typeof token !== "string" ||
+    !token.trim() ||
+    token === "undefined" ||
+    token === "null"
+  ) {
+    const error = new Error("ورود انجام نشد. دوباره تلاش کن.");
+    error.response = response;
+    throw error;
+  }
+
+  localStorage.setItem("token", JSON.stringify(token));
+
   return response;
 };
 

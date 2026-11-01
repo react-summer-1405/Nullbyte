@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import useTeachers from "../../../core/hooks/useTeachers";
 import TeacherCard from "./content/teacherCard/TeacherCard";
 import MainSub from "./mainSub/MainSub";
@@ -5,6 +6,7 @@ import Sub from "./sub/Sub";
 
 const TeachersListContent = () => {
   const { data } = useTeachers();
+  const navigate = useNavigate();
   const teachers = data ?? [];
   console.log(teachers);
   return (
@@ -15,6 +17,9 @@ const TeachersListContent = () => {
         {teachers.map((value) => {
           return (
             <TeacherCard
+              onClick={() => {
+                navigate(`/teacherDetails/${value.teacherId}`);
+              }}
               name={value.fullName}
               courseCount={value.courseCounts}
               category={"طراح وب سایت"}
