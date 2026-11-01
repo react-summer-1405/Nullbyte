@@ -1,7 +1,7 @@
 import teacherImg from "../../../../../../public/images/teacher.png";
-const TeacherCard = ({ name, category, courseCount }) => {
+const TeacherCard = ({ name, category, courseCount, onClick }) => {
   return (
-    <div className="flex flex-col gap-5">
+    <div onClick={onClick} className="flex cursor-pointer flex-col gap-5">
       <div>
         <img className="w-[298px] h-[386px] " src={teacherImg} />
       </div>

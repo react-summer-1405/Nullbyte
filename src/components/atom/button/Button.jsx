@@ -29,7 +29,7 @@ const Button = ({ children, theme, className, onClick, disabled, type }) => {
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`${buttonThemes[theme]}  p-3 flex justify-center   gap-3    ${className}`}
+      className={`${buttonThemes[theme]} cursor-pointer p-3 flex justify-center   gap-3    ${className}`}
     >
       {children}
     </button>

@@ -2,10 +2,12 @@
 @import "animate.css";
 html {
   font-family: IranYekan;
+  scroll-behavior: smooth;
 }
 body {
   margin: 0;
   font-family: "IranYekan";
+  scroll-behavior: smooth;
 }
 
 @theme {
@@ -238,7 +240,7 @@ body {
   --landing-top-comment-stars-score: #272727;
   --landing-top-comment-profile-btn: #5cd3ec;
   --landing-top-comment-profile-btn-number: #054f5f;
-
+  --text-describe: #b5b5b5;
   --landing-title-text-heading: #272727;
   --landing-title-text-caption: #a6a6a6;
   --landing-title-line: #0cbde2;
@@ -253,10 +255,12 @@ body {
 
   --news-skeleton:#E4E4E4;
   --comment-reply-background: #efeeee;
+  --panel-profile-background:#FAFBFF;
 
 }
 
 .dark {
+  --text-describe: #ffffff;
   --default-primary-default: #07687c;
   --default-primary-hover: #054f5f;
   --default-primary-focus: #054f5f;
@@ -286,6 +290,7 @@ body {
   --default-neutral-disabled-stroke: #5cd3ec;
   --default-text-neutral: #ffff;
   --default-neutral-courses: #3c3c3c;
+  --default-neutral-disabled-bg: #2E2E2E;
   --default-price-courses: #ff1515;
   --default-new-price-courses: #28b200;
 
@@ -467,6 +472,8 @@ body {
   --input-send-Message: #ffffff;
 
   --comment-reply-background: #3c3c3c;
+  --panel-profile-background:#212121;
+
   --news-skeleton:#2A2A2A;
 }
 
@@ -551,8 +558,11 @@ body {
   --color-map-bg: var(--default-map-bg);
   --color-address-bg: var(--address-bg);
   --color-text-address: var(--text-address);
+  --color-text-describe: var(--text-describe);
   --color-news-skeleton:var(--news-skeleton);
   --color-comment-reply-background: var(--comment-reply-background);
+  --color-panel-profile-background: var(--panel-profile-background);
+
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -598,12 +608,6 @@ body {
     border-radius: 40px !important  ;
   }
 }
-
-
-
-
-
-
 
 ::view-transition-group(root) {
   animation-duration: 1000ms;
@@ -654,11 +658,6 @@ html:not(.dark)::view-transition-new(root) {
     clip-path: circle(0 at var(--theme-x) var(--theme-y));
   }
 }
-
-
-
-
-
 
 @keyframes slideLeft {
   from {

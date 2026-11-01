@@ -1,14 +1,16 @@
+
 import { useState, useEffect } from "react";
 import FilterHeader from "../../../../../molecule/filterHeaderSection/FilterHeader";
 import CheckBox from "../../../../../atom/codeInput/CheckBox";
 import { useDispatch } from "react-redux";
 import { setRowsOfPage } from "../../../../../store/courses/CoursesStateManagment";
+import Range from "./Range";
 
-const min = 0;
-const max = 10000000;
-const step = 100000;
+const PriceRange = ({ className }) => {
+  const min = 0;
+  const max = 10000000;
+  const step = 100000;
 
-const PriceRange = () => {
   const [minPrice, setminPrice] = useState(0);
   const [maxPrice, setmaxPrice] = useState(10000000);
   const [open, setopen] = useState(true);
@@ -16,7 +18,7 @@ const PriceRange = () => {
   const [showSkeleton, setShowSkeleton] = useState(true);
 
   const dispatch = useDispatch();
-  const PriceOption = ["همه", "رایگان", "فقط پولی"];
+  const PriceOption = ["همه"];
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -59,7 +61,7 @@ const PriceRange = () => {
 
   return (
     <div
-      className={`w-74 ${
+      className={`w-74 ${className || ""} ${
         open ? "max-h-100 overflow-y-auto" : "max-h-10 overflow-hidden"
       } cursor-pointer border-b border-[#CCCCCC] pb-4`}
     >
@@ -68,58 +70,31 @@ const PriceRange = () => {
       </div>
 
       {/* Price Slider */}
-      <div className="relative w-72 mt-6 h-2">
+      <div className="relative mt-6">
         {showSkeleton ? (
-          <div className="absolute inset-0 rounded-full bg-[#E4E4E4] animate-pulse" />
+          <div className="h-2 w-72 rounded-full bg-[#E4E4E4] animate-pulse" />
         ) : (
-          <>
-            <div className="absolute inset-0 rounded-full bg-rectangle-border" />
-
-            <div
-              className="absolute h-full rounded-full bg-range-thumb"
-              style={{
-                insetInlineStart: `${minPercent}%`,
-                insetInlineEnd: `${100 - maxPercent}%`,
-              }}
-            />
-
-            <input
-              type="range"
-              min={min}
-              max={max}
-              step={step}
-              value={minPrice}
-              onChange={handleMin}
-              className="range-thumb z-10"
-            />
-
-            <input
-              type="range"
-              min={min}
-              max={max}
-              step={step}
-              value={maxPrice}
-              onChange={handleMax}
-              className="range-thumb z-10"
-            />
-          </>
+          <Range
+            min={min}
+            max={max}
+            minPercent={minPercent}
+            maxPercent={maxPercent}
+            minPrice={minPrice}
+            maxPrice={maxPrice}
+            step={step}
+            handleMax={handleMax}
+            handleMin={handleMin}
+          />
         )}
       </div>
 
-      {/* Min / Max Prices */}
-      <div className="mt-4 flex text-primary-default justify-between px-4 text-sm">
-        {showSkeleton ? (
-          <>
-            <div className="h-4 w-24 rounded-md bg-[#E4E4E4] animate-pulse" />
-            <div className="h-4 w-24 rounded-md bg-[#E4E4E4] animate-pulse" />
-          </>
-        ) : (
-          <>
-            <p>از {minPrice} تومان</p>
-            <p>تا {maxPrice} تومان</p>
-          </>
-        )}
-      </div>
+      {/* Min / Max Prices Skeleton */}
+      {showSkeleton && (
+        <div className="mt-4 flex justify-between px-4">
+          <div className="h-4 w-24 rounded-md bg-[#E4E4E4] animate-pulse" />
+          <div className="h-4 w-24 rounded-md bg-[#E4E4E4] animate-pulse" />
+        </div>
+      )}
 
       {/* Price Options */}
       <div className="w-80">

@@ -2,6 +2,7 @@
 import StarRating from "../../../organism/courseDetail/sideBar/StarRating";
 import Button from "../../../atom/button/Button";
 import useCourseDetails from "../../../../core/hooks/useCourseDetail/useCourseDetails";
+import { Link } from "react-router-dom";
 
 export default function SideBar({ courseId }) {
   const { data: course, isLoading, isError } = useCourseDetails(courseId);
@@ -84,10 +85,11 @@ export default function SideBar({ courseId }) {
           </div>
         </div>
       </div>
+<Link to="/teacherslist" className="block w-full">
 
-      <div className="flex h-[85px] w-full items-center rounded-[20px] bg-form-background px-7 shadow-card">
+      <div className="flex h-[85px] w-full items-center rounded-[20px] bg-form-background px-7 shadow-card transition-all duration-300 hover:scale-[1.02] ">
         <img
-          src="/profile.jpg"
+          src="/public/images/Profile(1).png"
           alt="تصویر مدرس"
           className="h-[64px] w-[64px] rounded-full object-cover"
         />
@@ -100,7 +102,7 @@ export default function SideBar({ courseId }) {
           </p>
         </div>
       </div>
-
+</Link>
       <div className="flex h-[85px] w-full flex-col justify-center gap-2 rounded-[20px] bg-form-background px-5 shadow-card">
         <p className="text-lg font-bold text-text">
           رضایت کاربران از دوره

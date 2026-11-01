@@ -68,22 +68,23 @@ const { data, isLoading, isError, error } = useNews(1, "");
         </div>
 
         <div className="mt-12 flex w-full flex-col items-center justify-center gap-5 min-[1000px]:flex-row">
-         {sliderNews.map((news) => (
-            <LastedNewsCard
+          {newsList.slice(1, 4).map((news) => (
+
+            <Link
               key={news.id}
-              title={news.title}
-              description={
-  news.miniDescribe?.length > 60
-    ? news.miniDescribe.slice(0, 60) + "..."
-    : news.miniDescribe
-}
-              image={
+              to={`/news/${news.id}`}
+            >
+              <LastedNewsCard
+                title={news.title}
+                description={news.miniDescribe}
+                image={
                 news.currentImageAddressTumb ||
                 news.currentImageAddress ||
                 "/python-img.jpg"
-              }
-              views={news.currentView}
-            />
+                }
+                views={news.currentView}
+              />
+            </Link>
           ))}
         </div>
 

@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import Button from "../../atom/button/Button";
 import Star from "../../atom/star/Star";
 const TeacherAndStar = ({
@@ -5,13 +6,17 @@ const TeacherAndStar = ({
   teacherName,
   rating,
   showSkeleton = false,
+  teacherId,
 }) => {
+  const navigate = useNavigate();
+
   return (
     <div
       className={`${className} relative  h-4 flex flex-row-reverse items-center w-83 justify-between`}
     >
       <Star rating={rating} showSkeleton={showSkeleton} />
       <Button
+        onClick={() => navigate(`/teacherdetails/${teacherId}`)}
         className={"flex justify-center    items-center rounded-lg  h-8"}
         theme={"light_default_primary"}
       >

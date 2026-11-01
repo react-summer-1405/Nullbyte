@@ -7,6 +7,34 @@ export const getNews = async (params) => {
   return response.data;
 };
 
+
+export const getNewsDetails = async (newsId) => {
+  const response = await apiClient.get(`/News/${newsId}`);
+
+  return response.data;
+};
+
+
+export const getNewsComments = async (newsId) => {
+  const response = await apiClient.get("/News/GetNewsComments", {
+    params: {
+      NewsId: newsId,
+    },
+  });
+
+  return response.data;
+};
+
+
+export const getNewsReplies = async (newsId) => {
+  const response = await apiClient.get("/News/GetRepliesComments", {
+    params: { NewsId: newsId },
+  });
+
+  return response.data;
+};
+
+
 export const getCourses = async (params) => {
   const response = await apiClient.get("/Home/GetCoursesWithPagination", {
     params,
@@ -73,4 +101,15 @@ export const getCourseLevel = async (values) => {
 export const getCourseType = async (values) => {
   const response = await apiClient.get("/CourseType/GetCourseTypes", values);
   return response;
+};
+
+export const getteacherDetails = async (values) => {
+  const response = await apiClient.get("/Home/GetTeacherDetails", {
+    params: { TeacherId: values },
+  });
+  return response;
+};
+export const getUserInfo = async (values) => {
+  const response = await apiClient.get("/SharePanel/GetProfileInfo", values);
+  return response.data;
 };

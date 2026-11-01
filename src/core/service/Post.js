@@ -119,3 +119,71 @@ export const addCommentCourse = async (
 
   return response.data;
 };
+
+
+
+
+
+export const addNewsLike = async (newsId) => {
+  const response = await apiClient.post(`/News/NewsLike/${newsId}`);
+  return response.data;
+};
+
+
+
+export const addNewsDissLike = async (newsId) => {
+  const response = await apiClient.post(`/News/NewsDissLike/${newsId}`);
+  return response.data;
+};
+
+
+
+export const addNewsCommentLike = async (commentId, likeType) => {
+  const response = await apiClient.post(`/News/CommentLike/${commentId}`,
+    null,{params: { LikeType: likeType },}
+  );
+  return response.data;
+};
+
+
+
+
+export const addReplyNewsComment = async (
+  newsId,
+  title,
+  describe,
+  parentId
+) => {
+  const response = await apiClient.post(
+    "/News/CreateNewsReplyComment",
+    {
+      newsId,
+      title,
+      describe,
+      parentId,
+    }
+  );
+
+  return response.data;
+};
+
+
+
+export const addNewsComment = async (
+  newsId,
+  title,
+  describe
+) => {
+  const response = await apiClient.post(
+    "/News/CreateNewsComment",
+    {
+      newsId,
+      title,
+      describe,
+    }
+  );
+
+  return response.data;
+};
+
+

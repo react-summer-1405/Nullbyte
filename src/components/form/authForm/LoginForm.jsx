@@ -27,11 +27,15 @@ const LoginForm = () => {
   const handleDataSubmit = (values) => {
     mutate(values, {
       onSuccess: (response) => {
+          console.log("اطلاعات ورود کاربر:", response.data);
+
         toast.success(response.data.message);
         window.dispatchEvent(new Event("authChanged"));
         navigate("/");
       },
       onError: (error) => {
+          console.log("خطای ورود:", error);
+
         toast.error(error.response.data.message);
       },
     });
