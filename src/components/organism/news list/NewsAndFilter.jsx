@@ -6,6 +6,7 @@ import SortingHeader from "../../molecule/sorting header/SortingHeader";
 import LastedNewsCard from "../../molecule/lastedNewsCards/lastedNewsCard";
 import useNews from "../../../core/hooks/useNews";
 import Pagination from "../../molecule/Pagination/Pagination";
+import { Link } from "react-router-dom";
 import LastedNewsCardSkeleton from "../../molecule/lastedNewsCards/LastedNewsCardSkeleton";
 
 export default function NewsAndFilter() {
