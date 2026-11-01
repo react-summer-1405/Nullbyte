@@ -1,5 +1,3 @@
-import { Formik, Form } from "formik";
-import InputAtom from "../../../../atom/codeInput/InputAtom";
 import { useEffect, useState } from "react";
 import Range from "../../../courses/content/courseFilter/range/Range";
 import { useUserInfo } from "../../../../../core/hooks/useUserInfo";
@@ -10,6 +8,7 @@ import useNews from "../../../../../core/hooks/useNews";
 import { useNavigate } from "react-router-dom";
 import convertDate from "../../../../../core/hooks/changeDate/ConvertDate";
 import convertDate2 from "../../../../../core/hooks/changeDate/ConvertDate2";
+import PanelSearch from "../../../../molecule/panelSearch/PanelSearch";
 
 const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
   const dispatch = useDispatch();
@@ -140,52 +139,7 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
       </div>
       <div className=" w-267.5 h-111 gap-7 p-4 flex flex-col bg-header-background drop-shadow-2xl rounded-3xl ">
         <div className="flex justify-between">
-          <div className=" flex flex-col gap-3">
-            <label className="flex   gap-3 ">
-              <div>
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="text-viewCard-icon"
-                >
-                  <path
-                    d="M5.69922 17.8L0.749219 22.75"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke="currentColor"
-                  />
-                  <path
-                    d="M2.95 10.65C2.95 5.18238 7.38238 0.75 12.85 0.75C18.3176 0.75 22.75 5.18238 22.75 10.65C22.75 16.1176 18.3176 20.55 12.85 20.55C7.38238 20.55 2.95 16.1176 2.95 10.65Z"
-                    stroke-width="1.5"
-                    stroke-linejoin="round"
-                    stroke="currentColor"
-                  />
-                </svg>
-              </div>
-              <p className=" text-text-form text-[16px]">جستجو دوره</p>
-            </label>
-            <div className="w-74 h-10">
-              <Formik>
-                <Form>
-                  <InputAtom
-                    isOnchange={true}
-                    onChange={(e) => {
-                      handleSearch(e.target.value);
-                      console.log("raw onChange arg:", e);
-                    }}
-                    placeholder={"جستجو کنید"}
-                    className={
-                      " outline-0  placeholder-form-text-timer p-3 w-74 h-10 rounded-2xl "
-                    }
-                  />
-                </Form>
-              </Formik>
-            </div>
-          </div>
+          <PanelSearch onChange={handleSearch} />
           <div>
             <label className="text-text-form">قیمت</label>
             <Range

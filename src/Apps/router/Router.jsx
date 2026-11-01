@@ -38,10 +38,9 @@ const Router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       { element: <Landing />, path: "/" },
-      { element: <NewsDetail  />, path: "/news/:newsId" },
+      { element: <NewsDetail />, path: "/news/:newsId" },
       { element: <CourseDetail />, path: "/course/:courseId" },
       { element: <TeachersList />, path: "/teacherslist" },
-      { element: <Profile />, path: "/profile" },
       { element: <TeacherDetails />, path: "/teacherdetails/:teacherId" },
     ],
   },
@@ -53,8 +52,9 @@ const Router = createBrowserRouter([
       { element: <UserCourses />, path: "/usercourses" },
       { element: <UserFavoriteCourses />, path: "/userfavoritecourses" },
       { element: <UserFavoriteNews />, path: "/userfavoritenews" },
-      { element: <UserProfile />, path: "/profile" },
+      // { element: <UserProfile />, path: "/profile" },
       { element: <UserReserved />, path: "/userreserved" },
+      { element: <Profile />, path: "/profile" },
     ],
   },
 
