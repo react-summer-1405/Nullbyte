@@ -19,6 +19,7 @@ const CourseMain = () => {
   );
 
   const handleSearch = (value) => {
+    dispatch(setRowsOfPage({ key: "RowsOfPage", value: "5" }));
     setText(value);
     dispatch(setRowsOfPage({ key: "Query", value: text }));
   };

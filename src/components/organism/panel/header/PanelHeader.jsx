@@ -1,0 +1,68 @@
+import { useState, useRef } from "react";
+
+const PanelHeader = ({ userName, userEmail }) => {
+  const themeButtonRef = useRef(null);
+
+  const [isDark, setIsDark] = useState(() =>
+    document.documentElement.classList.contains("dark"),
+  );
+
+  const toggleTheme = () => {
+    const root = document.documentElement;
+
+    const changeTheme = () => {
+      root.classList.toggle("dark");
+      setIsDark(root.classList.contains("dark"));
+    };
+
+    if (!document.startViewTransition) {
+      changeTheme();
+      return;
+    }
+
+    const button = themeButtonRef.current;
+    if (!button) {
+      changeTheme();
+      return;
+    }
+
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+
+    root.style.setProperty("--theme-x", `${x}px`);
+    root.style.setProperty("--theme-y", `${y}px`);
+
+    document.startViewTransition(() => {
+      changeTheme();
+    });
+  };
+  return (
+    <div className=" w-267.5 flex justify-between items-center p-3 bg-header-background drop-shadow-2xl rounded-2xl h-20  ">
+      <div className="flex gap-3">
+        <img className="w-16 h-16 rounded-full bg-red-600" />
+        <div className="flex flex-col gap-2">
+          <h2 className="font-bold text-text-form text-[20px] ">{userName}</h2>
+          <p className="font-bold text-[16px] text-text-describe ">
+            {userEmail}
+          </p>
+        </div>
+      </div>
+      <button
+        ref={themeButtonRef}
+        type="button"
+        onClick={toggleTheme}
+        aria-label={isDark ? "فعال کردن تم روشن" : "فعال کردن تم تاریک"}
+        className="@[900px]:flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:opacity-70"
+      >
+        {isDark ? (
+          <img src="/dark-icon.svg" alt="تغییر تم" className="w-full h-full" />
+        ) : (
+          <img src="/light-icon.svg" alt="تغییر تم" className="w-full h-full" />
+        )}
+      </button>
+    </div>
+  );
+};
+
+export default PanelHeader;
