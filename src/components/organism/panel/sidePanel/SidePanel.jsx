@@ -4,7 +4,7 @@ import Logo from "../../../atom/logo/logo";
 const SidePanel = () => {
   const navigate = useNavigate();
   return (
-    <div className=" w-74.5 text-text-form  h-250 flex flex-col items-center  justify-between p-3 bg-header-background drop-shadow-2xl rounded-3xl ">
+    <div className=" w-74.5 text-text-form gap-77  max-h-250 flex flex-col items-center  justify-between p-3 bg-header-background drop-shadow-2xl rounded-3xl ">
       <div
         onClick={() => navigate("/")}
         className="flex relative top-6 flex-col gap-15 items-center"
