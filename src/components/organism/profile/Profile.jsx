@@ -108,7 +108,7 @@ export default function Profile() {
   ];
 
   const profileImage =
-    profileData.currentPictureAddress || "/images/Profile(2).png";
+    profileData.currentPictureAddress || "/images/Profile(1).png";
 
   const inputClass =
     "w-full rounded-xl bg-input-background px-4 py-3 text-sm text-text outline-none transition focus:ring-1 focus:ring-primary-default";
@@ -166,7 +166,7 @@ export default function Profile() {
             </div>
           </div>
 
-          <div dir="rtl" className="ml-10 w-[300px] max-w-[330px] p-5">
+          <div dir="rtl" className="ml-5 w-[200px] max-w-[330px] p-5 ">
             <h3 className="mb-3 text-sm text-form-text-caption">
               درباره من
             </h3>
@@ -404,9 +404,8 @@ export default function Profile() {
                 <div dir="ltr" className="flex flex-wrap justify-end items-center gap-3">
 
                   <label className="flex h-36 w-36 shrink-0 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-primary-default bg-default-light transition hover:bg-light-gray">
-                    <span className="mb-2 text-xl text-primary-default">
-                      +
-                    </span>
+                    <img src="/public/images/image-add-02-stroke-rounded 1.png" className="mb-2 text-xl text-primary-default"/>
+                      
 
                     <span className="text-center text-xs font-bold text-text">
                       اضافه کردن عکس

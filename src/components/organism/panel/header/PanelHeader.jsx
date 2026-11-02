@@ -40,7 +40,7 @@ const PanelHeader = ({ userName, userEmail }) => {
     });
   };
   return (
-    <div className=" w-267.5 flex justify-between items-center p-3 bg-header-background drop-shadow-2xl rounded-2xl h-20  ">
+    <div className=" w-full flex justify-between items-center p-3 bg-header-background drop-shadow-2xl rounded-2xl h-20  ">
       <div className="flex gap-3">
         <img
             src={profileData?.currentPictureAddress ||"/images/Profile(1).png"}

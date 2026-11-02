@@ -24,7 +24,6 @@ import Dashboard from "../../components/organism/panel/content/dashboard/Dashboa
 import UserCourses from "../../components/organism/panel/content/userCourses/UserCourses";
 import UserFavoriteCourses from "../../components/organism/panel/content/userFavoriteCourses/UserFavoriteCourses";
 import UserFavoriteNews from "../../components/organism/panel/content/userFavoriteNews/UserFavoriteNews";
-import UserProfile from "../../components/organism/panel/content/userProfile/UserProfile";
 import UserReserved from "../../components/organism/panel/content/userReserved/UserReserved";
 const Router = createBrowserRouter([
   { element: <Login />, path: "/login" },

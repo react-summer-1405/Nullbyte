@@ -49,6 +49,7 @@ export default function PopularCategories() {
                 key={technology.id}
                 title={technology.techName}
                 icon={technology.iconAddress}
+                technologyId={technology.id}
               />
             ))}
           </div>
@@ -63,6 +64,7 @@ export default function PopularCategories() {
                 key={technology.id}
                 title={technology.techName}
                 icon={technology.iconAddress}
+                technologyId={technology.id}
               />
             ))}
           </div>
