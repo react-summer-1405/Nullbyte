@@ -7,19 +7,31 @@ const TeacherDetails = () => {
   const { teacherId } = useParams();
 
   console.log(teacherId);
-  const { data } = useTeacherDetails(String(teacherId));
-  const result = data?.data ?? [];
-  const courses = result?.courses ?? [];
+  const { data, isLoading, isFetching } = useTeacherDetails(String(teacherId));
+
+  const showSkeleton = isLoading || isFetching;
+
+
+  const result = data?.data ?? {};
   console.log(result);
+  const courses = result?.courses ?? [];
+
   return (
     <div className="flex flex-col gap-14 my-12 animate__animated animate__fadeInUp">
       <TeacherHeader
         teacherName={result.fullName}
         courseCounts={courses.length}
+        showSkeleton={showSkeleton}
       />
-      <TeacherContent teacherName={result.fullName} courses={courses} />
+
+      <TeacherContent
+        teacherName={result.fullName}
+        courses={courses}
+        showSkeleton={showSkeleton}
+      />
     </div>
   );
 };
 
 export default TeacherDetails;
+

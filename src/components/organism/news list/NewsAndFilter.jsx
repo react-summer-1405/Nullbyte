@@ -6,7 +6,7 @@ import SortingHeader from "../../molecule/sorting header/SortingHeader";
 import LastedNewsCard from "../../molecule/lastedNewsCards/lastedNewsCard";
 import useNews from "../../../core/hooks/useNews";
 import Pagination from "../../molecule/Pagination/Pagination";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import LastedNewsCardSkeleton from "../../molecule/lastedNewsCards/LastedNewsCardSkeleton";
 
 export default function NewsAndFilter() {
@@ -15,6 +15,7 @@ export default function NewsAndFilter() {
   const [sortBy, setSortBy] = useState("popular");
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const navigate = useNavigate();
 
   const { data, isLoading, isFetching } = useNews(
     currentPage,
@@ -51,7 +52,6 @@ export default function NewsAndFilter() {
   return (
     <section className="w-full bg-background-default px-6 sm:px-8 lg:px-6">
       <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-        
         <div className="hidden min-w-0 lg:block">
           <NewsFilter
             searchQuery={searchQuery}
@@ -74,16 +74,16 @@ export default function NewsAndFilter() {
             viewMode={viewMode}
             onViewModeChange={setViewMode}
             isLoading={isLoading || isFetching}
-             mobileFilters={
-  <NewsFilter
-    selectedCategory={selectedCategory}
-    onCategoriesChange={(id) => {
-      setSelectedCategory(id);
-      setCurrentPage(1);
-    }}
-    showSearch={false}
-  />
-}
+            mobileFilters={
+              <NewsFilter
+                selectedCategory={selectedCategory}
+                onCategoriesChange={(id) => {
+                  setSelectedCategory(id);
+                  setCurrentPage(1);
+                }}
+                showSearch={false}
+              />
+            }
           />
 
           <>
@@ -114,6 +114,7 @@ export default function NewsAndFilter() {
                   : sortedNews.map((item, index) => (
                       <motion.div
                         key={item.id ?? index}
+                        onClick={() => navigate(`/news/${item.id}`)}
                         layout
                         initial={false}
                         animate={{
@@ -128,7 +129,7 @@ export default function NewsAndFilter() {
                             duration: 0.3,
                           },
                         }}
-                        className="[&>div]:!w-full min-w-0 [&>div]:hover:!w-full"
+                        className="[&>div]:!w-full min-w-0 [&>div]:hover:!w-full  cursor-pointer"
                       >
                         <LastedNewsCard
                           title={item.title}
@@ -147,16 +148,16 @@ export default function NewsAndFilter() {
             </LayoutGroup>
 
             <Pagination
-  currentPage={currentPage}
-  totalPages={totalPages}
-  onPageChange={(page) => {
-    setCurrentPage(page);
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }}
-/>
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={(page) => {
+                setCurrentPage(page);
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                });
+              }}
+            />
           </>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import CoursesItemsCard from "../../../molecule/courseCards/CoursesItemsCard";
 import SectionHeader from "../../landing/SectionHeader";
 import useSimilarCourses from "../../../../core/hooks/useCourseDetail/useSimilarCourses";
+import CardDefaultSkeleton from "../../courses/content/courseList/courseCard/CardDefaultSkeleton";
 
 export default function SimilarCourses() {
   const { courseId } = useParams();
@@ -9,23 +10,23 @@ export default function SimilarCourses() {
   const {
     data: courses = [],
     isLoading,
+    isFetching,
     isError,
   } = useSimilarCourses(courseId);
+  const showSkeleton = isLoading || isFetching;
 
   return (
     <section className="w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10">
       <div className="flex w-full flex-col items-center">
         <div className="mx-auto w-full max-w-141 px-6">
-          <SectionHeader
-            title="دوره های مشابه"
-            description=""
-            img={true}
-          />
+          <SectionHeader title="دوره های مشابه" description="" img={true} />
         </div>
 
         <div className="mt-7 grid w-[95%] grid-cols-1 justify-items-center gap-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 max-[450px]:grid">
-          {isLoading ? (
-            <p>در حال دریافت دوره‌های مشابه...</p>
+          {showSkeleton ? (
+            (courses.length > 0 ? courses : Array(3).fill(null)).map(
+              (_, index) => <CardDefaultSkeleton key={index} />,
+            )
           ) : isError ? (
             <p>دریافت دوره‌های مشابه با خطا مواجه شد.</p>
           ) : courses.length === 0 ? (

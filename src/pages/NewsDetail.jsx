@@ -6,7 +6,7 @@ import Comments from "../components/organism/newsDetails/comments/Comments";
 import { useParams } from "react-router-dom";
 
 export default function NewsDetail() {
-  const { newsId  } = useParams();
+  const { newsId } = useParams();
   return (
     <div>
       <div
@@ -17,13 +17,13 @@ export default function NewsDetail() {
           <AboutNews newsId={newsId} />
           <NewsDescription newsId={newsId} />
         </div>
-        <SideBar newsId={newsId}  />
+        <SideBar newsId={newsId} />
       </div>
       <div className="px-[3vw] pt-[2vw] mt-10 ">
-      <Comments />
+        <Comments />
       </div>
-      <div className="mt-10 mb-50"> 
-      <SimilarNews/>
+      <div className="mt-10 mb-50">
+        <SimilarNews />
       </div>
     </div>
   );

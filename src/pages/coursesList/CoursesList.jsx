@@ -2,13 +2,14 @@ import CoursesListContent from "../../components/organism/courses/content/Course
 import MainSub from "../../components/organism/courses/mainSub/MainSub";
 import Footer from "../../components/organism/footer/Footer";
 import Header from "../../components/organism/header/Header";
+import HeroSection from "../../components/organism/news list/HeroSection";
 
 const CoursesList = () => {
   return (
     <div className="bg-landing-background  flex   flex-col  relative  ">
       <Header />
       <div className="flex animate__animated animate__slideInUp flex-col items-center">
-        <MainSub />
+         <HeroSection />
         <CoursesListContent />
       </div>
 
