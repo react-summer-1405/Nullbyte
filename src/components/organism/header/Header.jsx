@@ -17,9 +17,7 @@ const Header = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    !!localStorage.getItem("token")
-  );
+  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
 
   useEffect(() => {
     const handleAuthChange = () => {
@@ -34,7 +32,7 @@ const Header = () => {
   }, []);
 
   const [isDark, setIsDark] = useState(() =>
-    document.documentElement.classList.contains("dark")
+    document.documentElement.classList.contains("dark"),
   );
 
   const toggleTheme = () => {

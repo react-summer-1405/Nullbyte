@@ -5,210 +5,66 @@ import useUploadProfileImage from "../../../core/hooks/useUploadProfileImage";
 import useSelectProfileImage from "../../../core/hooks/useSelectProfileImage";
 import useDeleteProfileImage from "../../../core/hooks/useDeleteProfileImage";
 export default function Profile() {
-  const [activeTab, setActiveTab] = useState("اطلاعات شخصی");
-
-  const { data, isLoading, isFetching, isError } = useProfile();
-  const showSkeleton = isLoading || isFetching;
-  const updateProfile = useUpdateProfile();
-  const uploadProfileImage = useUploadProfileImage();
-  const selectProfileImage = useSelectProfileImage();
-  const deleteProfileImage = useDeleteProfileImage();
-  const [formData, setFormData] = useState({
-    fName: "",
-    lName: "",
-    userName: "",
-    gmail: "",
-    phoneNumber: "",
-    nationalCode: "",
-    gender: "",
-    birthDay: "",
-    userAbout: "",
-    homeAdderess: "",
-    linkdinProfile: "",
-    telegramLink: "",
-    currentPictureAddress: "",
-  });
-
-  const [profileData, setProfileData] = useState({
-    fName: "",
-    lName: "",
-    phoneNumber: "",
-    gmail: "",
-    userAbout: "",
-    currentPictureAddress: "",
-  });
-
-  useEffect(() => {
-    if (data) {
-      console.log("Profile images:", data.userPicture, data.userImage);
-
-      setFormData({
-        fName: data.fName || "",
-        lName: data.lName || "",
-        userName: data.userName || "",
-        gmail: data.gmail || "",
-        phoneNumber: data.phoneNumber || "",
-        nationalCode: data.nationalCode || "",
-        gender:
-          data.gender === true ? "true" : data.gender === false ? "false" : "",
-        birthDay: data.birthDay ? data.birthDay.slice(0, 10) : "",
-        userAbout: data.userAbout || "",
-        homeAdderess: data.homeAdderess || "",
-        linkdinProfile: data.linkdinProfile || "",
-        telegramLink: data.telegramLink || "",
-        currentPictureAddress: data.currentPictureAddress || "",
-      });
-
-      setProfileData({
-        fName: data.fName || "",
-        lName: data.lName || "",
-        phoneNumber: data.phoneNumber || "",
-        gmail: data.gmail || "",
-        userAbout: data.userAbout || "",
-        currentPictureAddress: data.currentPictureAddress || "",
-      });
-    }
-  }, [data]);
-
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-
-    setFormData((previousData) => ({
-      ...previousData,
-      [name]: value,
-    }));
+  const profileData = {
+    fullName: "امیر محمد",
+    role: "دانشجو",
+    phone: "09373808890",
+    email: "Example@gmail.com",
+    image: "/images/Profile(2).png",
+    about:
+      "من امیر محمد هستم. به برنامه نویسی و یادگیری تکنولوژی علاقه دارم و همیشه سعی می‌کنم چیزهای جدید یاد بگیرم.",
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const userData = {
-      id: data?.id,
-      ...formData,
-      gender: formData.gender === "" ? null : formData.gender === "true",
-      birthDay: formData.birthDay
-        ? new Date(formData.birthDay).toISOString()
-        : null,
-    };
-
-    updateProfile.mutate(userData);
-  };
-
   const tabs = ["اطلاعات شخصی", "عکس پروفایل", "آدرس سکونت", "لینک‌ها"];
 
-  const profileImage =
-    profileData.currentPictureAddress || "/images/Profile(2).png";
-
-  const inputClass = `w-full rounded-xl px-4 py-3 text-sm text-text outline-none transition focus:ring-1 focus:ring-primary-default ${
-    showSkeleton
-      ? "bg-[#E4E4E4] animate-pulse text-transparent placeholder:text-transparent pointer-events-none"
-      : "bg-input-background"
-  }`;
-
-  const labelClass = `mb-2 block text-sm ${
-    showSkeleton
-      ? "text-transparent bg-[#E4E4E4] animate-pulse rounded-md w-fit"
-      : "text-text"
-  }`;
-
   return (
-    <section className="w-full px-4 py-6">
+    <section className="w-[1070px] h-[1325px] ">
       <div className="mx-auto w-full max-w-[1300px]">
         <div className="relative mb-6">
           <div className="h-[200px] w-full rounded-[20px] bg-primary-default" />
 
-          <div className="absolute -bottom-12 right-8 flex h-[120px] w-[120px] items-center justify-center rounded-full border-[7px] border-panel-profile-background bg-panel-profile-background">
-            {showSkeleton ? (
-              <div className="h-full w-full rounded-full bg-[#E4E4E4] animate-pulse" />
-            ) : (
-              <img
-                src={profileImage}
-                alt="تصویر پروفایل"
-                className="h-full w-full rounded-full object-cover"
-              />
-            )}
+          <div
+            className="absolute -bottom-12 right-8 flex h-[120px] w-[120px] items-center justify-center rounded-full 
+            border-[7px] border-panel-profile-background bg-panel-profile-background"
+          >
+            <img
+              src={profileData.image}
+              alt="تصویر پروفایل"
+              className="h-full w-full rounded-full object-cover"
+            />
           </div>
         </div>
 
-        <div className="mt-[52px] flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-col items-start">
+        <div className="mt-13 flex flex-col gap-6 md:flex-row md:items-center md:justify-between ">
+          <div className=" flex flex-col items-start  ">
             <div className="flex items-center gap-3">
-              {showSkeleton ? (
-                <>
-                  <span className="h-7 w-40 rounded-md bg-[#E4E4E4] animate-pulse" />
-                  <span className="h-4 w-16 rounded-md bg-[#E4E4E4] animate-pulse" />
-                </>
-              ) : (
-                <>
-                  <h2 className="text-2xl font-bold text-text">
-                    {`${profileData.fName} ${profileData.lName}`.trim() ||
-                      "نام کاربر"}
-                  </h2>
-
-                  <span className="text-sm text-form-text-caption">
-                    ( دانشجو )
-                  </span>
-                </>
-              )}
+              <h2 className="text-2xl font-bold text-text">
+                {profileData.fullName}
+              </h2>
+              <span className="text-sm text-form-text-caption">
+                ( {profileData.role} )
+              </span>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-5 text-xs text-form-text-caption ">
+              <span>{profileData.phone}</span>
+              <span>{profileData.email}</span>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-5 text-[16px] text-form-text-caption">
-              <div className="flex gap-2 items-center">
-                <img
-                  src="/public/images/smart-phone-01-stroke-rounded 2 (1).png"
-                  className="h-[20px] w-[20px]"
-                  alt=""
-                />
+          <div dir="rtl" className="order-2 max-w-[330px] md:order-1 p-5 ">
+            <h3 className="mb-3 text-sm text-form-text-caption">درباره من</h3>
 
-                {showSkeleton ? (
-                  <span className="h-4 w-28 rounded-md bg-[#E4E4E4] animate-pulse" />
-                ) : (
-                  <span>{profileData.phoneNumber || "ثبت نشده"}</span>
-                )}
-              </div>
-
-              <div className="flex gap-2 items-center">
-                <img
-                  src="/public/images/mail-02-stroke-rounded 1 (1).png"
-                  className="h-[20px] w-[20px]"
-                  alt=""
-                />
-
-                {showSkeleton ? (
-                  <span className="h-4 w-44 rounded-md bg-[#E4E4E4] animate-pulse" />
-                ) : (
-                  <span>{profileData.gmail || "ثبت نشده"}</span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div dir="rtl" className="ml-10 w-[300px] max-w-[330px] p-5">
-            {showSkeleton ? (
-              <>
-                <span className="mb-3 block h-4 w-20 rounded-md bg-[#E4E4E4] animate-pulse" />
-
-                <div className="flex flex-col gap-2">
-                  <span className="h-4 w-full rounded-md bg-[#E4E4E4] animate-pulse" />
-                  <span className="h-4 w-full rounded-md bg-[#E4E4E4] animate-pulse" />
-                  <span className="h-4 w-[75%] rounded-md bg-[#E4E4E4] animate-pulse" />
-                </div>
-              </>
-            ) : (
-              <>
-                <h3 className="mb-3 text-sm text-form-text-caption">
-                  درباره من
-                </h3>
-
-                <p className="text-sm leading-7 text-text">
-                  {profileData.userAbout || "هنوز توضیحاتی ثبت نشده است."}
-                </p>
-              </>
-            )}
+            <p className="text-sm leading-7 text-text ">{profileData.about}</p>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-2 rounded-[20px] bg-neutral-disabled-bg p-3 shadow-card">
+        <div
+          dir="rtl"
+          className="mt-8 flex justify-start items-center gap-2 
+        rounded-[20px] bg-neutral-disabled-bg p-3 shadow-card "
+        >
           {tabs.map((tab) => (
             <button
               key={tab}
@@ -236,33 +92,8 @@ export default function Profile() {
           ))}
         </div>
 
-        <div
-          dir="ltr"
-          className="mt-6 flex flex-col items-center justify-end gap-5 p-5 md:flex-row md:items-start"
-        >
-          {activeTab === "اطلاعات شخصی" && (
-            <div className="order-1 flex h-[200px] w-[200px] flex-col items-center justify-center rounded-[20px] bg-default-light shadow-card md:order-none">
-              <h3 className="mb-4 text-sm font-bold text-text">
-                {showSkeleton ? (
-                  <span className="block h-4 w-28 rounded-md bg-[#E4E4E4] animate-pulse" />
-                ) : (
-                  "پروفایل تکمیل شده"
-                )}
-              </h3>
-
-              <div className="relative flex h-[90px] w-[90px] items-center justify-center">
-                <svg
-                  className="absolute h-full w-full -rotate-90"
-                  viewBox="0 0 100 100"
-                >
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r="42"
-                    fill="none"
-                    stroke="#e5e7eb"
-                    strokeWidth="7"
-                  />
+        <div className="mt-6 rounded-[20px] bg-form-background p-6 shadow-card">
+          <h3 className="mb-4 text-lg font-bold text-text">{activeTab}</h3>
 
                   <circle
                     cx="50"
@@ -655,12 +486,6 @@ export default function Profile() {
             </button>
           </form>
         </div>
-
-        {isError && (
-          <p className="mt-4 text-center text-sm text-form-text-caption">
-            دریافت اطلاعات قبلی ممکن نشد.
-          </p>
-        )}
       </div>
     </section>
   );

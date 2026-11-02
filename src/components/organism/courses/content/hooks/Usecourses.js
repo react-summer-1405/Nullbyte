@@ -4,6 +4,7 @@ import {
   getCourseLevel,
   getCourseType,
   getTeachers,
+  getUserCourse,
 } from "../../../../../core/service/Get";
 
 export const useCourses = (params) => {
@@ -39,5 +40,12 @@ export const useCourseType = () => {
     queryFn: getCourseType,
     gcTime: 1000 * 60 * 30,
     staleTime: 1000 * 60 * 5,
+  });
+};
+
+export const useUserCourse = (params) => {
+  return useQuery({
+    queryKey: ["userCourse", params],
+    queryFn: () => getUserCourse(params),
   });
 };
