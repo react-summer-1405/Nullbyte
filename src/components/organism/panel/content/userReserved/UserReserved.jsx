@@ -4,6 +4,10 @@ import { useState } from "react";
 import Button from "../../../../atom/button/Button";
 import { useNavigate } from "react-router-dom";
 import PanelCard from "../../../../molecule/panelCard/PanelCard";
+import { useUserCourseReserved } from "../../../courses/content/hooks/Usecourses";
+import toast from "react-hot-toast";
+import { DeleteUserCourseReserved } from "../../../../../core/service/Delete";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 const UserReserved = () => {
   const navigate = useNavigate();
   const min = 0;
@@ -20,13 +24,35 @@ const UserReserved = () => {
   const handleMax = (price) => {
     setmaxPrice(Math.max(Number(price.target.value), minPrice + step));
   };
+  const queryClient = useQueryClient();
 
-  const response = [1];
+  const { data } = useUserCourseReserved();
+  const response = data ?? [];
+
+  const { mutate } = useMutation({
+    mutationKey: ["deleteReserved"],
+    mutationFn: (id) => DeleteUserCourseReserved(id),
+  });
+
+  const handleDelete = (id) => {
+    mutate(
+      { id },
+      {
+        onSuccess: () => {
+          toast.success("دوره مورد نظر با موفقیت حذف شد");
+          queryClient.invalidateQueries({ queryKey: ["courseReserved"] });
+        },
+        onError: () => {
+          console.log(id);
+        },
+      },
+    );
+  };
   return (
-    <div className="">
+    <div className="  flex flex-col gap-6">
       <h1 className="font-bold text-[32px] text-text-form ">رزرو های من</h1>
-      <div className="w-[1070px] h-[695px] rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
-        <div className="flex justify-between items-center">
+      <div className="w-[1070px] h-[695px] flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
+        <div className="flex justify-between  items-center">
           <PanelSearch />
           <Range
             min={min}
@@ -56,33 +82,62 @@ const UserReserved = () => {
               </Button>
             </div>
           ) : (
-            <div>
+            <div className="flex flex-col gap-4">
               {response.map((value) => {
                 return (
-                  <div className="flex justify-between items-center">
+                  <div className="flex justify-between  items-center">
                     <PanelCard
-                      title={"value.title"}
-                      miniDescribe={"value.miniDescribe"}
-                      teacherName={"value.teacherName"}
+                      title={value.courseName}
+                      miniDescribe={value.miniDescribe}
+                      teacherName={value.teacher}
                       text={"شروع یادگیری"}
+                      imgUrl={value.image}
                     />
-                    <div className="w-10  h-8 p-1 border bg-header-background border-neutral-300 rounded-full ">
-                      <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="text-danger-default"
+                    <div className="w-18 flex gap-2 h-10   p-2  justify-center items-center mx-2 border bg-header-background border-neutral-300 rounded-full ">
+                      <div>
+                        <svg
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M21.544 11.045C21.848 11.4713 22 11.6845 22 12C22 12.3155 21.848 12.5287 21.544 12.955C20.1779 14.8706 16.6892 19 12 19C7.31078 19 3.8221 14.8706 2.45604 12.955C2.15201 12.5287 2 12.3155 2 12C2 11.6845 2.15201 11.4713 2.45604 11.045C3.8221 9.12944 7.31078 5 12 5C16.6892 5 20.1779 9.12944 21.544 11.045Z"
+                            stroke-width="1.5"
+                            stroke="#909090 "
+                          />
+                          <path
+                            d="M15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12Z"
+                            stroke-width="1.5"
+                            stroke="#909090"
+                          />
+                        </svg>
+                      </div>
+                      <div
+                        className="cursor-pointer"
+                        onClick={() => {
+                          handleDelete(value.id);
+                          console.log(value.id);
+                        }}
                       >
-                        <path
-                          d="M19 5L5 19M5 5L19 19"
-                          stroke-width="1.5"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke="currentColor"
-                        />
-                      </svg>
+                        <svg
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="text-danger-default"
+                        >
+                          <path
+                            d="M19 5L5 19M5 5L19 19"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke="currentColor"
+                          />
+                        </svg>{" "}
+                      </div>
                     </div>
                   </div>
                 );

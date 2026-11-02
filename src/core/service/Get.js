@@ -97,9 +97,6 @@ export const getCourseType = async (values) => {
   return response;
 };
 
-
-
-
 export const getUserDetails = async () => {
   const response = await apiClient.get("/SharePanel/GetProfileInfo");
   return response.data;
@@ -124,17 +121,11 @@ export const updateUserDetails = async (userData) => {
 
   const response = await apiClient.put(
     "/SharePanel/UpdateProfileInfo",
-    formData
+    formData,
   );
 
   return response.data;
 };
-
-
-
-
-
-
 
 export const uploadProfileImage = async (file) => {
   const formData = new FormData();
@@ -143,12 +134,11 @@ export const uploadProfileImage = async (file) => {
 
   const response = await apiClient.post(
     "/SharePanel/AddProfileImage",
-    formData
+    formData,
   );
 
   return response.data;
 };
-
 
 export const selectProfileImage = async (imageId) => {
   const formData = new FormData();
@@ -157,26 +147,20 @@ export const selectProfileImage = async (imageId) => {
 
   const response = await apiClient.post(
     "/SharePanel/SelectProfileImage",
-    formData
+    formData,
   );
 
   return response.data;
 };
-
-
-
 
 export const deleteProfileImage = async (imageId) => {
   const formData = new FormData();
 
   formData.append("DeleteEntityId", imageId);
 
-  const response = await apiClient.delete(
-    "/SharePanel/DeleteProfileImage",
-    {
-      data: formData,
-    }
-  );
+  const response = await apiClient.delete("/SharePanel/DeleteProfileImage", {
+    data: formData,
+  });
 
   return response.data;
 };
@@ -195,4 +179,20 @@ export const getUserCourse = async (value) => {
     params: value,
   });
   return response.data;
+};
+
+export const getUserCourseReserved = async (value) => {
+  const response = await apiClient.get(
+    "/SharePanel/GetMyCoursesReserve",
+    value,
+  );
+  return response.data;
+};
+export const getUserFavoriteCourse = async () => {
+  const response = await apiClient.get("/SharePanel/GetMyFavoriteCourses");
+  return response.data;
+};
+export const getUserFavoriteNews = async () => {
+  const response = await apiClient.get("/SharePanel/GetMyFavoriteNews");
+  return response;
 };

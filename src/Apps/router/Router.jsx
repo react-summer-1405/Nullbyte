@@ -52,9 +52,9 @@ const Router = createBrowserRouter([
       { element: <UserCourses />, path: "/usercourses" },
       { element: <UserFavoriteCourses />, path: "/userfavoritecourses" },
       { element: <UserFavoriteNews />, path: "/userfavoritenews" },
-      // { element: <UserProfile />, path: "/profile" },
+      { element: <UserProfile />, path: "/profile" },
       { element: <UserReserved />, path: "/userreserved" },
-      { element: <Profile />, path: "/profile" },
+      // { element: <Profile />, path: "/profile" },
     ],
   },
 

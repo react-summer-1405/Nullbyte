@@ -1,9 +1,13 @@
 import StarRating from "../../../organism/courseDetail/sideBar/StarRating";
 import Button from "../../../atom/button/Button";
 import useCourseDetails from "../../../../core/hooks/useCourseDetail/useCourseDetails";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useMutation } from "@tanstack/react-query";
+import { addCourseToReserved } from "../../../../core/service/Post";
+import toast from "react-hot-toast";
 
 export default function SideBar({ courseId }) {
+  const navigate = useNavigate();
   const {
     data: course,
     isLoading,
@@ -35,6 +39,27 @@ export default function SideBar({ courseId }) {
       "end",
     ],
   ];
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: addCourseToReserved,
+  });
+
+  const handleReserved = (id) => {
+    mutate(
+      { courseId: id },
+      {
+        onSuccess: (res) => {
+          toast.success(res);
+          console.log(res);
+          navigate("/userreserved");
+        },
+        onError: (res) => {
+          toast.error(res.response.data.message);
+          console.log(res);
+        },
+      },
+    );
+  };
 
   const rating = Number(course?.courseRate?.avg ?? course?.courseRate ?? 0);
 
@@ -85,11 +110,14 @@ export default function SideBar({ courseId }) {
 
         <div className="m-8 flex w-full items-center justify-between gap-3">
           <Button
+            onClick={() => handleReserved(courseId)}
             theme="light_default_primary"
             className="!mx-0 !mb-0 !mt-0 w-[136px] rounded-4xl p-[12px] text-[16px] font-semibold hover:bg-primary-hover"
           >
             {showSkeleton ? (
               <span className="block h-4 w-20 rounded-md bg-[#E4E4E4] animate-pulse" />
+            ) : isPending ? (
+              "درحال رزرو"
             ) : (
               "شروع یادگیری"
             )}

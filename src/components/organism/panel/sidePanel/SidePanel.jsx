@@ -1,20 +1,17 @@
-import { NavLink, useNavigate, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../../atom/button/Button";
 import Logo from "../../../atom/logo/logo";
 import { useUserInfo } from "../../../../core/hooks/useUserInfo";
 const SidePanel = () => {
-  const navigate = useNavigate();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   const { isLoading, isFetching } = useUserInfo();
   const showSkeleton = isLoading || isFetching;
 
   return (
     <div className=" w-74.5 text-text-form gap-77  max-h-250 flex flex-col items-center  justify-between p-3 bg-header-background drop-shadow-2xl rounded-3xl ">
-      <div
-        onClick={() => navigate("/")}
-        className="flex relative top-6 flex-col gap-15 items-center"
-      >
+      <div className="flex relative top-6 flex-col gap-15 items-center">
         <Logo />
         <div className="flex flex-col gap-2 items-center">
           <NavLink
@@ -69,6 +66,7 @@ const SidePanel = () => {
             </Button>
           </NavLink>
           <NavLink
+            // onClick={() => navigate("/usercourses")}
             className={({ isActive }) =>
               `w-57 h-14 rounded-full ${isActive ? "bg-primary-default text-white" : ""}  justify-start px-5 items-center   `
             }
@@ -337,6 +335,10 @@ const SidePanel = () => {
       </div>
       <div className="relative bottom-5">
         <Button
+          onClick={() => {
+            localStorage.removeItem("token");
+            navigate("/");
+          }}
           className={
             "w-57 h-14 rounded-full border border-[#CCCCCC] text-danger-default justify-start px-5 items-center   "
           }
