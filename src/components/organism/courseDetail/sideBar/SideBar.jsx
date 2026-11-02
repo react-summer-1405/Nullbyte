@@ -139,7 +139,7 @@ export default function SideBar({ courseId }) {
       </div>
 
       <Link
-        to="/teacherslist"
+        to={`/teacherdetails/${course?.teacherId}`}
         className={`block w-full ${showSkeleton ? "pointer-events-none" : ""}`}
       >
         <div className="flex h-[85px] w-full items-center rounded-[20px] bg-form-background px-7 shadow-card transition-all duration-300 hover:scale-[1.02]">

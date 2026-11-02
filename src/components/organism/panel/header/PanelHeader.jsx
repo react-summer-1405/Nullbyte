@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import useProfile from "../../../../core/hooks/useProfile";
 
 const PanelHeader = ({ userName, userEmail }) => {
   const themeButtonRef = useRef(null);
@@ -6,7 +7,8 @@ const PanelHeader = ({ userName, userEmail }) => {
   const [isDark, setIsDark] = useState(() =>
     document.documentElement.classList.contains("dark"),
   );
-
+  const { data: profileData } = useProfile();
+  
   const toggleTheme = () => {
     const root = document.documentElement;
 
@@ -38,9 +40,13 @@ const PanelHeader = ({ userName, userEmail }) => {
     });
   };
   return (
-    <div className=" w-267.5 flex justify-between items-center p-3 bg-header-background drop-shadow-2xl rounded-2xl h-20  ">
+    <div className=" w-full flex justify-between items-center p-3 bg-header-background drop-shadow-2xl rounded-2xl h-20  ">
       <div className="flex gap-3">
-        <img className="w-16 h-16 rounded-full bg-red-600" />
+        <img
+            src={profileData?.currentPictureAddress ||"/images/Profile(1).png"}
+            alt="پروفایل کاربر"
+            className="h-14 w-14 rounded-full object-cover max-[800px]:h-9 max-[800px]:w-9"
+         />
         <div className="flex flex-col gap-2">
           <h2 className="font-bold text-text-form text-[20px] ">{userName}</h2>
           <p className="font-bold text-[16px] text-text-describe ">

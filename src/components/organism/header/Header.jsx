@@ -226,7 +226,7 @@ const Header = () => {
                   <img
                     src={
                       profileData?.currentPictureAddress ||
-                      "/images/Profile(2).png"
+                      "/images/Profile(1).png"
                     }
                     alt="پروفایل کاربر"
                     className="h-12 w-12 rounded-full object-cover max-[800px]:h-9 max-[800px]:w-9"
