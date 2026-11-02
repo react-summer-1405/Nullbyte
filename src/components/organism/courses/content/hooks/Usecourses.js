@@ -5,6 +5,9 @@ import {
   getCourseType,
   getTeachers,
   getUserCourse,
+  getUserCourseReserved,
+  getUserFavoriteCourse,
+  getUserFavoriteNews,
 } from "../../../../../core/service/Get";
 
 export const useCourses = (params) => {
@@ -47,5 +50,24 @@ export const useUserCourse = (params) => {
   return useQuery({
     queryKey: ["userCourse", params],
     queryFn: () => getUserCourse(params),
+  });
+};
+
+export const useUserCourseReserved = () => {
+  return useQuery({
+    queryKey: ["courseReserved"],
+    queryFn: getUserCourseReserved,
+  });
+};
+export const useUserFavoriteCourses = () => {
+  return useQuery({
+    queryKey: ["favoriteCourses"],
+    queryFn: getUserFavoriteCourse,
+  });
+};
+export const useUserFavoriteNews = () => {
+  return useQuery({
+    queryKey: ["favoriteNews"],
+    queryFn: getUserFavoriteNews,
   });
 };

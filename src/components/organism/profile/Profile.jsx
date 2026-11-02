@@ -101,6 +101,7 @@ export default function Profile() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+  };
 
     const userData = {
       id: data?.id,
@@ -267,6 +268,20 @@ export default function Profile() {
               </div>
             </div>
           )}
+        </h3>
+
+        {activeTab === "اطلاعات شخصی" && (
+          <div className="grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2">
+            <div>
+              <label className={labelClass}>نام</label>
+              <input
+                name="fName"
+                value={formData.fName}
+                onChange={handleChange}
+                placeholder="نام خود را وارد کنید"
+                className={inputClass}
+              />
+            </div>
 
           <form
             onSubmit={handleSubmit}
@@ -417,23 +432,39 @@ export default function Profile() {
                   تصویر موردنظر خود را انتخاب کنید
                 </p>
 
-                {uploadProfileImage.isPending && (
-                  <p className="mb-4 text-sm text-form-text-caption">
-                    در حال آپلود تصویر...
-                  </p>
-                )}
+            <div>
+              <label className={labelClass}>شماره همراه</label>
+              <input
+                name="phoneNumber"
+                value={formData.phoneNumber}
+                onChange={handleChange}
+                placeholder="شماره همراه خود را وارد کنید"
+                className={inputClass}
+              />
+            </div>
 
-                {uploadProfileImage.isError && (
-                  <p className="mb-4 text-sm text-red-500">
-                    آپلود تصویر با خطا مواجه شد.
-                  </p>
-                )}
+            <div>
+              <label className={labelClass}>کد ملی</label>
+              <input
+                name="nationalCode"
+                value={formData.nationalCode}
+                onChange={handleChange}
+                placeholder="کد ملی خود را وارد کنید"
+                className={inputClass}
+              />
+            </div>
 
-                {uploadProfileImage.isSuccess && (
-                  <p className="mb-4 text-sm text-green-600">
-                    تصویر با موفقیت آپلود شد.
-                  </p>
-                )}
+            <div>
+              <label className={labelClass}>ایمیل</label>
+              <input
+                type="email"
+                name="gmail"
+                value={formData.gmail}
+                onChange={handleChange}
+                placeholder="ایمیل خود را وارد کنید"
+                className={inputClass}
+              />
+            </div>
 
                 <div
                   dir="ltr"
@@ -450,6 +481,7 @@ export default function Profile() {
                       اضافه کردن عکس
                     </span>
 
+                  <label className="flex items-center gap-2 text-sm text-text">
                     <input
                       type="file"
                       accept="image/*"
@@ -464,6 +496,7 @@ export default function Profile() {
                         event.target.value = "";
                       }}
                     />
+                    زن
                   </label>
 
                   {(data?.userPicture?.length
@@ -537,18 +570,16 @@ export default function Profile() {
                   </p>
                 )}
 
-                {selectProfileImage.isError && (
-                  <p className="mt-4 text-sm text-red-500">
-                    انتخاب تصویر با خطا مواجه شد.
-                  </p>
-                )}
+            {uploadProfileImage.isPending && (
+              <p className="mb-4 text-sm text-form-text-caption">
+                در حال آپلود تصویر...
+              </p>
+            )}
 
-                {selectProfileImage.isSuccess && (
-                  <p className="mt-4 text-sm text-green-600">
-                    تصویر پروفایل با موفقیت تغییر کرد.
-                  </p>
-                )}
-              </div>
+            {uploadProfileImage.isError && (
+              <p className="mb-4 text-sm text-red-500">
+                آپلود تصویر با خطا مواجه شد.
+              </p>
             )}
 
             {activeTab === "آدرس سکونت" && (
@@ -565,8 +596,77 @@ export default function Profile() {
                   rows="3"
                   className={inputClass}
                 />
-              </div>
-            )}
+              </label>
+
+              {showSkeleton ? (
+                <>
+                  <div className="h-36 w-36 shrink-0 rounded-xl bg-[#E4E4E4] animate-pulse" />
+                  <div className="h-36 w-36 shrink-0 rounded-xl bg-[#E4E4E4] animate-pulse" />
+                  <div className="h-36 w-36 shrink-0 rounded-xl bg-[#E4E4E4] animate-pulse" />
+                </>
+              ) : (
+                (data?.userPicture?.length
+                  ? data.userPicture
+                  : data?.userImage || []
+                ).map((image) => {
+                  const imageId = image.id || image.imageId || image.ImageId;
+
+                  const imageAddress =
+                    image.puctureAddress ||
+                    image.pictureAddress ||
+                    image.imageAddress ||
+                    image.url ||
+                    image.currentPictureAddress;
+
+                  const isSelected =
+                    imageAddress === profileData.currentPictureAddress;
+
+                  return (
+                    <div
+                      key={imageId}
+                      className={`relative h-36 w-36 shrink-0 overflow-hidden rounded-xl border-2 bg-default-light transition ${
+                        isSelected
+                          ? "border-primary-default"
+                          : "border-gray-300"
+                      }`}
+                    >
+                      <img
+                        src={imageAddress}
+                        alt="تصویر پروفایل"
+                        className="h-full w-full object-cover"
+                      />
+
+                      <div className="absolute bottom-1 left-1 flex items-center gap-1 bg-white rounded-full">
+                        <button
+                          type="button"
+                          onClick={() => selectProfileImage.mutate(imageId)}
+                          disabled={
+                            !imageId ||
+                            selectProfileImage.isPending ||
+                            isSelected
+                          }
+                          title="انتخاب تصویر"
+                          className={`flex h-5 w-5 items-center justify-center rounded-full text-xs transition bg-cover ${
+                            isSelected
+                              ? "bg-[url('/images/Frame238.png')]"
+                              : "bg-[url('/images/Frame238(1).png')]"
+                          } disabled:cursor-default`}
+                        ></button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            console.log("Image ID:", imageId);
+                            deleteProfileImage.mutate(imageId);
+                          }}
+                          className="h-5 w-5 shrink-0 bg-[url('/images/Frame239.png')] bg-cover bg-center disabled:cursor-not-allowed"
+                        ></button>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
 
             {activeTab === "لینک‌ها" && (
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -596,17 +696,50 @@ export default function Profile() {
               </div>
             )}
 
-            {updateProfile.isSuccess && (
-              <p className="mt-5 text-sm text-green-600">
-                اطلاعات با موفقیت ثبت شد.
+            {selectProfileImage.isError && (
+              <p className="mt-4 text-sm text-red-500">
+                انتخاب تصویر با خطا مواجه شد.
               </p>
             )}
 
-            {updateProfile.isError && (
-              <p className="mt-5 text-sm text-red-500">
-                ثبت اطلاعات با خطا مواجه شد.
+            {selectProfileImage.isSuccess && (
+              <p className="mt-4 text-sm text-green-600">
+                تصویر پروفایل با موفقیت تغییر کرد.
               </p>
             )}
+          </div>
+        )}
+
+        {activeTab === "آدرس سکونت" && (
+          <div>
+            <label className={labelClass}>آدرس محل سکونت</label>
+
+            <textarea
+              name="homeAdderess"
+              value={formData.homeAdderess}
+              onChange={handleChange}
+              placeholder="آدرس خود را وارد کنید"
+              rows="3"
+              className={inputClass}
+              disabled={showSkeleton}
+            />
+          </div>
+        )}
+
+        {activeTab === "لینک‌ها" && (
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div>
+              <label className={labelClass}>لینک لینکدین</label>
+
+              <input
+                name="linkdinProfile"
+                value={formData.linkdinProfile}
+                onChange={handleChange}
+                placeholder="لینک لینکدین"
+                disabled={showSkeleton}
+                className={inputClass}
+              />
+            </div>
 
             <button
               type="submit"

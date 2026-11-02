@@ -1,4 +1,4 @@
-const Logo = ({ url, them, className }) => {
+const Logo = ({ url, them, className, onClick }) => {
   const LogoUrl = {
     formLogo: "../../../public/formLogo.png",
     headerLogo: "../../../public/headerLogo.png",
@@ -11,6 +11,7 @@ const Logo = ({ url, them, className }) => {
   };
   return (
     <img
+      onClick={onClick}
       src={`${LogoUrl[url]}`}
       className={`${LogoThem[them]} ${className}`}
     ></img>

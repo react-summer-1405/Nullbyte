@@ -41,24 +41,21 @@ export const setPassword = async (values) => {
   return response;
 };
 
-
-
 export const addCourseCommentLike = async (commentId) => {
-  const response = await apiClient.post(
-    "/Course/AddCourseCommentLike",
-    null,{params: { CourseCommandId: commentId },}
-  );
+  const response = await apiClient.post("/Course/AddCourseCommentLike", null, {
+    params: { CourseCommandId: commentId },
+  });
   return response.data;
 };
-
 
 export const addCourseCommentDissLike = async (commentId) => {
-  const response = await apiClient.post("/Course/AddCourseCommentDissLike",
-    null,{params: { CourseCommandId: commentId },}
+  const response = await apiClient.post(
+    "/Course/AddCourseCommentDissLike",
+    null,
+    { params: { CourseCommandId: commentId } },
   );
   return response.data;
 };
-
 
 export const addCourseLike = async (courseId) => {
   const response = await apiClient.post("/Course/AddCourseLike", null, {
@@ -67,7 +64,6 @@ export const addCourseLike = async (courseId) => {
   return response.data;
 };
 
-
 export const addCourseDissLike = async (courseId) => {
   const response = await apiClient.post("/Course/AddCourseDissLike", null, {
     params: { CourseId: courseId },
@@ -75,13 +71,11 @@ export const addCourseDissLike = async (courseId) => {
   return response.data;
 };
 
-
-
 export const addReplyCourseComment = async (
   commentId,
   courseId,
   title,
-  describe
+  describe,
 ) => {
   const formData = new FormData();
 
@@ -92,103 +86,75 @@ export const addReplyCourseComment = async (
 
   const response = await apiClient.post(
     "/Course/AddReplyCourseComment",
-    formData
+    formData,
   );
 
   return response.data;
 };
 
-
-
-
-export const addCommentCourse = async (
-  courseId,
-  title,
-  describe
-) => {
+export const addCommentCourse = async (courseId, title, describe) => {
   const formData = new FormData();
 
   formData.append("CourseId", courseId);
   formData.append("Title", title);
   formData.append("Describe", describe);
 
-  const response = await apiClient.post(
-    "/Course/AddCommentCourse",
-    formData
-  );
+  const response = await apiClient.post("/Course/AddCommentCourse", formData);
 
   return response.data;
 };
-
-
-
-
 
 export const addNewsLike = async (newsId) => {
   const response = await apiClient.post(`/News/NewsLike/${newsId}`);
   return response.data;
 };
 
-
-
 export const addNewsDissLike = async (newsId) => {
   const response = await apiClient.post(`/News/NewsDissLike/${newsId}`);
   return response.data;
 };
 
-
-
 export const addNewsCommentLike = async (commentId, likeType) => {
-  const response = await apiClient.post(`/News/CommentLike/${commentId}`,
-    null,{params: { LikeType: likeType },}
+  const response = await apiClient.post(
+    `/News/CommentLike/${commentId}`,
+    null,
+    { params: { LikeType: likeType } },
   );
   return response.data;
 };
-
-
-
 
 export const addReplyNewsComment = async (
   newsId,
   title,
   describe,
-  parentId
+  parentId,
 ) => {
-  const response = await apiClient.post(
-    "/News/CreateNewsReplyComment",
-    {
-      newsId,
-      title,
-      describe,
-      parentId,
-    }
-  );
+  const response = await apiClient.post("/News/CreateNewsReplyComment", {
+    newsId,
+    title,
+    describe,
+    parentId,
+  });
 
   return response.data;
 };
 
-
-
-export const addNewsComment = async (
-  newsId,
-  title,
-  describe
-) => {
-  const response = await apiClient.post(
-    "/News/CreateNewsComment",
-    {
-      newsId,
-      title,
-      describe,
-    }
-  );
+export const addNewsComment = async (newsId, title, describe) => {
+  const response = await apiClient.post("/News/CreateNewsComment", {
+    newsId,
+    title,
+    describe,
+  });
 
   return response.data;
 };
-
-
 
 export const createUser = async (values) => {
   const response = await apiClient.post("/User/CreateUser", values);
   return response.data;
+};
+
+export const addCourseToReserved = async (values) => {
+  const response = await apiClient.post("/CourseReserve/ReserveAdd", values);
+  return response;
 };
