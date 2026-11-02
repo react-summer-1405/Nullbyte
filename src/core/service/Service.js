@@ -1,7 +1,6 @@
 import axios from "axios";
 
-// const baseUrl = "https://fe-api.hexorix.net/";
-const baseUrl = "http://87.107.2.216:3001/";
+const baseUrl = "https://fe-api.hexorix.net/";
 const apiClient = axios.create({
   baseURL: baseUrl,
 });

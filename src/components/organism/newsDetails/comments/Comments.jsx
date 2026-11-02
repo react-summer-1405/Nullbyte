@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
@@ -40,7 +39,9 @@ export default function Comments() {
     data: comments = emptyComments,
     isLoading,
     isError,
+    isFetching,
   } = useNewsComments(newsId);
+  const showSkeleton = isLoading || isFetching;
 
   const {
     data: replies = [],
@@ -48,14 +49,10 @@ export default function Comments() {
     isError: isRepliesError,
   } = useNewsReplies(newsId);
 
-  const mainComments = comments.filter(
-    (comment) => !comment.parentId
-  );
+  const mainComments = comments.filter((comment) => !comment.parentId);
 
   const getCommentReplies = (commentId) => {
-    return replies.filter(
-      (reply) => reply.parentId === commentId
-    );
+    return replies.filter((reply) => reply.parentId === commentId);
   };
 
   useEffect(() => {
@@ -102,7 +99,7 @@ export default function Comments() {
       const result = await addNewsComment(
         newsId,
         commentTitle.trim(),
-        commentText.trim()
+        commentText.trim(),
       );
 
       console.log("پاسخ ثبت کامنت:", result);
@@ -141,9 +138,7 @@ export default function Comments() {
       }));
 
       setMessage(
-        isLiked
-          ? "لایک کامنت برداشته شد.✅"
-          : "لایک کامنت با موفقیت ثبت شد.✅"
+        isLiked ? "لایک کامنت برداشته شد.✅" : "لایک کامنت با موفقیت ثبت شد.✅",
       );
 
       await queryClient.invalidateQueries({
@@ -174,7 +169,7 @@ export default function Comments() {
       setMessage(
         isDisliked
           ? "دیسلایک کامنت برداشته شد.✅"
-          : "دیسلایک کامنت با موفقیت ثبت شد.✅"
+          : "دیسلایک کامنت با موفقیت ثبت شد.✅",
       );
 
       await queryClient.invalidateQueries({
@@ -187,9 +182,7 @@ export default function Comments() {
   };
 
   const handleReplyClick = (commentId) => {
-    setReplyingTo(
-      replyingTo === commentId ? null : commentId
-    );
+    setReplyingTo(replyingTo === commentId ? null : commentId);
 
     setReplyText("");
   };
@@ -205,12 +198,7 @@ export default function Comments() {
     try {
       setIsSendingReply(true);
 
-      await addReplyNewsComment(
-        newsId,
-        "",
-        replyText.trim(),
-        comment.id
-      );
+      await addReplyNewsComment(newsId, "", replyText.trim(), comment.id);
 
       setReplyText("");
       setReplyingTo(null);
@@ -228,17 +216,12 @@ export default function Comments() {
     }
   };
 
-  if (isLoading) {
-    return <p>در حال دریافت نظرات...</p>;
-  }
-
-  if (isError) {
+  if (!showSkeleton && isError) {
     return <p>دریافت نظرات با خطا مواجه شد.</p>;
   }
 
   return (
     <section dir="rtl" className="relative max-w-[600px] pb-10">
-
       {message && (
         <p
           role="status"
@@ -250,11 +233,19 @@ export default function Comments() {
 
       <div className="flex w-full justify-between">
         <h2 className="mb-6 text-[22px] font-bold text-text min-[640px]:text-[24px] min-[1024px]:text-[32px]">
-          نظرات
+          {showSkeleton ? (
+            <span className="block h-8 w-28 rounded-md bg-[#E4E4E4] animate-pulse" />
+          ) : (
+            "نظرات"
+          )}
         </h2>
 
         <Button
-          onClick={() => setShowCommentForm(!showCommentForm)}
+          onClick={() => {
+            if (!showSkeleton) {
+              setShowCommentForm(!showCommentForm);
+            }
+          }}
           theme="light_default_primary"
           className="!mx-0 !mb-0 !mt-0 h-[45px] rounded-2xl px-5 text-base font-semibold hover:bg-primary-hover"
         >
@@ -263,20 +254,23 @@ export default function Comments() {
             src="/CourseDetail/comment add-02.png"
             alt=""
           />
-          ارسال دیدگاه جدید
+
+          {showSkeleton ? (
+            <span className="h-4 w-28 rounded-md bg-[#E4E4E4] animate-pulse" />
+          ) : (
+            "ارسال دیدگاه جدید"
+          )}
         </Button>
       </div>
 
-      {showCommentForm && (
+      {!showSkeleton && showCommentForm && (
         <form
           onSubmit={handleSubmitComment}
           className="mb-5 flex flex-col gap-3 rounded-2xl bg-form-background p-5 shadow-card"
         >
           <input
             value={commentTitle}
-            onChange={(event) =>
-              setCommentTitle(event.target.value)
-            }
+            onChange={(event) => setCommentTitle(event.target.value)}
             placeholder="عنوان دیدگاه"
             className="w-full rounded-xl bg-comment-reply-background p-3 text-sm text-text outline-none"
           />
@@ -286,8 +280,7 @@ export default function Comments() {
             onChange={(event) => {
               setCommentText(event.target.value);
               event.target.style.height = "auto";
-              event.target.style.height =
-                event.target.scrollHeight + "px";
+              event.target.style.height = event.target.scrollHeight + "px";
             }}
             placeholder="متن دیدگاه خود را بنویسید..."
             rows={2}
@@ -312,17 +305,56 @@ export default function Comments() {
               disabled={isSendingComment}
               className="rounded-xl bg-primary-default px-4 py-2 text-sm text-white disabled:opacity-50"
             >
-              {isSendingComment
-                ? "در حال ارسال..."
-                : "ثبت دیدگاه"}
+              {isSendingComment ? "در حال ارسال..." : "ثبت دیدگاه"}
             </button>
           </div>
         </form>
       )}
 
       <div className="flex flex-col gap-5 rounded-[28px]">
+        {showSkeleton ? (
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-5 rounded-[28px] bg-form-background p-5 shadow-card">
+              <div className="flex items-center gap-3">
+                <div className="h-14 w-14 shrink-0 rounded-full bg-[#E4E4E4] animate-pulse" />
+                <div className="flex flex-col gap-3">
+                  <span className="h-5 w-36 rounded-md bg-[#E4E4E4] animate-pulse" />
+                  <span className="h-4 w-24 rounded-md bg-[#E4E4E4] animate-pulse" />
+                </div>
+              </div>
 
-        {mainComments.length === 0 ? (
+              <span className="h-5 w-40 rounded-md bg-[#E4E4E4] animate-pulse" />
+              <span className="h-4 w-full rounded-md bg-[#E4E4E4] animate-pulse" />
+              <span className="h-4 w-[85%] rounded-md bg-[#E4E4E4] animate-pulse" />
+
+              <div className="flex gap-8">
+                <span className="h-5 w-12 rounded-md bg-[#E4E4E4] animate-pulse" />
+                <span className="h-5 w-12 rounded-md bg-[#E4E4E4] animate-pulse" />
+                <span className="h-5 w-16 rounded-md bg-[#E4E4E4] animate-pulse" />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-5 rounded-[28px] bg-form-background p-5 shadow-card">
+              <div className="flex items-center gap-3">
+                <div className="h-14 w-14 shrink-0 rounded-full bg-[#E4E4E4] animate-pulse" />
+                <div className="flex flex-col gap-3">
+                  <span className="h-5 w-32 rounded-md bg-[#E4E4E4] animate-pulse" />
+                  <span className="h-4 w-20 rounded-md bg-[#E4E4E4] animate-pulse" />
+                </div>
+              </div>
+
+              <span className="h-5 w-44 rounded-md bg-[#E4E4E4] animate-pulse" />
+              <span className="h-4 w-full rounded-md bg-[#E4E4E4] animate-pulse" />
+              <span className="h-4 w-[70%] rounded-md bg-[#E4E4E4] animate-pulse" />
+
+              <div className="flex gap-8">
+                <span className="h-5 w-12 rounded-md bg-[#E4E4E4] animate-pulse" />
+                <span className="h-5 w-12 rounded-md bg-[#E4E4E4] animate-pulse" />
+                <span className="h-5 w-16 rounded-md bg-[#E4E4E4] animate-pulse" />
+              </div>
+            </div>
+          </div>
+        ) : mainComments.length === 0 ? (
           <p className="py-4 text-center text-form-text-caption">
             هنوز نظری ثبت نشده است.
           </p>
@@ -330,21 +362,15 @@ export default function Comments() {
           mainComments
             .slice(0, showAll ? mainComments.length : 2)
             .map((comment) => {
-              const isLiked =
-                likedComments[comment.id] ?? false;
-
-              const isDisliked =
-                dislikedComments[comment.id] ?? false;
-
-              const commentReplies =
-                getCommentReplies(comment.id);
+              const isLiked = likedComments[comment.id] ?? false;
+              const isDisliked = dislikedComments[comment.id] ?? false;
+              const commentReplies = getCommentReplies(comment.id);
 
               return (
                 <div
                   key={comment.id}
                   className="flex flex-col gap-5 rounded-[28px] bg-form-background p-5 shadow-card"
                 >
-
                   <CommentDetailCard
                     comment={{
                       id: comment.id,
@@ -361,7 +387,6 @@ export default function Comments() {
 
                   <div className="flex items-center gap-10">
                     <div className="flex gap-5">
-
                       <button
                         type="button"
                         onClick={() => handleLike(comment)}
@@ -421,7 +446,6 @@ export default function Comments() {
                           {comment.dissLikeCount ?? 0}
                         </span>
                       </button>
-
                     </div>
 
                     <button
@@ -434,29 +458,23 @@ export default function Comments() {
                         alt="پاسخ"
                         className="h-5 w-5 dark:hidden"
                       />
-
                       <img
                         src="/CourseDetail/reply-dark.png"
                         alt="پاسخ"
                         className="hidden h-5 w-5 dark:block"
                       />
-
                       پاسخ
                     </button>
                   </div>
 
                   {replyingTo === comment.id && (
                     <form
-                      onSubmit={(event) =>
-                        handleSubmitReply(event, comment)
-                      }
+                      onSubmit={(event) => handleSubmitReply(event, comment)}
                       className="flex flex-col gap-3"
                     >
                       <textarea
                         value={replyText}
-                        onChange={(event) =>
-                          setReplyText(event.target.value)
-                        }
+                        onChange={(event) => setReplyText(event.target.value)}
                         placeholder="پاسخ خود را بنویسید..."
                         rows={3}
                         className="w-full resize-none rounded-2xl border border-light-gray bg-form-background p-4 text-sm text-text outline-none focus:border-primary-default"
@@ -468,9 +486,7 @@ export default function Comments() {
                           disabled={isSendingReply}
                           className="rounded-xl bg-primary-default px-5 py-2 text-white disabled:opacity-50"
                         >
-                          {isSendingReply
-                            ? "در حال ارسال..."
-                            : "ارسال پاسخ"}
+                          {isSendingReply ? "در حال ارسال..." : "ارسال پاسخ"}
                         </button>
 
                         <button
@@ -505,8 +521,7 @@ export default function Comments() {
                           <CommentDetailCard
                             comment={{
                               id: reply.id,
-                              fullName:
-                                reply.userFullName || "کاربر",
+                              fullName: reply.userFullName || "کاربر",
                               username: `کاربر ${reply.userId}`,
                               message: reply.describe,
                               title: reply.title,
@@ -520,15 +535,13 @@ export default function Comments() {
                       ))}
                     </div>
                   )}
-
                 </div>
               );
             })
         )}
-
       </div>
 
-      {mainComments.length > 2 && (
+      {!showSkeleton && mainComments.length > 2 && (
         <div dir="ltr" className="w-full pt-10">
           <Button
             onClick={() => setShowAll(!showAll)}
@@ -539,7 +552,6 @@ export default function Comments() {
           </Button>
         </div>
       )}
-
     </section>
   );
 }

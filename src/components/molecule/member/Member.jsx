@@ -1,8 +1,12 @@
-const Member = ({ capacity }) => {
+const Member = ({ capacity, showSkeleton = false }) => {
   return (
     <div className="w-15.25 flex  h-8 rounded-xl drop-shadow-xl justify-center text-primary-default bg-header-background items-center flex-row-reverse gap-1.75 ">
       {" "}
-      {capacity}
+      {showSkeleton ? (
+        <span className="block w-5 h-3 rounded-sm bg-[#E4E4E4] animate-pulse" />
+      ) : (
+        capacity
+      )}
       <svg
         width="22"
         height="19"

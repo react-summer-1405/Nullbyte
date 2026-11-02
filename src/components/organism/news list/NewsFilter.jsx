@@ -31,8 +31,6 @@ export default function NewsFilter({
   return (
     <div className="w-full rounded-2xl bg-background-carts p-5 text-text shadow-2xl">
 
-      
-      {/* Search */}
       {showSearch && (
       <div className="flex items-center gap-3 rounded-xl bg-input-background px-3 py-2">
         <Filter className={`h-5 w-5 shrink-0 ${
@@ -54,7 +52,6 @@ export default function NewsFilter({
       </div>
       )}
 
-      {/* Categories */}
       <div className="mt-7">
         <button
           type="button"

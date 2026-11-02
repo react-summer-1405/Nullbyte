@@ -1,33 +1,80 @@
 import img from "../../../../../../public/images/BG.png";
-const TeacherBioCard = ({ teacherName, courseCounts }) => {
+const TeacherBioCard = ({ teacherName, courseCounts, showSkeleton }) => {
   return (
     <div className="w-92 drop-shadow-2xl rounded-2xl flex flex-col gap-4.5 p-6 h-117 bg-header-background ">
       <div className="flex flex-col items-center gap-4">
-        <img className=" w-37.5 h-37.5 " src={img} />
-        <h2 className="font-bold text-text-form text-[16px] ">{teacherName}</h2>
+        {showSkeleton ? (
+          <div className="w-37.5 h-37.5 rounded-full bg-[#E4E4E4] animate-pulse" />
+        ) : (
+          <img className="w-37.5 h-37.5" src={img} alt="تصویر استاد" />
+        )}
+
+        {showSkeleton ? (
+          <span className="h-5 w-32 rounded-md bg-[#E4E4E4] animate-pulse" />
+        ) : (
+          <h2 className="font-bold text-text-form text-[16px]">
+            {teacherName}
+          </h2>
+        )}
       </div>
 
       <div className="flex gap-2 flex-col items-center">
         <div className=" w-80 border-b border-[#CCCCCC] flex justify-between items-center  h-11 ">
-          <p className="text-[16px] font-bold text-text-form ">تعدا دوره ها</p>
-          <p className="text-text-describe font-bold text-[16px] ">
-            {courseCounts}
-          </p>
+          {showSkeleton ? (
+            <span className="h-4 w-24 rounded-md bg-[#E4E4E4] animate-pulse" />
+          ) : (
+            <p className="text-[16px] font-bold text-text-form ">
+              تعدا دوره ها
+            </p>
+          )}
+
+          {showSkeleton ? (
+            <span className="h-4 w-12 rounded-md bg-[#E4E4E4] animate-pulse" />
+          ) : (
+            <p className="text-text-describe font-bold text-[16px] ">
+              {courseCounts}
+            </p>
+          )}
         </div>
+
         <div className=" w-80 border-b border-[#CCCCCC] flex justify-between items-center  h-11">
-          <p className="text-[16px] font-bold text-text-form ">تجربه</p>
-          <p className="text-text-describe font-bold text-[16px] ">۱۵+سال</p>
+          {showSkeleton ? (
+            <span className="h-4 w-24 rounded-md bg-[#E4E4E4] animate-pulse" />
+          ) : (
+            <p className="text-[16px] font-bold text-text-form ">تجربه</p>
+          )}
+
+          {showSkeleton ? (
+            <span className="h-4 w-12 rounded-md bg-[#E4E4E4] animate-pulse" />
+          ) : (
+            <p className="text-text-describe font-bold text-[16px] ">۱۵+سال</p>
+          )}
         </div>
+
         <div className=" w-80 border-b border-[#CCCCCC] flex justify-between items-center  h-11">
-          <p className="text-[16px] font-bold text-text-form ">
-            زبان مورد علاقه
-          </p>
-          <p className="text-text-describe font-bold text-[16px] ">22</p>
+          {showSkeleton ? (
+            <span className="h-4 w-24 rounded-md bg-[#E4E4E4] animate-pulse" />
+          ) : (
+            <p className="text-[16px] font-bold text-text-form ">
+              زبان مورد علاقه
+            </p>
+          )}
+
+          {showSkeleton ? (
+            <span className="h-4 w-12 rounded-md bg-[#E4E4E4] animate-pulse" />
+          ) : (
+            <p className="text-text-describe font-bold text-[16px] ">22</p>
+          )}
         </div>
+
         <div className=" w-80 border-b border-[#CCCCCC] flex justify-between items-center  h-11">
-          <p className="text-[16px] font-bold text-text-form ">
-            شبکه های اجتماعی
-          </p>
+          {showSkeleton ? (
+            <span className="h-4 w-28 rounded-md bg-[#E4E4E4] animate-pulse" />
+          ) : (
+            <p className="text-[16px] font-bold text-text-form ">
+              شبکه های اجتماعی
+            </p>
+          )}
           <div className=" flex justify-center items-center gap-3 ">
             <div>
               <svg
