@@ -4,6 +4,20 @@ import useUpdateProfile from "../../../core/hooks/useUpdateProfile";
 import useUploadProfileImage from "../../../core/hooks/useUploadProfileImage";
 import useSelectProfileImage from "../../../core/hooks/useSelectProfileImage";
 import useDeleteProfileImage from "../../../core/hooks/useDeleteProfileImage";
+import DatePickerModule from "react-multi-date-picker";
+import DateObject from "react-date-object";
+import persian from "react-date-object/calendars/persian";
+import gregorian from "react-date-object/calendars/gregorian";
+import persian_fa from "react-date-object/locales/persian_fa";
+
+const DatePicker = DatePickerModule.default;
+
+const convertPersianNumbers = (value) => {
+  return value
+    .replace(/[۰-۹]/g, (number) => "۰۱۲۳۴۵۶۷۸۹".indexOf(number))
+    .replace(/[٠-٩]/g, (number) => "٠١٢٣٤٥٦٧٨٩".indexOf(number));
+};
+
 export default function Profile() {
   const [activeTab, setActiveTab] = useState("اطلاعات شخصی");
 
@@ -12,6 +26,7 @@ export default function Profile() {
   const uploadProfileImage = useUploadProfileImage();
   const selectProfileImage = useSelectProfileImage();
   const deleteProfileImage = useDeleteProfileImage();
+
   const [formData, setFormData] = useState({
     fName: "",
     lName: "",
@@ -54,7 +69,9 @@ export default function Profile() {
             : data.gender === false
               ? "false"
               : "",
-        birthDay: data.birthDay ? data.birthDay.slice(0, 10) : "",
+        birthDay: data.birthDay
+          ? convertPersianNumbers(data.birthDay.slice(0, 10))
+          : "",
         userAbout: data.userAbout || "",
         homeAdderess: data.homeAdderess || "",
         linkdinProfile: data.linkdinProfile || "",
@@ -93,9 +110,11 @@ export default function Profile() {
           ? null
           : formData.gender === "true",
       birthDay: formData.birthDay
-        ? new Date(formData.birthDay).toISOString()
+        ? `${convertPersianNumbers(formData.birthDay)}T00:00:00`
         : null,
     };
+
+    console.log("اطلاعات ارسالی:", userData);
 
     updateProfile.mutate(userData);
   };
@@ -115,10 +134,18 @@ export default function Profile() {
 
   const labelClass = "mb-2 block text-sm text-text";
 
+  const birthDayValue = formData.birthDay
+    ? new DateObject({
+        date: convertPersianNumbers(formData.birthDay),
+        calendar: gregorian,
+      })
+        .convert(persian)
+        .format("YYYY/MM/DD")
+    : "";
+
   return (
     <section className="w-full px-4 py-6">
       <div className="mx-auto w-full max-w-[1300px]">
-
         <div className="relative mb-6">
           <div className="h-[200px] w-full rounded-[20px] bg-primary-default" />
 
@@ -130,7 +157,6 @@ export default function Profile() {
             />
           </div>
         </div>
-
 
         <div className="mt-[52px] flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col items-start">
@@ -148,7 +174,7 @@ export default function Profile() {
             <div className="mt-4 flex flex-wrap items-center gap-5 text-[16px] text-form-text-caption">
               <div className="flex gap-2">
                 <img
-                  src="/public/images/smart-phone-01-stroke-rounded 2 (1).png"
+                  src="/images/smart-phone-01-stroke-rounded 2 (1).png"
                   className="h-[20px] w-[20px]"
                   alt=""
                 />
@@ -157,7 +183,7 @@ export default function Profile() {
 
               <div className="flex gap-2">
                 <img
-                  src="/public/images/mail-02-stroke-rounded 1 (1).png"
+                  src="/images/mail-02-stroke-rounded 1 (1).png"
                   className="h-[20px] w-[20px]"
                   alt=""
                 />
@@ -166,7 +192,7 @@ export default function Profile() {
             </div>
           </div>
 
-          <div dir="rtl" className="ml-5 w-[200px] max-w-[330px] p-5 ">
+          <div dir="rtl" className="ml-5 w-[200px] max-w-[330px] p-5">
             <h3 className="mb-3 text-sm text-form-text-caption">
               درباره من
             </h3>
@@ -177,7 +203,6 @@ export default function Profile() {
           </div>
         </div>
 
-
         <div
           dir="rtl"
           className="mt-8 flex flex-wrap items-center gap-2 rounded-[20px] bg-neutral-disabled-bg p-3 shadow-card"
@@ -187,62 +212,61 @@ export default function Profile() {
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-300 ${activeTab === tab
+              className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-300 ${
+                activeTab === tab
                   ? "bg-primary-default text-white"
                   : "text-form-text-caption hover:bg-light-gray"
-                }`}
+              }`}
             >
               {tab}
             </button>
           ))}
         </div>
 
-
         <div
           dir="ltr"
           className="mt-6 flex flex-col items-center justify-end gap-5 p-5 md:flex-row md:items-start"
         >
-
           {activeTab === "اطلاعات شخصی" && (
+            <div className="order-1 flex h-[200px] w-[200px] flex-col items-center justify-center rounded-[20px] bg-default-light shadow-card md:order-none">
+              <h3 className="mb-4 text-sm font-bold text-text">
+                پروفایل تکمیل شده
+              </h3>
 
-          <div className="order-1 flex h-[200px] w-[200px] flex-col items-center justify-center rounded-[20px] bg-default-light shadow-card md:order-none">
-            <h3 className="mb-4 text-sm font-bold text-text">
-              پروفایل تکمیل شده
-            </h3>
+              <div className="relative flex h-[90px] w-[90px] items-center justify-center">
+                <svg
+                  className="absolute h-full w-full -rotate-90"
+                  viewBox="0 0 100 100"
+                >
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="42"
+                    fill="none"
+                    stroke="#e5e7eb"
+                    strokeWidth="7"
+                  />
 
-            <div className="relative flex h-[90px] w-[90px] items-center justify-center">
-              <svg
-                className="absolute h-full w-full -rotate-90"
-                viewBox="0 0 100 100"
-              >
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="42"
-                  fill="none"
-                  stroke="#e5e7eb"
-                  strokeWidth="7"
-                />
-
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="42"
-                  fill="none"
-                  className="stroke-primary-default"
-                  strokeWidth="7"
-                  strokeLinecap="round"
-                  strokeDasharray={`${(data?.profileCompletionPercentage ?? 0) * 2.639
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="42"
+                    fill="none"
+                    className="stroke-primary-default"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                    strokeDasharray={`${
+                      (data?.profileCompletionPercentage ?? 0) * 2.639
                     } 264`}
-                />
-              </svg>
+                  />
+                </svg>
 
-              <span className="text-xl font-bold text-primary-default">
-                {data?.profileCompletionPercentage ?? 0}%
-              </span>
+                <span className="text-xl font-bold text-primary-default">
+                  {data?.profileCompletionPercentage ?? 0}%
+                </span>
+              </div>
             </div>
-          </div>
-            )}
+          )}
 
           <form
             onSubmit={handleSubmit}
@@ -252,7 +276,6 @@ export default function Profile() {
             <h3 className="mb-6 text-lg font-bold text-text">
               {activeTab}
             </h3>
-
 
             {activeTab === "اطلاعات شخصی" && (
               <div className="grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2">
@@ -326,12 +349,24 @@ export default function Profile() {
 
                 <div>
                   <label className={labelClass}>تاریخ تولد</label>
-                  <input
-                    type="date"
-                    name="birthDay"
-                    value={formData.birthDay}
-                    onChange={handleChange}
-                    className={inputClass}
+
+                  <DatePicker
+                    calendar={persian}
+                    locale={persian_fa}
+                    value={birthDayValue}
+                    onChange={(date) => {
+                      setFormData((prev) => ({
+                        ...prev,
+                        birthDay: date
+                          ? convertPersianNumbers(
+                              date.convert(gregorian).format("YYYY-MM-DD")
+                            )
+                          : "",
+                      }));
+                    }}
+                    format="YYYY/MM/DD"
+                    inputClass={inputClass}
+                    calendarPosition="bottom-right"
                   />
                 </div>
 
@@ -376,7 +411,6 @@ export default function Profile() {
               </div>
             )}
 
-
             {activeTab === "عکس پروفایل" && (
               <div>
                 <p className="mb-5 text-sm text-form-text-caption">
@@ -401,11 +435,16 @@ export default function Profile() {
                   </p>
                 )}
 
-                <div dir="ltr" className="flex flex-wrap justify-end items-center gap-3">
-
+                <div
+                  dir="ltr"
+                  className="flex flex-wrap items-center justify-end gap-3"
+                >
                   <label className="flex h-36 w-36 shrink-0 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-primary-default bg-default-light transition hover:bg-light-gray">
-                    <img src="/public/images/image-add-02-stroke-rounded 1.png" className="mb-2 text-xl text-primary-default"/>
-                      
+                    <img
+                      src="/images/image-add-02-stroke-rounded 1.png"
+                      className="mb-2 text-xl text-primary-default"
+                      alt=""
+                    />
 
                     <span className="text-center text-xs font-bold text-text">
                       اضافه کردن عکس
@@ -427,7 +466,6 @@ export default function Profile() {
                     />
                   </label>
 
-
                   {(data?.userPicture?.length
                     ? data.userPicture
                     : data?.userImage || []
@@ -448,10 +486,11 @@ export default function Profile() {
                     return (
                       <div
                         key={imageId}
-                        className={`relative h-36 w-36 shrink-0 overflow-hidden rounded-xl border-2 bg-default-light transition ${isSelected
+                        className={`relative h-36 w-36 shrink-0 overflow-hidden rounded-xl border-2 bg-default-light transition ${
+                          isSelected
                             ? "border-primary-default"
                             : "border-gray-300"
-                          }`}
+                        }`}
                       >
                         <img
                           src={imageAddress}
@@ -459,9 +498,7 @@ export default function Profile() {
                           className="h-full w-full object-cover"
                         />
 
-
-                        <div className="absolute bottom-1 left-1 flex items-center gap-1  bg-white rounded-full ">
-
+                        <div className="absolute bottom-1 left-1 flex items-center gap-1 rounded-full bg-white">
                           <button
                             type="button"
                             onClick={() =>
@@ -473,14 +510,12 @@ export default function Profile() {
                               isSelected
                             }
                             title="انتخاب تصویر"
-                            className={`flex h-5 w-5 items-center justify-center rounded-full text-xs transition bg-cover ${isSelected
+                            className={`flex h-5 w-5 items-center justify-center rounded-full text-xs transition bg-cover ${
+                              isSelected
                                 ? "bg-[url('/images/Frame238.png')]"
                                 : "bg-[url('/images/Frame238(1).png')]"
-                              } disabled:cursor-default`}
-                          >
-
-                          </button>
-
+                            } disabled:cursor-default`}
+                          />
 
                           <button
                             type="button"
@@ -489,8 +524,7 @@ export default function Profile() {
                               deleteProfileImage.mutate(imageId);
                             }}
                             className="h-5 w-5 shrink-0 bg-[url('/images/Frame239.png')] bg-cover bg-center disabled:cursor-not-allowed"
-                          ></button>
-
+                          />
                         </div>
                       </div>
                     );
@@ -517,7 +551,6 @@ export default function Profile() {
               </div>
             )}
 
-
             {activeTab === "آدرس سکونت" && (
               <div>
                 <label className={labelClass}>
@@ -534,11 +567,6 @@ export default function Profile() {
                 />
               </div>
             )}
-
-
-
-            
-
 
             {activeTab === "لینک‌ها" && (
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

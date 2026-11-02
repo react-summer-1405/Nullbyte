@@ -37,7 +37,7 @@ export default function LearningCommunitySection() {
   return (
     <section dir="ltr" className="w-full px-[5%] py-16 lg:py-24">
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-[30px] lg:grid-cols-2">
-        {/* متن و ویژگی‌ها */}
+
         <div dir="rtl" className="order-2 flex flex-col items-start lg:order-1">
           <h2 className="mb-5 text-2xl font-bold leading-relaxed text-footer-text md:text-3xl">
             چرا به یک جامعه‌ی یادگیرندگان
@@ -94,7 +94,7 @@ export default function LearningCommunitySection() {
           </div>
         </div>
 
-        {/* تصویر و سابقه آموزش */}
+
         <div className="group relative mx-auto order-1 w-full max-w-[420px] lg:order-2 lg:mr-auto">
           <img
             src="/description.svg"
