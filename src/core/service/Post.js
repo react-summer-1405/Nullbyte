@@ -171,3 +171,10 @@ export const addNewsComment = async (
 
   return response.data;
 };
+
+
+
+export const createUser = async (values) => {
+  const response = await apiClient.post("/User/CreateUser", values);
+  return response.data;
+};

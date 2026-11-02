@@ -99,3 +99,87 @@ export const getCourseType = async (values) => {
   const response = await apiClient.get("/CourseType/GetCourseTypes", values);
   return response;
 };
+
+
+
+
+export const getUserDetails = async () => {
+  const response = await apiClient.get("/SharePanel/GetProfileInfo");
+  return response.data;
+};
+
+export const updateUserDetails = async (userData) => {
+  const formData = new FormData();
+
+  formData.append("FName", userData.fName);
+  formData.append("LName", userData.lName);
+  formData.append("UserAbout", userData.userAbout);
+  formData.append("LinkdinProfile", userData.linkdinProfile);
+  formData.append("TelegramLink", userData.telegramLink);
+  formData.append("HomeAdderess", userData.homeAdderess);
+  formData.append("NationalCode", userData.nationalCode);
+  formData.append("Gender", userData.gender);
+  formData.append("BirthDay", userData.birthDay);
+
+  formData.append("ReceiveMessageEvent", true);
+  formData.append("Latitude", 10);
+  formData.append("Longitude", 20);
+
+  const response = await apiClient.put(
+    "/SharePanel/UpdateProfileInfo",
+    formData
+  );
+
+  return response.data;
+};
+
+
+
+
+
+
+
+export const uploadProfileImage = async (file) => {
+  const formData = new FormData();
+
+  formData.append("formFile", file);
+
+  const response = await apiClient.post(
+    "/SharePanel/AddProfileImage",
+    formData
+  );
+
+  return response.data;
+};
+
+
+export const selectProfileImage = async (imageId) => {
+  const formData = new FormData();
+
+  formData.append("ImageId", imageId);
+
+  const response = await apiClient.post(
+    "/SharePanel/SelectProfileImage",
+    formData
+  );
+
+  return response.data;
+};
+
+
+
+
+export const deleteProfileImage = async (imageId) => {
+  const formData = new FormData();
+
+  formData.append("DeleteEntityId", imageId);
+
+  const response = await apiClient.delete(
+    "/SharePanel/DeleteProfileImage",
+    {
+      data: formData,
+    }
+  );
+
+  return response.data;
+};

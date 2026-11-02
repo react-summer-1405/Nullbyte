@@ -2,8 +2,11 @@ import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Button from "../../atom/button/Button.jsx";
 import HeaderSkeleton from "./HeaderSkeleton";
+import useProfile from "../../../core/hooks/useProfile";
 
 const Header = () => {
+  const { data: profileData } = useProfile();
+
   const [showSkeleton, setShowSkeleton] = useState(true);
 
   useEffect(() => {
@@ -84,7 +87,7 @@ const Header = () => {
     { label: "خانه", to: "/" },
     { label: "دوره‌ها", to: "/courses" },
     { label: " اساتید", to: "/teacherslist" },
-    { label: " اخبار و مقالات ", to: "/" },
+    { label: " اخبار و مقالات ", to: "/newsList" },
     { label: "  ارتباط با ما  ", to: "/contractus" },
   ];
 
@@ -223,9 +226,12 @@ const Header = () => {
 
                 <Link to="/profile">
                   <img
-                    src="/profile.jpg"
+                    src={
+                      profileData?.currentPictureAddress ||
+                      "/images/Profile(2).png"
+                    }
                     alt="پروفایل کاربر"
-                    className="h-12 w-12 rounded-full border-[1px] border-[#B5B5B5] object-cover max-[800px]:h-9 max-[800px]:w-9"
+                    className="h-12 w-12 rounded-full object-cover max-[800px]:h-9 max-[800px]:w-9"
                   />
                 </Link>
               </div>
