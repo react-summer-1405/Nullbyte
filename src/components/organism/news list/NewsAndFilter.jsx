@@ -7,18 +7,36 @@ import LastedNewsCard from "../../molecule/lastedNewsCards/lastedNewsCard";
 import useNews from "../../../core/hooks/useNews";
 import Pagination from "../../molecule/Pagination/Pagination";
 import { Link } from "react-router-dom";
+import LastedNewsCardSkeleton from "../../molecule/lastedNewsCards/LastedNewsCardSkeleton";
 
 export default function NewsAndFilter() {
   const [viewMode, setViewMode] = useState("grid");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("popular");
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedCategory, setSelectedCategory] = useState(null);
 
-  const { data, isPending, isError, error } = useNews(currentPage, searchQuery);
+  const { data, isLoading, isFetching } = useNews(
+    currentPage,
+    searchQuery,
+    selectedCategory,
+  );
 
   const itemsPerPage = 12;
 
   const currentNews = data?.news ?? [];
+
+  const sortedNews = [...currentNews].sort((a, b) => {
+    if (sortBy === "popular") {
+      return (b.newsRate?.avg ?? 0) - (a.newsRate?.avg ?? 0);
+    }
+
+    if (sortBy === "mostViewed") {
+      return (b.currentView ?? 0) - (a.currentView ?? 0);
+    }
+
+    return 0;
+  });
 
   const totalPages = Math.max(
     1,
@@ -31,16 +49,18 @@ export default function NewsAndFilter() {
   };
 
   return (
-    <section
-      dir="rtl"
-      className="w-full bg-background-default px-6 sm:px-8 lg:px-6"
-    >
+    <section className="w-full bg-background-default px-6 sm:px-8 lg:px-6">
       <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-        {/* Filters */}
+        
         <div className="hidden min-w-0 lg:block">
           <NewsFilter
             searchQuery={searchQuery}
             onSearchChange={handleSearchChange}
+            selectedCategory={selectedCategory}
+            onCategoriesChange={(categoryId) => {
+              setSelectedCategory(categoryId);
+              setCurrentPage(1);
+            }}
           />
         </div>
 
@@ -53,80 +73,91 @@ export default function NewsAndFilter() {
             onSortChange={setSortBy}
             viewMode={viewMode}
             onViewModeChange={setViewMode}
+            isLoading={isLoading || isFetching}
+             mobileFilters={
+  <NewsFilter
+    selectedCategory={selectedCategory}
+    onCategoriesChange={(id) => {
+      setSelectedCategory(id);
+      setCurrentPage(1);
+    }}
+    showSearch={false}
+  />
+}
           />
 
-          {isPending ? (
-            <p className="mt-6 text-center">در حال دریافت اخبار...</p>
-          ) : isError ? (
-            <p className="mt-6 text-center text-red-500">
-              خطا در دریافت اخبار: {error.message}
-            </p>
-          ) : (
-            <>
-              <LayoutGroup>
-                <motion.div
-                  layout
-                  dir="ltr"
-                  className={`mt-6 grid gap-4 ${
-                    viewMode === "grid"
-                      ? "grid-cols-1 min-[1400px]:grid-cols-3"
-                      : "grid-cols-1"
-                  }`}
-                  transition={{
-                    layout: {
-                      duration: 0.85,
-                      ease: [0.22, 1, 0.36, 1],
-                    },
-                  }}
-                >
-                  {currentNews.map((item, index) => (
-                    <motion.div
-                      key={item.id ?? index}
-                      layout
-                      initial={false}
-                      dir="rtl"
-                      animate={{
-                        opacity: viewMode === "grid" ? 1 : 0.92,
-                      }}
-                      transition={{
-                        layout: {
-                          duration: 0.85,
-                          ease: [0.22, 1, 0.36, 1],
-                        },
-                        opacity: {
-                          duration: 0.35,
-                        },
-                      }}
-                      className="min-w-0 [&>a>div]:!w-full [&>a>div]:hover:!w-full"
-                    >
-                      <Link
-                        to={`/news/${item.id}`}
-                        className="block w-full"
+          <>
+            <LayoutGroup>
+              <motion.div
+                layout
+                className={`mt-6 grid gap-4 ${
+                  viewMode === "grid"
+                    ? "grid-cols-1 min-[1400px]:grid-cols-3"
+                    : "grid-cols-1"
+                }`}
+                transition={{
+                  layout: {
+                    duration: 0.85,
+                    ease: [0.22, 1, 0.36, 1],
+                  },
+                }}
+              >
+                {isLoading || isFetching
+                  ? Array.from({ length: 12 }).map((_, index) => (
+                      <motion.div
+                        key={`skeleton-${index}`}
+                        className="min-w-0 [&>div]:!w-full [&>div]:!h-[491px] min-[1000px]:[&>div]:!h-[420px]"
                       >
-                      <LastedNewsCard
-                        title={item.title}
-                        description={
-                          item.miniDescribe?.length > 60
-                            ? item.miniDescribe.slice(0, 60) + "..."
-                            : item.miniDescribe
-                        }
-                        image={item.currentImageAddress}
-                        views={item.newsRate?.count ?? 0}
-                        lessons={0}
-                      />
-                      </Link>
-                    </motion.div>
-                  ))}
-                </motion.div>
-              </LayoutGroup>
+                        <LastedNewsCardSkeleton />
+                      </motion.div>
+                    ))
+                  : sortedNews.map((item, index) => (
+                      <motion.div
+                        key={item.id ?? index}
+                        layout
+                        initial={false}
+                        animate={{
+                          opacity: viewMode === "grid" ? 1 : 0.9,
+                        }}
+                        transition={{
+                          layout: {
+                            duration: 0.9,
+                            ease: [0.22, 1, 0.36, 1],
+                          },
+                          opacity: {
+                            duration: 0.3,
+                          },
+                        }}
+                        className="[&>div]:!w-full min-w-0 [&>div]:hover:!w-full"
+                      >
+                        <LastedNewsCard
+                          title={item.title}
+                          description={
+                            item.miniDescribe?.length > 60
+                              ? item.miniDescribe.slice(0, 60) + "..."
+                              : item.miniDescribe
+                          }
+                          image={item.currentImageAddress}
+                          views={item.currentView ?? 0}
+                          category={item.newsCatregoryName}
+                        />
+                      </motion.div>
+                    ))}
+              </motion.div>
+            </LayoutGroup>
 
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={setCurrentPage}
-              />
-            </>
-          )}
+            <Pagination
+  currentPage={currentPage}
+  totalPages={totalPages}
+  onPageChange={(page) => {
+    setCurrentPage(page);
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }}
+/>
+          </>
         </div>
       </div>
     </section>

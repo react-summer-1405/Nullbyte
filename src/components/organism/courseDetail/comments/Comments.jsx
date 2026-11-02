@@ -35,9 +35,7 @@ export default function Comments() {
     isError,
   } = useCourseComments(courseId);
 
-  const mainComments = comments.filter(
-    (comment) => !comment.parentId
-  );
+  const mainComments = comments.filter((comment) => !comment.parentId);
 
   const { data: repliesByComment = {} } = useQuery({
     queryKey: [
@@ -54,7 +52,7 @@ export default function Comments() {
             commentId: comment.id,
             replies: data,
           };
-        })
+        }),
       );
 
       const result = {};
@@ -161,7 +159,7 @@ export default function Comments() {
       const result = await addCommentCourse(
         courseId,
         commentTitle.trim(),
-        commentText.trim()
+        commentText.trim(),
       );
 
       console.log("پاسخ ثبت کامنت:", result);
@@ -193,12 +191,7 @@ export default function Comments() {
     try {
       setIsSendingReply(true);
 
-      await addReplyCourseComment(
-        comment.id,
-        courseId,
-        "",
-        replyText.trim()
-      );
+      await addReplyCourseComment(comment.id, courseId, "", replyText.trim());
 
       setReplyText("");
       setReplyingTo(null);
