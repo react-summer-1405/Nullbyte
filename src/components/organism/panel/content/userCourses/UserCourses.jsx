@@ -16,7 +16,7 @@ const UserCourses = () => {
       <div>
         <h1 className="text-[32px] text-text-form font-bold  ">دوره های من</h1>
       </div>
-      <div className="w-[1070px] h-[690px] flex flex-col gap-7 p-5 bg-header-background drop-shadow-2xl rounded-2xl ">
+      <div className="w-[1070px] h-[690px] relative flex flex-col gap-7 p-5 bg-header-background drop-shadow-2xl rounded-2xl ">
         <div>
           <PanelSearch />
         </div>
@@ -35,7 +35,7 @@ const UserCourses = () => {
             </Button>
           </div>
         ) : (
-          <div>
+          <div className="relative">
             <div className="w-[1030px] justify-between items-center  flex h-[70px]  ">
               <div>
                 <img className="w-30 h-17" src={Course1} />
@@ -90,6 +90,42 @@ const UserCourses = () => {
                     d="M23 20C23 18.3431 21.6569 17 20 17C18.3431 17 17 18.3431 17 20C17 21.6569 18.3431 23 20 23C21.6569 23 23 21.6569 23 20Z"
                     stroke-width="1.5"
                     stroke="#909090"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div
+              dir="ltr"
+              className="max-w-80.5 flex  justify-between items-center h-12 bg-header-background  drop-shadow-4xl absolute top-129  rounded-2xl right-110  "
+            >
+              <div>
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M15.0013 20.67C14.8113 20.67 14.6213 20.6 14.4713 20.45L7.95125 13.93C6.89125 12.87 6.89125 11.13 7.95125 10.07L14.4713 3.55002C14.7613 3.26002 15.2413 3.26002 15.5312 3.55002C15.8212 3.84002 15.8212 4.32002 15.5312 4.61002L9.01125 11.13C8.53125 11.61 8.53125 12.39 9.01125 12.87L15.5312 19.39C15.8212 19.68 15.8212 20.16 15.5312 20.45C15.3813 20.59 15.1912 20.67 15.0013 20.67Z"
+                    fill="#A6A6A6"
+                  />
+                </svg>
+              </div>
+              <div className="border mx-5 rounded-lg text-white text-center leading-12 text-[16px] font-bold w-11 h-12 bg-primary-default ">
+                1
+              </div>
+              <div>
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8.99875 3.32998C9.18875 3.32998 9.37875 3.39998 9.52875 3.54998L16.0488 10.07C17.1087 11.13 17.1087 12.87 16.0488 13.93L9.52875 20.45C9.23875 20.74 8.75875 20.74 8.46875 20.45C8.17875 20.16 8.17875 19.68 8.46875 19.39L14.9887 12.87C15.4687 12.39 15.4687 11.61 14.9887 11.13L8.46875 4.60998C8.17875 4.31998 8.17875 3.83998 8.46875 3.54998C8.61875 3.40998 8.80875 3.32998 8.99875 3.32998Z"
+                    fill="#A6A6A6"
                   />
                 </svg>
               </div>
