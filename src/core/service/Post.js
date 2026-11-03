@@ -158,3 +158,30 @@ export const addCourseToReserved = async (values) => {
   const response = await apiClient.post("/CourseReserve/ReserveAdd", values);
   return response;
 };
+
+
+
+export const setCourseRating = async (courseId, rateNumber) => {
+  const response = await apiClient.post("/Course/SetCourseRating", null, {
+    params: {
+      CourseId: courseId,
+      RateNumber: rateNumber,
+    },
+  });
+
+  return response.data;
+};
+
+
+
+
+export const setNewsRating = async (newsId, rateNumber) => {
+  const response = await apiClient.post("/News/NewsRate", null, {
+    params: {
+      NewsId: newsId,
+      RateNumber: rateNumber,
+    },
+  });
+
+  return response.data;
+};
