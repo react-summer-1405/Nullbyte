@@ -41,8 +41,8 @@ export default function CourseDescription() {
   if (!showSkeleton && (isError || !course)) return null;
 
   return (
-    <section className="relative about-course h-full ml-0">
-      <div className="mb-10 flex flex-col gap-5 max-[800px]:hidden">
+    <section className="relative about-course h-full ml-0 ">
+      <div className="mb-10 flex flex-col gap-5 max-[800px]:hidden min-[1000px]:w-[650px]">
         {showSkeleton ? (
           <>
             <span className="h-8 w-64 rounded-lg bg-[#E4E4E4] animate-pulse" />
