@@ -12,8 +12,8 @@ import persian_fa from "react-date-object/locales/persian_fa";
 
 const DatePicker = DatePickerModule.default;
 
-const convertPersianNumbers = (value) => {
-  return value
+const convertPersianNumbers = (value = "") => {
+  return String(value)
     .replace(/[۰-۹]/g, (number) => "۰۱۲۳۴۵۶۷۸۹".indexOf(number))
     .replace(/[٠-٩]/g, (number) => "٠١٢٣٤٥٦٧٨٩".indexOf(number));
 };
@@ -53,41 +53,35 @@ export default function Profile() {
   });
 
   useEffect(() => {
-    if (data) {
-      console.log("Profile images:", data.userPicture, data.userImage);
+    if (!data) return;
 
-      setFormData({
-        fName: data.fName || "",
-        lName: data.lName || "",
-        userName: data.userName || "",
-        gmail: data.gmail || "",
-        phoneNumber: data.phoneNumber || "",
-        nationalCode: data.nationalCode || "",
-        gender:
-          data.gender === true
-            ? "true"
-            : data.gender === false
-              ? "false"
-              : "",
-        birthDay: data.birthDay
-          ? convertPersianNumbers(data.birthDay.slice(0, 10))
-          : "",
-        userAbout: data.userAbout || "",
-        homeAdderess: data.homeAdderess || "",
-        linkdinProfile: data.linkdinProfile || "",
-        telegramLink: data.telegramLink || "",
-        currentPictureAddress: data.currentPictureAddress || "",
-      });
+    setFormData({
+      fName: data.fName || "",
+      lName: data.lName || "",
+      userName: data.userName || "",
+      gmail: data.gmail || "",
+      phoneNumber: data.phoneNumber || "",
+      nationalCode: data.nationalCode || "",
+      gender:
+        data.gender === true ? "true" : data.gender === false ? "false" : "",
+      birthDay: data.birthDay
+        ? convertPersianNumbers(data.birthDay.slice(0, 10))
+        : "",
+      userAbout: data.userAbout || "",
+      homeAdderess: data.homeAdderess || "",
+      linkdinProfile: data.linkdinProfile || "",
+      telegramLink: data.telegramLink || "",
+      currentPictureAddress: data.currentPictureAddress || "",
+    });
 
-      setProfileData({
-        fName: data.fName || "",
-        lName: data.lName || "",
-        phoneNumber: data.phoneNumber || "",
-        gmail: data.gmail || "",
-        userAbout: data.userAbout || "",
-        currentPictureAddress: data.currentPictureAddress || "",
-      });
-    }
+    setProfileData({
+      fName: data.fName || "",
+      lName: data.lName || "",
+      phoneNumber: data.phoneNumber || "",
+      gmail: data.gmail || "",
+      userAbout: data.userAbout || "",
+      currentPictureAddress: data.currentPictureAddress || "",
+    });
   }, [data]);
 
   const handleChange = (event) => {
@@ -101,31 +95,21 @@ export default function Profile() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-  };
 
     const userData = {
       id: data?.id,
       ...formData,
       gender:
-        formData.gender === ""
-          ? null
-          : formData.gender === "true",
+        formData.gender === "" ? null : formData.gender === "true",
       birthDay: formData.birthDay
         ? `${convertPersianNumbers(formData.birthDay)}T00:00:00`
         : null,
     };
 
-    console.log("اطلاعات ارسالی:", userData);
-
     updateProfile.mutate(userData);
   };
 
-  const tabs = [
-    "اطلاعات شخصی",
-    "عکس پروفایل",
-    "آدرس سکونت",
-    "لینک‌ها",
-  ];
+  const tabs = ["اطلاعات شخصی", "عکس پروفایل", "آدرس سکونت", "لینک‌ها"];
 
   const profileImage =
     profileData.currentPictureAddress || "/images/Profile(1).png";
@@ -144,9 +128,14 @@ export default function Profile() {
         .format("YYYY/MM/DD")
     : "";
 
+  const profileImages = data?.userPicture?.length
+    ? data.userPicture
+    : data?.userImage || [];
+
   return (
     <section className="w-full px-4 py-6">
       <div className="mx-auto w-full max-w-[1300px]">
+
         <div className="relative mb-6">
           <div className="h-[200px] w-full rounded-[20px] bg-primary-default" />
 
@@ -194,15 +183,13 @@ export default function Profile() {
           </div>
 
           <div dir="rtl" className="ml-5 w-[200px] max-w-[330px] p-5">
-            <h3 className="mb-3 text-sm text-form-text-caption">
-              درباره من
-            </h3>
-
+            <h3 className="mb-3 text-sm text-form-text-caption">درباره من</h3>
             <p className="text-sm leading-7 text-text">
               {profileData.userAbout || "هنوز توضیحاتی ثبت نشده است."}
             </p>
           </div>
         </div>
+
 
         <div
           dir="rtl"
@@ -224,73 +211,15 @@ export default function Profile() {
           ))}
         </div>
 
-        <div
-          dir="ltr"
-          className="mt-6 flex flex-col items-center justify-end gap-5 p-5 md:flex-row md:items-start"
-        >
-          {activeTab === "اطلاعات شخصی" && (
-            <div className="order-1 flex h-[200px] w-[200px] flex-col items-center justify-center rounded-[20px] bg-default-light shadow-card md:order-none">
-              <h3 className="mb-4 text-sm font-bold text-text">
-                پروفایل تکمیل شده
-              </h3>
 
-              <div className="relative flex h-[90px] w-[90px] items-center justify-center">
-                <svg
-                  className="absolute h-full w-full -rotate-90"
-                  viewBox="0 0 100 100"
-                >
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r="42"
-                    fill="none"
-                    stroke="#e5e7eb"
-                    strokeWidth="7"
-                  />
-
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r="42"
-                    fill="none"
-                    className="stroke-primary-default"
-                    strokeWidth="7"
-                    strokeLinecap="round"
-                    strokeDasharray={`${
-                      (data?.profileCompletionPercentage ?? 0) * 2.639
-                    } 264`}
-                  />
-                </svg>
-
-                <span className="text-xl font-bold text-primary-default">
-                  {data?.profileCompletionPercentage ?? 0}%
-                </span>
-              </div>
-            </div>
-          )}
-        </h3>
-
-        {activeTab === "اطلاعات شخصی" && (
-          <div className="grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2">
-            <div>
-              <label className={labelClass}>نام</label>
-              <input
-                name="fName"
-                value={formData.fName}
-                onChange={handleChange}
-                placeholder="نام خود را وارد کنید"
-                className={inputClass}
-              />
-            </div>
-
+        <div className="mt-6 flex flex-col items-start gap-5 md:flex-row">
           <form
             onSubmit={handleSubmit}
             dir="rtl"
-            className="order-2 w-full max-w-[800px] rounded-[20px] bg-form-background p-5 shadow-card md:order-none md:p-6"
+            className="w-full max-w-[800px] rounded-[20px] bg-form-background p-5 shadow-card md:p-6"
           >
-            <h3 className="mb-6 text-lg font-bold text-text">
-              {activeTab}
-            </h3>
+            <h3 className="mb-6 text-lg font-bold text-text">{activeTab}</h3>
+
 
             {activeTab === "اطلاعات شخصی" && (
               <div className="grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2">
@@ -364,14 +293,13 @@ export default function Profile() {
 
                 <div>
                   <label className={labelClass}>تاریخ تولد</label>
-
                   <DatePicker
                     calendar={persian}
                     locale={persian_fa}
                     value={birthDayValue}
                     onChange={(date) => {
-                      setFormData((prev) => ({
-                        ...prev,
+                      setFormData((previousData) => ({
+                        ...previousData,
                         birthDay: date
                           ? convertPersianNumbers(
                               date.convert(gregorian).format("YYYY-MM-DD")
@@ -426,45 +354,12 @@ export default function Profile() {
               </div>
             )}
 
+
             {activeTab === "عکس پروفایل" && (
               <div>
                 <p className="mb-5 text-sm text-form-text-caption">
                   تصویر موردنظر خود را انتخاب کنید
                 </p>
-
-            <div>
-              <label className={labelClass}>شماره همراه</label>
-              <input
-                name="phoneNumber"
-                value={formData.phoneNumber}
-                onChange={handleChange}
-                placeholder="شماره همراه خود را وارد کنید"
-                className={inputClass}
-              />
-            </div>
-
-            <div>
-              <label className={labelClass}>کد ملی</label>
-              <input
-                name="nationalCode"
-                value={formData.nationalCode}
-                onChange={handleChange}
-                placeholder="کد ملی خود را وارد کنید"
-                className={inputClass}
-              />
-            </div>
-
-            <div>
-              <label className={labelClass}>ایمیل</label>
-              <input
-                type="email"
-                name="gmail"
-                value={formData.gmail}
-                onChange={handleChange}
-                placeholder="ایمیل خود را وارد کنید"
-                className={inputClass}
-              />
-            </div>
 
                 <div
                   dir="ltr"
@@ -481,7 +376,6 @@ export default function Profile() {
                       اضافه کردن عکس
                     </span>
 
-                  <label className="flex items-center gap-2 text-sm text-text">
                     <input
                       type="file"
                       accept="image/*"
@@ -496,72 +390,74 @@ export default function Profile() {
                         event.target.value = "";
                       }}
                     />
-                    زن
                   </label>
 
-                  {(data?.userPicture?.length
-                    ? data.userPicture
-                    : data?.userImage || []
-                  ).map((image) => {
-                    const imageId =
-                      image.id || image.imageId || image.ImageId;
-
-                    const imageAddress =
-                      image.puctureAddress ||
-                      image.pictureAddress ||
-                      image.imageAddress ||
-                      image.url ||
-                      image.currentPictureAddress;
-
-                    const isSelected =
-                      imageAddress === profileData.currentPictureAddress;
-
-                    return (
-                      <div
-                        key={imageId}
-                        className={`relative h-36 w-36 shrink-0 overflow-hidden rounded-xl border-2 bg-default-light transition ${
-                          isSelected
-                            ? "border-primary-default"
-                            : "border-gray-300"
-                        }`}
-                      >
-                        <img
-                          src={imageAddress}
-                          alt="تصویر پروفایل"
-                          className="h-full w-full object-cover"
+                  {isLoading
+                    ? [1, 2, 3].map((item) => (
+                        <div
+                          key={item}
+                          className="h-36 w-36 shrink-0 animate-pulse rounded-xl bg-[#E4E4E4]"
                         />
+                      ))
+                    : profileImages.map((image) => {
+                        const imageId =
+                          image.id || image.imageId || image.ImageId;
 
-                        <div className="absolute bottom-1 left-1 flex items-center gap-1 rounded-full bg-white">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              selectProfileImage.mutate(imageId)
-                            }
-                            disabled={
-                              !imageId ||
-                              selectProfileImage.isPending ||
-                              isSelected
-                            }
-                            title="انتخاب تصویر"
-                            className={`flex h-5 w-5 items-center justify-center rounded-full text-xs transition bg-cover ${
-                              isSelected
-                                ? "bg-[url('/images/Frame238.png')]"
-                                : "bg-[url('/images/Frame238(1).png')]"
-                            } disabled:cursor-default`}
-                          />
+                        const imageAddress =
+                          image.puctureAddress ||
+                          image.pictureAddress ||
+                          image.imageAddress ||
+                          image.url ||
+                          image.currentPictureAddress;
 
-                          <button
-                            type="button"
-                            onClick={() => {
-                              console.log("Image ID:", imageId);
-                              deleteProfileImage.mutate(imageId);
-                            }}
-                            className="h-5 w-5 shrink-0 bg-[url('/images/Frame239.png')] bg-cover bg-center disabled:cursor-not-allowed"
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
+                        const isSelected =
+                          imageAddress === profileData.currentPictureAddress;
+
+                        return (
+                          <div
+                            key={imageId}
+                            className={`relative h-36 w-36 shrink-0 overflow-hidden rounded-xl border-2 bg-default-light transition ${
+                              isSelected
+                                ? "border-primary-default"
+                                : "border-gray-300"
+                            }`}
+                          >
+                            <img
+                              src={imageAddress}
+                              alt="تصویر پروفایل"
+                              className="h-full w-full object-cover"
+                            />
+
+                            <div className="absolute bottom-1 left-1 flex items-center gap-1 rounded-full bg-white">
+                              <button
+                                type="button"
+                                onClick={() => selectProfileImage.mutate(imageId)}
+                                disabled={
+                                  !imageId ||
+                                  selectProfileImage.isPending ||
+                                  isSelected
+                                }
+                                title="انتخاب تصویر"
+                                className={`flex h-5 w-5 items-center justify-center rounded-full bg-cover text-xs transition ${
+                                  isSelected
+                                    ? "bg-[url('/images/Frame238.png')]"
+                                    : "bg-[url('/images/Frame238(1).png')]"
+                                } disabled:cursor-default`}
+                              />
+
+                              <button
+                                type="button"
+                                onClick={() => deleteProfileImage.mutate(imageId)}
+                                disabled={
+                                  !imageId || deleteProfileImage.isPending
+                                }
+                                title="حذف تصویر"
+                                className="h-5 w-5 shrink-0 bg-[url('/images/Frame239.png')] bg-cover bg-center disabled:cursor-not-allowed"
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
                 </div>
 
                 {selectProfileImage.isPending && (
@@ -570,24 +466,36 @@ export default function Profile() {
                   </p>
                 )}
 
-            {uploadProfileImage.isPending && (
-              <p className="mb-4 text-sm text-form-text-caption">
-                در حال آپلود تصویر...
-              </p>
+                {uploadProfileImage.isPending && (
+                  <p className="mt-4 text-sm text-form-text-caption">
+                    در حال آپلود تصویر...
+                  </p>
+                )}
+
+                {uploadProfileImage.isError && (
+                  <p className="mt-4 text-sm text-red-500">
+                    آپلود تصویر با خطا مواجه شد.
+                  </p>
+                )}
+
+                {selectProfileImage.isError && (
+                  <p className="mt-4 text-sm text-red-500">
+                    انتخاب تصویر با خطا مواجه شد.
+                  </p>
+                )}
+
+                {selectProfileImage.isSuccess && (
+                  <p className="mt-4 text-sm text-green-600">
+                    تصویر پروفایل با موفقیت تغییر کرد.
+                  </p>
+                )}
+              </div>
             )}
 
-            {uploadProfileImage.isError && (
-              <p className="mb-4 text-sm text-red-500">
-                آپلود تصویر با خطا مواجه شد.
-              </p>
-            )}
 
             {activeTab === "آدرس سکونت" && (
               <div>
-                <label className={labelClass}>
-                  آدرس محل سکونت
-                </label>
-
+                <label className={labelClass}>آدرس محل سکونت</label>
                 <textarea
                   name="homeAdderess"
                   value={formData.homeAdderess}
@@ -596,83 +504,14 @@ export default function Profile() {
                   rows="3"
                   className={inputClass}
                 />
-              </label>
+              </div>
+            )}
 
-              {showSkeleton ? (
-                <>
-                  <div className="h-36 w-36 shrink-0 rounded-xl bg-[#E4E4E4] animate-pulse" />
-                  <div className="h-36 w-36 shrink-0 rounded-xl bg-[#E4E4E4] animate-pulse" />
-                  <div className="h-36 w-36 shrink-0 rounded-xl bg-[#E4E4E4] animate-pulse" />
-                </>
-              ) : (
-                (data?.userPicture?.length
-                  ? data.userPicture
-                  : data?.userImage || []
-                ).map((image) => {
-                  const imageId = image.id || image.imageId || image.ImageId;
-
-                  const imageAddress =
-                    image.puctureAddress ||
-                    image.pictureAddress ||
-                    image.imageAddress ||
-                    image.url ||
-                    image.currentPictureAddress;
-
-                  const isSelected =
-                    imageAddress === profileData.currentPictureAddress;
-
-                  return (
-                    <div
-                      key={imageId}
-                      className={`relative h-36 w-36 shrink-0 overflow-hidden rounded-xl border-2 bg-default-light transition ${
-                        isSelected
-                          ? "border-primary-default"
-                          : "border-gray-300"
-                      }`}
-                    >
-                      <img
-                        src={imageAddress}
-                        alt="تصویر پروفایل"
-                        className="h-full w-full object-cover"
-                      />
-
-                      <div className="absolute bottom-1 left-1 flex items-center gap-1 bg-white rounded-full">
-                        <button
-                          type="button"
-                          onClick={() => selectProfileImage.mutate(imageId)}
-                          disabled={
-                            !imageId ||
-                            selectProfileImage.isPending ||
-                            isSelected
-                          }
-                          title="انتخاب تصویر"
-                          className={`flex h-5 w-5 items-center justify-center rounded-full text-xs transition bg-cover ${
-                            isSelected
-                              ? "bg-[url('/images/Frame238.png')]"
-                              : "bg-[url('/images/Frame238(1).png')]"
-                          } disabled:cursor-default`}
-                        ></button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            console.log("Image ID:", imageId);
-                            deleteProfileImage.mutate(imageId);
-                          }}
-                          className="h-5 w-5 shrink-0 bg-[url('/images/Frame239.png')] bg-cover bg-center disabled:cursor-not-allowed"
-                        ></button>
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
 
             {activeTab === "لینک‌ها" && (
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div>
                   <label className={labelClass}>لینک لینکدین</label>
-
                   <input
                     name="linkdinProfile"
                     value={formData.linkdinProfile}
@@ -684,7 +523,6 @@ export default function Profile() {
 
                 <div>
                   <label className={labelClass}>لینک تلگرام</label>
-
                   <input
                     name="telegramLink"
                     value={formData.telegramLink}
@@ -696,61 +534,56 @@ export default function Profile() {
               </div>
             )}
 
-            {selectProfileImage.isError && (
-              <p className="mt-4 text-sm text-red-500">
-                انتخاب تصویر با خطا مواجه شد.
-              </p>
-            )}
-
-            {selectProfileImage.isSuccess && (
-              <p className="mt-4 text-sm text-green-600">
-                تصویر پروفایل با موفقیت تغییر کرد.
-              </p>
-            )}
-          </div>
-        )}
-
-        {activeTab === "آدرس سکونت" && (
-          <div>
-            <label className={labelClass}>آدرس محل سکونت</label>
-
-            <textarea
-              name="homeAdderess"
-              value={formData.homeAdderess}
-              onChange={handleChange}
-              placeholder="آدرس خود را وارد کنید"
-              rows="3"
-              className={inputClass}
-              disabled={showSkeleton}
-            />
-          </div>
-        )}
-
-        {activeTab === "لینک‌ها" && (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div>
-              <label className={labelClass}>لینک لینکدین</label>
-
-              <input
-                name="linkdinProfile"
-                value={formData.linkdinProfile}
-                onChange={handleChange}
-                placeholder="لینک لینکدین"
-                disabled={showSkeleton}
-                className={inputClass}
-              />
-            </div>
-
             <button
               type="submit"
               disabled={!data || updateProfile.isPending}
               className="mt-6 rounded-xl bg-primary-default px-8 py-3 text-sm font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {updateProfile.isPending
-                ? "در حال ثبت..."
-                : "اعمال تغییرات"}
+              {updateProfile.isPending ? "در حال ثبت..." : "اعمال تغییرات"}
             </button>
           </form>
+
+
+          {activeTab === "اطلاعات شخصی" && (
+            <div className="order-1 flex h-[200px] w-full flex-col items-center justify-center rounded-[20px] bg-default-light shadow-card md:order-none md:w-[200px]">
+              <h3 className="mb-4 text-sm font-bold text-text">
+                پروفایل تکمیل شده
+              </h3>
+
+              <div className="relative flex h-[90px] w-[90px] items-center justify-center">
+                <svg
+                  className="absolute h-full w-full -rotate-90"
+                  viewBox="0 0 100 100"
+                >
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="42"
+                    fill="none"
+                    stroke="#e5e7eb"
+                    strokeWidth="7"
+                  />
+
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="42"
+                    fill="none"
+                    className="stroke-primary-default"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                    strokeDasharray={`${
+                      (data?.profileCompletionPercentage ?? 0) * 2.639
+                    } 264`}
+                  />
+                </svg>
+
+                <span className="text-xl font-bold text-primary-default">
+                  {data?.profileCompletionPercentage ?? 0}%
+                </span>
+              </div>
+            </div>
+          )}
         </div>
 
         {isLoading && (

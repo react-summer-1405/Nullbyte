@@ -37,7 +37,7 @@ function TopCoursesCard({
       };
     }, [image]);
   return (
-    <div className=" relative group  transition-all duration-1000 flex flex-col justify-start items-center w-[355px] h-[351px]  ">
+    <div className=" relative group  transition-all duration-1000 flex flex-col justify-start items-center w-[355px] h-[351px] cursor-pointer ">
 
       <div className="absolute flex flex-col justify-center items-center w-[60px] h-[60px] 
           bg-[url('../../../../public/star-off.svg')] bg-cover -top-7 left-0 -rotate-30

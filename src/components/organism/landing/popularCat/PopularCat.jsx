@@ -31,7 +31,7 @@ export default function PopularCategories() {
   return (
     <section
       dir="rtl"
-      className="overflow-hidden py-15 text-[#222] dark:text-white"
+      className="overflow-hidden py-15 text-[#222] dark:text-white h-[500px]"
     >
       <div className="mx-auto mb-20 w-full max-w-141 px-0">
         <SectionHeader
@@ -56,7 +56,7 @@ export default function PopularCategories() {
         ))}
       </div>
 
-      <div className="relative -right-[8%] mt-3 flex w-[110%] rotate-[-5deg] gap-[10px]">
+      <div className="relative  mt-3 flex w-[110%] rotate-[-5deg] gap-[10px]">
         {[0, 1].map((row) => (
           <div key={row} className="slide-left flex w-max gap-2 py-1">
             {technologies.map((technology) => (

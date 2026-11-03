@@ -1,23 +1,15 @@
 import { useState, useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Button from "../../atom/button/Button.jsx";
-import HeaderSkeleton from "./HeaderSkeleton";
 import useProfile from "../../../core/hooks/useProfile";
 
 const Header = () => {
   const { data: profileData } = useProfile();
+  const location = useLocation();
 
-  const [showSkeleton, setShowSkeleton] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSkeleton(false);
-    }, 3000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    !!localStorage.getItem("token")
+  );
 
   useEffect(() => {
     const handleAuthChange = () => {
@@ -32,8 +24,70 @@ const Header = () => {
   }, []);
 
   const [isDark, setIsDark] = useState(() =>
-    document.documentElement.classList.contains("dark"),
+    document.documentElement.classList.contains("dark")
   );
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navRef = useRef(null);
+  const themeButtonRef = useRef(null);
+  const itemRefs = useRef([]);
+
+  const [indicator, setIndicator] = useState({
+    left: 0,
+    width: 0,
+    visible: false,
+  });
+
+  const navItems = [
+    { label: "خانه", to: "/" },
+    { label: "دوره‌ها", to: "/courses" },
+    { label: "اساتید", to: "/teacherslist" },
+    { label: "اخبار و مقالات", to: "/newsList" },
+    { label: "ارتباط با ما", to: "/contractus" },
+  ];
+
+  const activeItem = navItems.findIndex((item) => {
+    if (item.to === "/") {
+      return location.pathname === "/";
+    }
+
+    if (item.to === "/courses") {
+      return (
+        location.pathname === "/courses" ||
+        location.pathname.startsWith("/course/")
+      );
+    }
+
+    if (item.to === "/newsList") {
+      return (
+        location.pathname === "/newsList" ||
+        location.pathname.startsWith("/news/")
+      );
+    }
+
+    return (
+      location.pathname === item.to ||
+      location.pathname.startsWith(`${item.to}/`)
+    );
+  });
+
+  const updateIndicator = (index) => {
+    const active = itemRefs.current[index];
+    const nav = navRef.current;
+
+    if (active && nav) {
+      setIndicator({
+        left: nav.clientWidth - active.offsetLeft - active.offsetWidth,
+        width: active.offsetWidth,
+        visible: true,
+      });
+    }
+  };
+
+  useEffect(() => {
+    updateIndicator(activeItem);
+  }, [activeItem, location.pathname]);
 
   const toggleTheme = () => {
     const root = document.documentElement;
@@ -67,40 +121,14 @@ const Header = () => {
     });
   };
 
-  const [activeItem, setActiveItem] = useState(0);
-
-  const navRef = useRef(null);
-  const themeButtonRef = useRef(null);
-  const itemRefs = useRef([]);
-
-  const [indicator, setIndicator] = useState({
-    left: 0,
-    width: 0,
-    visible: false,
-  });
-
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const navItems = [
-    { label: "خانه", to: "/" },
-    { label: "دوره‌ها", to: "/courses" },
-    { label: " اساتید", to: "/teacherslist" },
-    { label: " اخبار و مقالات ", to: "/newsList" },
-    { label: "  ارتباط با ما  ", to: "/contractus" },
-  ];
-
-  if (showSkeleton) {
-    return <HeaderSkeleton />;
-  }
-
   return (
     <div className="@container relative px-[3vw] pt-[2vw]">
       <header
         dir="rtl"
         style={{ backgroundColor: "var(--header-background)" }}
-        className="top-[2vw] left-[3vw] right-[3vw] z-50 flex h-[80px] w-auto justify-between rounded-2xl shadow-card sm:px-4 lg:px-8"
+        className="z-50 flex h-[80px] w-auto justify-between rounded-2xl shadow-card sm:px-4 lg:px-8"
       >
-        <div className="mx-auto flex w-full max-w-350 items-center justify-between">
+        <div className="mx-auto flex w-full items-center justify-between">
           <img
             src="/headerLogo.png"
             alt="لوگو"
@@ -117,16 +145,13 @@ const Header = () => {
             ref={navRef}
             dir="rtl"
             onMouseLeave={() => {
-              const active = itemRefs.current[activeItem];
-              const nav = navRef.current;
-
-              if (active && nav) {
-                setIndicator({
-                  left:
-                    nav.clientWidth - active.offsetLeft - active.offsetWidth,
-                  width: active.offsetWidth,
-                  visible: true,
-                });
+              if (activeItem !== -1) {
+                updateIndicator(activeItem);
+              } else {
+                setIndicator((prev) => ({
+                  ...prev,
+                  visible: false,
+                }));
               }
             }}
             className="relative hidden w-[500px] items-center justify-center gap-6 @[900px]:flex"
@@ -136,31 +161,8 @@ const Header = () => {
                 key={item.label}
                 ref={(el) => (itemRefs.current[index] = el)}
                 to={item.to}
-                onMouseEnter={(e) => {
-                  const nav = navRef.current;
-                  const el = e.currentTarget;
-
-                  if (nav) {
-                    setIndicator({
-                      left: nav.clientWidth - el.offsetLeft - el.offsetWidth,
-                      width: el.offsetWidth,
-                      visible: true,
-                    });
-                  }
-                }}
-                onFocus={(e) => {
-                  const nav = navRef.current;
-                  const el = e.currentTarget;
-
-                  if (nav) {
-                    setIndicator({
-                      left: nav.clientWidth - el.offsetLeft - el.offsetWidth,
-                      width: el.offsetWidth,
-                      visible: true,
-                    });
-                  }
-                }}
-                onClick={() => setActiveItem(index)}
+                onMouseEnter={() => updateIndicator(index)}
+                onFocus={() => updateIndicator(index)}
                 className="relative whitespace-nowrap py-2 text-[14px] font-bold leading-normal text-header-text"
               >
                 {item.label}
@@ -291,11 +293,11 @@ const Header = () => {
         {[
           { title: "خانه", description: "صفحه اصلی", to: "/" },
           { title: "دوره‌ها", description: "دوره‌های ما", to: "/courses" },
-          { title: "اساتید", description: "اساتید برتر ما", to: "/" },
+          { title: "اساتید", description: "اساتید برتر ما", to: "/teacherslist" },
           {
             title: "اخبار و مقالات",
             description: "اخبار و مقالات",
-            to: "/",
+            to: "/newsList",
           },
           {
             title: "ارتباط با ما",

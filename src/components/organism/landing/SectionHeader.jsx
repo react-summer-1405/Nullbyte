@@ -1,6 +1,4 @@
-import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
-import SectionHeaderSkeleton from "../landing/SectionHeaderSkeleton";
 
 export default function SectionHeader({
   title,
@@ -9,20 +7,6 @@ export default function SectionHeader({
   lightImgClassName = "",
   darkImgClassName = "",
 }) {
-  const [showSkeleton, setShowSkeleton] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSkeleton(false);
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (showSkeleton) {
-    return <SectionHeaderSkeleton />;
-  }
-
   return (
     <header className="flex w-full flex-col items-center text-center">
       <div className="relative flex flex-col items-center">

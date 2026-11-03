@@ -1,19 +1,14 @@
-
 import useTeachers from "../../../../core/hooks/useTeachers";
 import Button from "../../../atom/button/Button";
 import TeacherCard from "../../../molecule/teacherCard/TeacherCard";
+import TeacherCardSkeleton from "../../../molecule/teacherCard/TeachersCardSkeleton";
 import SectionHeader from "../SectionHeader";
-import TeachersSectionSkeleton from "./TeachersSectionSkeleton";
 import { Link } from "react-router-dom";
 
 export default function TeachersSection() {
   const { data, isPending, isError, error } = useTeachers();
 
   const teachers = Array.isArray(data) ? data : [];
-
-  if (isPending) {
-    return <TeachersSectionSkeleton />;
-  }
 
   if (isError) {
     console.error("خطا در دریافت اساتید:", error);
@@ -39,19 +34,22 @@ export default function TeachersSection() {
         </div>
 
         <div className="mt-12 flex h-full w-full flex-wrap justify-center gap-6">
-          {teachers.map((teacher) => (
-            <TeacherCard
-              key={teacher.teacherId}
-              teacherId={teacher.teacherId}
-              fullName={teacher.fullName}
-              courseCounts={teacher.courseCounts}
-              pictureAddress={teacher.pictureAddress}
-            />
-          ))}
+          {isPending
+            ? Array.from({ length: 4 }).map((_, index) => (
+                <TeacherCardSkeleton key={index} />
+              ))
+            : teachers.map((teacher) => (
+                <TeacherCard
+                  key={teacher.teacherId}
+                  teacherId={teacher.teacherId}
+                  fullName={teacher.fullName}
+                  courseCounts={teacher.courseCounts}
+                  pictureAddress={teacher.pictureAddress}
+                />
+              ))}
         </div>
-        <Link
-          to={`/teacherslist`}
-        >
+
+        <Link to="/teacherslist">
           <Button
             theme="light_default_primary"
             className="!mx-0 !mb-0 mt-16 rounded-4xl px-4 py-4 text-base font-semibold hover:bg-primary-hover lg:mt-10"

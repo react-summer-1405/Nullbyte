@@ -659,19 +659,22 @@ html:not(.dark)::view-transition-new(root) {
   }
 }
 
+
+
+
 @keyframes slideLeft {
   from {
-    transform: translateX(10%);
+    transform: translateX(50%);
   }
 
   to {
-    transform: translateX(-10%);
+    transform: translateX(-50%);
   }
 }
 
 @keyframes slideRight {
   from {
-    transform: translateX(0);
+    transform: translateX(-50%);
   }
 
   to {
@@ -680,12 +683,12 @@ html:not(.dark)::view-transition-new(root) {
 }
 
 .slide-left {
-  animation: slideLeft 25s linear infinite;
+  animation: slideLeft 60s linear infinite;
   flex-shrink: 0;
 }
 
 .slide-right {
-  animation: slideRight 35s linear infinite;
+  animation: slideRight 60s linear infinite;
   flex-shrink: 0;
 }
 

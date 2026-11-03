@@ -1,18 +1,6 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import FooterSkeleton from "./FooterSkeleton";
 
 const Footer = () => {
-  const [showSkeleton, setShowSkeleton] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSkeleton(false);
-    }, 3000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   const usefulLinks = [
     { label: "ارزش‌های ما", to: "/" },
     { label: "هیئت مشاوران ما", to: "/" },
@@ -42,13 +30,9 @@ const Footer = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  if (showSkeleton) {
-    return <FooterSkeleton />;
-  }
-
   return (
-    <footer dir="rtl" className="@container mt-[50px] pt-[2vw] pb-4">
-      <div className="relative flex min-w-[350px] flex-col items-center justify-center rounded-[50px] text-footer-text shadow-card">
+    <footer dir="rtl" className="@container mt-[50px] pt-[2vw] pb-4 ">
+      <div className="relative flex min-w-[350px] flex-col items-center justify-center rounded-[50px] text-footer-text shadow-card px-10 ">
         <div className="absolute inset-y-0 left-0 z-0 w-[235px] rounded-[40px] rounded-t-none bg-[url('/footer-light-bg-1.png')] bg-left-top bg-no-repeat dark:bg-[url('/footer-dark-bg-1.png')]" />
 
         <div className="absolute inset-y-0 right-0 left-[230px] z-0 rounded-[40px] rounded-l-none bg-[url('/footer-light-bg-2.png')] bg-cover bg-no-repeat dark:bg-[url('/footer-dark-bg-2.png')]" />
@@ -64,7 +48,8 @@ const Footer = () => {
           <img src="/arrow-up.png" alt="" className="h-8 w-6" />
         </button>
 
-        <div className="z-20 mt-[60px] flex flex-row flex-wrap justify-center gap-5 px-10 pt-13 pb-8 lg:gap-5">
+        <div className="w-full z-20 mt-[60px] flex flex-row flex-wrap justify-between gap-5 px-10 pt-13 pb-8 lg:gap-5 ">
+
           <div className="flex flex-col items-start lg:w-[263px] lg:shrink-0">
             <img
               src="/headerLogo.png"
@@ -82,72 +67,81 @@ const Footer = () => {
             </p>
           </div>
 
-          <div className="hidden flex-col items-start max-[1000px]:hidden min-[1001px]:flex">
-            <h2 className="mb-3 text-lg font-bold text-footer-text">
-              لینک‌های مفید
-            </h2>
+          <div className="flex gap-10">
+            <div className="hidden flex-col items-start max-[1000px]:hidden min-[1001px]:flex">
+              <h2 className="mb-3 text-lg font-bold text-footer-text">
+                لینک‌های مفید
+              </h2>
 
-            <div className="mb-3 h-[4px] w-[30px] rounded-[2px] bg-[#0cbde2]" />
+              <div className="mb-3 h-[4px] w-[30px] rounded-[2px] bg-[#0cbde2]" />
 
-            <ul className="flex flex-col gap-4">
-              {usefulLinks.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    to={item.to}
-                    className="text-sm text-footer-text-list transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+              <ul className="flex flex-col gap-4">
+                {usefulLinks.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      to={item.to}
+                      className="text-sm text-footer-text-list transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+
+            <div className="hidden flex-col items-start min-[901px]:flex">
+              <h2 className="mb-3 text-lg font-bold text-footer-text">
+                شرکت ما
+              </h2>
+
+              <div className="mb-3 h-[4px] w-[30px] rounded-[2px] bg-[#0cbde2]" />
+
+              <ul className="flex flex-col gap-4">
+                {companyLinks.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      to={item.to}
+                      className="text-sm text-footer-text-list transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+
+            <div className="flex flex-col items-start">
+              <h2 className="mb-3 text-lg font-bold text-footer-text">
+                در تماس باشید
+              </h2>
+
+              <div className="mb-3 h-[4px] w-[30px] rounded-[2px] bg-[#0cbde2]" />
+
+              <p className="w-[230px] text-sm leading-7 text-footer-text-list">
+                هنگامی که یک چاپگر ناشناس گرفت نوع گالی و درهم
+              </p>
+            </div>
+
+
+            
           </div>
-
-          <div className="hidden flex-col items-start min-[901px]:flex">
-            <h2 className="mb-3 text-lg font-bold text-footer-text">شرکت ما</h2>
-
-            <div className="mb-3 h-[4px] w-[30px] rounded-[2px] bg-[#0cbde2]" />
-
-            <ul className="flex flex-col gap-4">
-              {companyLinks.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    to={item.to}
-                    className="text-sm text-footer-text-list transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col items-start">
-            <h2 className="mb-3 text-lg font-bold text-footer-text">
-              در تماس باشید
-            </h2>
-
-            <div className="mb-3 h-[4px] w-[30px] rounded-[2px] bg-[#0cbde2]" />
-
-            <p className="w-[230px] text-sm leading-7 text-footer-text-list">
-              هنگامی که یک چاپگر ناشناس گرفت نوع گالی و درهم
-            </p>
-          </div>
-
           <div className="flex h-[161px] w-[161px] items-center justify-center sm:pt-[50px] lg:pt-[100px]">
-            <img
-              src="/samandehi.png"
-              alt=""
-              className="mb-6 h-[111px] w-[111px] object-contain"
-            />
-          </div>
+              <img
+                src="/samandehi.png"
+                alt=""
+                className="mb-6 h-[111px] w-[111px] object-contain"
+              />
+            </div>
         </div>
 
-        <div className="z-20 mb-10 flex w-auto flex-col items-center justify-between gap-5 rounded-xl bg-footer-copyright-background px-4 py-3 sm:mx-8 sm:flex-row sm:gap-[50px] lg:gap-[300px]">
-          <div className="hidden w-full items-center justify-center gap-3 @[700px]:flex">
+
+        <div className="z-20 mb-10  flex w-[100%] flex-col items-center justify-between gap-5 rounded-xl bg-footer-copyright-background px-4 py-3 sm:mx-8 sm:flex-row sm:gap-[50px] lg:gap-[300px] border">
+          <div className="hidden w-auto items-center justify-center gap-3 @[700px]:flex">
             <img src="/copyright.svg" alt="" className="h-6 w-6 shrink-0" />
 
-            <p className="w-full text-center text-xs text-footer-copyright-text">
+            <p className="w-auto text-center text-xs text-footer-copyright-text">
               تمام حقوق مادی و معنوی این طراحی متعلق به امیر محمد خیرآبادی
               می‌باشد
             </p>

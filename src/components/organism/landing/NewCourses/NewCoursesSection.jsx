@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import useCourses from "../../../../core/hooks/useCourses";
 import ItemCardSkeleton from "../../../molecule/courseCards/ItemCardSkeleton";
 import SliderCardSkeleton from "../../../molecule/courseCards/SliderCardSkeleton";
@@ -14,18 +13,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 export default function NewCoursesSection() {
   const { data, isPending, isError } = useCourses();
+
   const courses = data?.courseFilterDtos ?? [];
-  const [showSkeleton, setShowSkeleton] = useState(true);
-
-  useEffect(() => {
-    if (!isPending && !isError) {
-      const timer = setTimeout(() => {
-        setShowSkeleton(false);
-      }, 5000);
-
-      return () => clearTimeout(timer);
-    }
-  }, [isPending, isError]);
 
   return (
     <section className="w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10">
@@ -38,7 +27,7 @@ export default function NewCoursesSection() {
         </div>
 
         <div className="block h-auto w-full max-w-271.5 max-[600px]:hidden">
-          {showSkeleton || isPending || isError ? (
+          {isPending || isError ? (
             <SliderCardSkeleton />
           ) : (
             <Swiper
@@ -83,7 +72,7 @@ export default function NewCoursesSection() {
         </div>
 
         <div className="mt-12 hidden w-[95%] grid-cols-1 justify-items-center gap-8 gap-y-14 max-[600px]:grid lg:grid-cols-3 sm:grid-cols-1">
-          {showSkeleton || isPending || isError
+          {isPending || isError
             ? Array.from({ length: 3 }).map((_, index) => (
                 <ItemCardSkeleton key={index} />
               ))
