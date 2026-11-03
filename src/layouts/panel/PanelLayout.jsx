@@ -8,14 +8,16 @@ const PanelLayout = () => {
   const info = data ?? [];
   console.log(info);
   return (
-    <div className="flex gap-6 justify-center  bg-panel-profile-background">
-      <div className=" relative top-6 right-3 sideMenu">
-        <SidePanel />
-      </div>
-      <div className="flex items-center py-6   flex-col gap-6  ">
-        <PanelHeader userName={info.fName} userEmail={info.userName} />
-        <div className="flex  flex-col">
-          <Outlet />
+    <div className="  bg-panel-profile-background h-dvw">
+      <div className="flex gap-6 justify-center">
+        <div className=" relative top-6 right-3 sideMenu">
+          <SidePanel />
+        </div>
+        <div className="flex items-center py-6   flex-col gap-6  ">
+          <PanelHeader userName={info.fName} userEmail={info.userName} />
+          <div className="flex  flex-col">
+            <Outlet />
+          </div>
         </div>
       </div>
     </div>

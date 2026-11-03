@@ -42,7 +42,7 @@ export default function CourseDescription() {
 
   return (
     <section className="relative about-course h-full ml-0 ">
-      <div className="mb-10 flex flex-col gap-5 max-[800px]:hidden min-[1000px]:w-[650px]">
+      <div className="mb-10 flex flex-col gap-5 max-[800px]:hidden min-[1000px]:w-[950px]">
         {showSkeleton ? (
           <>
             <span className="h-8 w-64 rounded-lg bg-[#E4E4E4] animate-pulse" />
@@ -65,7 +65,7 @@ export default function CourseDescription() {
         )}
       </div>
 
-      <div className="flex flex-col gap-5 rounded-[32px] max-[900px]:hidden">
+      <div className="flex flex-col gap-5 rounded-[32px] max-[900px]:hidden min-[1000px]:w-[900px]">
         {showSkeleton ? (
           <span className="mr-10 h-8 w-36 rounded-lg bg-[#E4E4E4] animate-pulse" />
         ) : (

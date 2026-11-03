@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import FilterHeader from "../../../../../molecule/filterHeaderSection/FilterHeader";
 import CheckBox from "../../../../../atom/codeInput/CheckBox";
@@ -62,7 +61,7 @@ const PriceRange = ({ className }) => {
   return (
     <div
       className={`w-74 ${className || ""} ${
-        open ? "max-h-100 overflow-y-auto" : "max-h-10 overflow-hidden"
+        open ? "max-h-100 overflow-y-auto" : "max-h-10 overflow-x-hidden"
       } cursor-pointer border-b border-[#CCCCCC] pb-4`}
     >
       <div onClick={() => setopen((prev) => !prev)}>

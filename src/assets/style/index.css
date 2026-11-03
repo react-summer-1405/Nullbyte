@@ -253,10 +253,9 @@ body {
 
   --address-bg: #ffffff;
 
-  --news-skeleton:#E4E4E4;
+  --news-skeleton: #e4e4e4;
   --comment-reply-background: #efeeee;
-  --panel-profile-background:#FAFBFF;
-
+  --panel-profile-background: #fafbff;
 }
 
 .dark {
@@ -290,7 +289,7 @@ body {
   --default-neutral-disabled-stroke: #5cd3ec;
   --default-text-neutral: #ffff;
   --default-neutral-courses: #3c3c3c;
-  --default-neutral-disabled-bg: #2E2E2E;
+  --default-neutral-disabled-bg: #2e2e2e;
   --default-price-courses: #ff1515;
   --default-new-price-courses: #28b200;
 
@@ -472,9 +471,9 @@ body {
   --input-send-Message: #ffffff;
 
   --comment-reply-background: #3c3c3c;
-  --panel-profile-background:#212121;
+  --panel-profile-background: #212121;
 
-  --news-skeleton:#2A2A2A;
+  --news-skeleton: #2a2a2a;
 }
 
 @theme inline {
@@ -546,7 +545,9 @@ body {
   --color-link-signup: var(--form-text-link-sign-up);
   --color-landing-background: var(--landing-background);
   --color-landing-comment-background: var(--landing-comment-background);
-  --color-landing-comment-background-cart: var(--landing-comment-background-cart);
+  --color-landing-comment-background-cart: var(
+    --landing-comment-background-cart
+  );
   --color-filter-icon: var(--filter-icon);
   --shadow-card: var(--shadow-card);
   --color-viewCard-icon: var(--viewCard-icon);
@@ -559,10 +560,9 @@ body {
   --color-address-bg: var(--address-bg);
   --color-text-address: var(--text-address);
   --color-text-describe: var(--text-describe);
-  --color-news-skeleton:var(--news-skeleton);
+  --color-news-skeleton: var(--news-skeleton);
   --color-comment-reply-background: var(--comment-reply-background);
   --color-panel-profile-background: var(--panel-profile-background);
-
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -659,9 +659,6 @@ html:not(.dark)::view-transition-new(root) {
   }
 }
 
-
-
-
 @keyframes slideLeft {
   from {
     transform: translateX(50%);
@@ -744,13 +741,13 @@ html:not(.dark)::view-transition-new(root) {
 
 .about-course {
   width: 100%;
-  max-width: 850px;
+  max-width: 1650px;
 }
 
 .about-course__img {
   display: block;
   width: 100%;
-  aspect-ratio: 850 / 600;
+  aspect-ratio: 1550 / 900;
   object-fit: cover;
 
   --r: 24px;

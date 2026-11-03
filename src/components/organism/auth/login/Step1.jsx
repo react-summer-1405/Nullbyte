@@ -7,7 +7,7 @@ const Step1 = () => {
   return (
     <div
       className="
-      
+        mt-30
         relative z-1000  mx-auto 
         animate__animated animate__fadeInUp
         flex flex-col items-center justify-center

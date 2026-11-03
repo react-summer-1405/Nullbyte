@@ -15,50 +15,47 @@ export default function TopCoursesSection() {
 
   return (
     <section className=" w-full   ">
-      <div className="flex items-center w-full h-full  bg-[url('/Union-light.svg')]  bg-cover    dark:bg-[url('/Union-dark.svg')] ">
-        <div className=" mx-auto  my-100 max-[1500px]:my-20 flex w-full max-w-328 flex-col items-center justify-center  ">
-        <div className=" mx-auto w-full max-w-141 px-6">
-          <SectionHeader
-            title="برترین دوره ها"
-            description=""
-            img={true}
-          />
-        </div>
+      <div className="flex items-center w-full h-full  bg-[url('/Union-light.svg')]  bg-cover dark:bg-[url('/Union-dark.svg')] ">
+        <div className=" mx-auto  my-30 max-[1500px]:my-20 flex w-full max-w-328 flex-col items-center justify-center  ">
+          <div className=" mx-auto w-full max-w-141 px-6">
+            <SectionHeader title="برترین دوره ها" description="" img={true} />
+          </div>
 
-        <div className="mt-12 grid w-[95%] grid-cols-1 justify-items-center gap-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {isPending || isError
-            ? Array.from({ length: 3 }).map((_, index) => (
-                <TopCoursesCardSkeleton key={index} />
-              ))
-            : courses.slice(3, 9).map((course) => (
-                <TopCoursesCard
-                  key={course.courseId}
-                  title={course.title}
-                  rating={course.courseRate?.avg ?? course.courseRate ?? 0}
-                  status={course.statusName}
-                  teacher={course.teacherName}
-                  image={
-                    course.imageAddress ||
-                    course.tumbImageAddress ||
-                    "/Css3.jpg"
-                  }
-                  views={course.currentRegistrants}
-                  price={course.cost}
-                />
-              ))}
-        </div>
+          <div className="mt-12 grid w-[95%] grid-cols-1 justify-items-center gap-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {isPending || isError
+              ? Array.from({ length: 3 }).map((_, index) => (
+                  <TopCoursesCardSkeleton key={index} />
+                ))
+              : courses
+                  .slice(0, 9)
+                  .map((course) => (
+                    <TopCoursesCard
+                      key={course.courseId}
+                      title={course.title}
+                      rating={course.courseRate?.avg ?? course.courseRate ?? 0}
+                      status={course.statusName}
+                      teacher={course.teacherName}
+                      image={
+                        course.imageAddress ||
+                        course.tumbImageAddress ||
+                        "/Css3.jpg"
+                      }
+                      views={course.currentRegistrants}
+                      price={course.cost}
+                    />
+                  ))}
+          </div>
 
-        <div className="ml-[50%] mt-10 ">
-          <Button
-            theme="light_default_primary"
-            className="!mx-0 !mb-40 rounded-4xl px-4 py-4 text-base font-semibold hover:bg-primary-hover max-[500px]:text-[12px]"
-          >
-            دوست داری بیشتر ببینی
-          </Button>
+          <div className="ml-[50%] mt-10 ">
+            <Button
+              theme="light_default_primary"
+              className="!mx-0 !mb-0 rounded-4xl px-4 py-4 text-base font-semibold hover:bg-primary-hover max-[500px]:text-[12px]"
+            >
+              دوست داری بیشتر ببینی
+            </Button>
+          </div>
         </div>
       </div>
-      </div>
-      
     </section>
   );
 }

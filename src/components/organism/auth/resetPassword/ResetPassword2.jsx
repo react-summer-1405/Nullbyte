@@ -4,7 +4,7 @@ import Primary from "../Primary";
 const ResetPassword2 = () => {
   return (
     <div
-      className="   z-1000     relative  mx-auto
+      className=" mt-50  z-1000     relative  mx-auto
       animate__animated animate__fadeInUp
         flex flex-col items-center justify-center
         gap-8

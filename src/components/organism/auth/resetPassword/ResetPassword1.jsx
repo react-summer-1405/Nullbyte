@@ -3,7 +3,8 @@ import ResetPasswordForm from "../../../form/authForm/ResetPasswordForm";
 const ResetPassword1 = () => {
   return (
     <div
-      className="      
+      className="     
+        mt-50 
         relative mx-auto bottom-16
         animate__animated animate__fadeInUp
         flex flex-col items-center justify-start

@@ -27,21 +27,21 @@ const LoginForm = () => {
   const handleDataSubmit = (values) => {
     mutate(values, {
       onSuccess: (response) => {
-          console.log("اطلاعات ورود کاربر:", response.data);
+        console.log("اطلاعات ورود کاربر:", response.data);
 
         toast.success(response.data.message);
         window.dispatchEvent(new Event("authChanged"));
         navigate("/");
       },
       onError: (error) => {
-          console.log("خطای ورود:", error);
+        console.log("خطای ورود:", error);
 
         toast.error(error.response.data.message);
       },
     });
   };
   return (
-    <div className=" flex flex-col justify-between items-center">
+    <div className=" flex flex-col justify-center items-center ">
       <Formik
         initialValues={{
           phoneOrGmail: "",

@@ -215,7 +215,7 @@ export default function Comments() {
   }
 
   return (
-    <section dir="rtl" className="relative max-w-[800px] pb-10">
+    <section dir="rtl" className="relative max-w-[900px] pb-10">
       {message && (
         <p
           role="status"
