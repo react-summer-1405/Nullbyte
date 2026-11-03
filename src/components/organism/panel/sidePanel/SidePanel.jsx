@@ -1,13 +1,10 @@
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import Button from "../../../atom/button/Button";
 import Logo from "../../../atom/logo/logo";
-import { useUserInfo } from "../../../../core/hooks/useUserInfo";
+
 const SidePanel = () => {
-  const { pathname } = useLocation();
   const navigate = useNavigate();
 
-  const { isLoading, isFetching } = useUserInfo();
-  const showSkeleton = isLoading || isFetching;
 
   return (
     <div className=" w-74.5 text-text-form gap-77  max-h-250 flex flex-col items-center  justify-between p-3 bg-header-background drop-shadow-2xl rounded-3xl ">
@@ -54,15 +51,7 @@ const SidePanel = () => {
                   />
                 </svg>
               </span>
-              {showSkeleton ? (
-                <span
-                  className={`block h-4 w-20 rounded-md animate-pulse ${
-                    pathname === "/dashboard" ? "bg-white/80" : "bg-[#E4E4E4]"
-                  }`}
-                />
-              ) : (
-                <p className="focus:text-white text-[18px]">داشبورد</p>
-              )}
+              <p className="focus:text-white text-[18px]">داشبورد</p>
             </Button>
           </NavLink>
           <NavLink
@@ -118,15 +107,7 @@ const SidePanel = () => {
                   />
                 </svg>
               </span>
-              {showSkeleton ? (
-                <span
-                  className={`block h-4 w-20 rounded-md animate-pulse ${
-                    pathname === "/usercourses" ? "bg-white/80" : "bg-[#E4E4E4]"
-                  }`}
-                />
-              ) : (
-                <p className="focus:text-white text-[18px]">دوره من</p>
-              )}
+              <p className="focus:text-white text-[18px]">دوره من</p>
             </Button>
           </NavLink>
           <NavLink
@@ -161,17 +142,7 @@ const SidePanel = () => {
                   />
                 </svg>
               </span>
-              {showSkeleton ? (
-                <span
-                  className={`block h-4 w-20 rounded-md animate-pulse ${
-                    pathname === "/userreserved"
-                      ? "bg-white/80"
-                      : "bg-[#E4E4E4]"
-                  }`}
-                />
-              ) : (
-                <p className="focus:text-white text-[18px]">رزرو من</p>
-              )}
+              <p className="focus:text-white text-[18px]">رزرو من</p>
             </Button>
           </NavLink>
           <NavLink
@@ -219,17 +190,7 @@ const SidePanel = () => {
                   />
                 </svg>
               </span>
-              {showSkeleton ? (
-                <span
-                  className={`block h-4 w-28 rounded-md animate-pulse ${
-                    pathname === "/userfavoritecourses"
-                      ? "bg-white/80"
-                      : "bg-[#E4E4E4]"
-                  }`}
-                />
-              ) : (
-                <p className="focus:text-white text-[18px]">علاقه مندی دوره</p>
-              )}
+              <p className="focus:text-white text-[18px]">علاقه مندی دوره</p>
             </Button>
           </NavLink>
 
@@ -267,19 +228,9 @@ const SidePanel = () => {
                   />
                 </svg>
               </span>
-              {showSkeleton ? (
-                <span
-                  className={`block h-4 w-32 rounded-md animate-pulse ${
-                    pathname === "/userfavoritenews"
-                      ? "bg-white/80"
-                      : "bg-[#E4E4E4]"
-                  }`}
-                />
-              ) : (
-                <p className="focus:text-white  text-[18px]">
+              <p className="focus:text-white  text-[18px]">
                   علاقه مندی مقالات
                 </p>
-              )}
             </Button>
           </NavLink>
           <NavLink
@@ -320,15 +271,7 @@ const SidePanel = () => {
                   />
                 </svg>
               </span>
-              {showSkeleton ? (
-                <span
-                  className={`block h-4 w-20 rounded-md animate-pulse ${
-                    pathname === "/profile" ? "bg-white/80" : "bg-[#E4E4E4]"
-                  }`}
-                />
-              ) : (
-                <p className="focus:text-white text-[18px]">پروفایل</p>
-              )}
+              <p className="focus:text-white text-[18px]">پروفایل</p>
             </Button>{" "}
           </NavLink>
         </div>
@@ -367,11 +310,7 @@ const SidePanel = () => {
               />
             </svg>
           </span>
-          {showSkeleton ? (
-            <span className="block h-4 w-28 rounded-md bg-[#E4E4E4] animate-pulse" />
-          ) : (
-            <p className="focus:text-white text-[18px]">خروج از حساب</p>
-          )}
+          <p className="focus:text-white text-[18px]">خروج از حساب</p>
         </Button>
       </div>
     </div>

@@ -21,7 +21,8 @@ const UserFavoriteCourses = () => {
   const handleMax = (price) => {
     setmaxPrice(Math.max(Number(price.target.value), minPrice + step));
   };
-  const { data } = useUserFavoriteCourses();
+  const { data, isLoading } = useUserFavoriteCourses();
+  const showSkeleton = isLoading;
   const response = data?.favoriteCourseDto ?? [];
   return (
     <div>
@@ -43,7 +44,30 @@ const UserFavoriteCourses = () => {
           />
         </div>
         <div>
-          {response.length === 0 ? (
+          {showSkeleton ? (
+            <div className="flex flex-col gap-4">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="flex h-[70px] w-full items-center justify-between"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="h-[60px] w-[90px] shrink-0 animate-pulse rounded-xl bg-[#E4E4E4]" />
+
+                    <div className="flex flex-col gap-3">
+                      <div className="h-4 w-[190px] animate-pulse rounded-md bg-[#E4E4E4]" />
+                      <div className="h-3 w-[260px] animate-pulse rounded-md bg-[#E4E4E4]" />
+                      <div className="h-3 w-[120px] animate-pulse rounded-md bg-[#E4E4E4]" />
+                    </div>
+                  </div>
+
+                  <div className="h-10 w-[72px] shrink-0 animate-pulse rounded-full bg-[#E4E4E4]" />
+                </div>
+              ))}
+            </div>
+
+            
+          ) : response.length === 0 ? (
             <div className="flex flex-col justify-center items-center gap-15 relative top-20">
               <p className="text-[32px] font-bold text-text-form ">
                 شما دوره ای ندارید
