@@ -32,15 +32,15 @@ const CourseMain = () => {
     <div className="flex  flex-col gap-10">
       <CourseListHeader onChange={handleSearch} />
 
-      <div className=" flex gap-5 flex-wrap max-sm:w-[369px]  max-h-1000 overflow-auto scrollbar-none flex-row w-full ">
+      <div className=" flex gap-5 flex-wrap   max-h-1000 overflow-auto scrollbar-none flex-row w-auto">
         {showSkeleton
-  ? Array.from({ length: 6 }).map((_, index) =>
-      view === "grid" ? (
-        <CardDefaultSkeleton key={index} />
-      ) : (
-        <div
-          key={index}
-          className="
+          ? Array.from({ length: 6 }).map((_, index) =>
+              view === "grid" ? (
+                <CardDefaultSkeleton key={index} />
+              ) : (
+                <div
+                  key={index}
+                  className="border 
             max-w-240 max-sm:hidden
             w-[98%] h-[320px]
             rounded-2xl bg-form-background drop-shadow-xl
@@ -63,39 +63,39 @@ const CourseMain = () => {
             [&>div>div:nth-child(2)]:!gap-4
             [&>div>div:nth-child(2)]:!justify-center
           "
-        >
-          <SliderCardSkeleton />
-        </div>
-      )
-    )
-  : filteredCourses.map((value) =>
-      view === "grid" ? (
-        <CardDefault
-          key={value.courseId}
-          title={value.title}
-          teacherName={value.teacherName}
-          describe={value.miniDescribe}
-          costPrice={value.cost}
-          capacity={value.capacity}
-          rating={Number(value.courseRate?.avg ?? 0)}
-          teacherId={value.teacherId}
-          courseId={value.courseId}
-        />
-      ) : (
-        <CardList
-          key={value.courseId}
-          title={value.title}
-          teacherName={value.teacherName}
-          describe={value.miniDescribe}
-          costPrice={value.cost}
-          capacity={value.capacity}
-          star={value.courseRate?.avg ?? 0}
-          price={value.cost}
-          rating={Number(value.courseRate?.avg ?? 0)}
-          courseId={value.courseId}
-        />
-      )
-    )}
+                >
+                  <SliderCardSkeleton />
+                </div>
+              ),
+            )
+          : filteredCourses.map((value) =>
+              view === "grid" ? (
+                <CardDefault
+                  key={value.courseId}
+                  title={value.title}
+                  teacherName={value.teacherName}
+                  describe={value.miniDescribe}
+                  costPrice={value.cost}
+                  capacity={value.capacity}
+                  rating={Number(value.courseRate?.avg ?? 0)}
+                  teacherId={value.teacherId}
+                  courseId={value.courseId}
+                />
+              ) : (
+                <CardList
+                  key={value.courseId}
+                  title={value.title}
+                  teacherName={value.teacherName}
+                  describe={value.miniDescribe}
+                  costPrice={value.cost}
+                  capacity={value.capacity}
+                  star={value.courseRate?.avg ?? 0}
+                  price={value.cost}
+                  rating={Number(value.courseRate?.avg ?? 0)}
+                  courseId={value.courseId}
+                />
+              ),
+            )}
       </div>
     </div>
   );

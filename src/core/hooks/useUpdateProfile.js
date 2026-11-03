@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateUserDetails } from "../service/Get";
+import toast from "react-hot-toast";
 
 export default function useUpdateProfile() {
   const queryClient = useQueryClient();
@@ -7,10 +8,15 @@ export default function useUpdateProfile() {
   return useMutation({
     mutationFn: updateUserDetails,
 
-    onSuccess: () => {
+    onSuccess: (data) => {
       queryClient.invalidateQueries({
         queryKey: ["userDetails"],
       });
+      if (data.success == true) {
+        toast.success(data.message);
+      } else {
+        toast.error(data.message);
+      }
     },
   });
 }

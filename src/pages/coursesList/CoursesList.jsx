@@ -6,13 +6,11 @@ import HeroSection from "../../components/organism/news list/HeroSection";
 
 const CoursesList = () => {
   return (
-    <div className="bg-landing-background  flex   flex-col  relative  ">
-
+    <div className="  flex   flex-col  relative  ">
       <div className="flex animate__animated animate__slideInUp flex-col items-center">
-         <HeroSection />
+        <HeroSection />
         <CoursesListContent />
       </div>
-
     </div>
   );
 };
