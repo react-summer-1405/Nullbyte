@@ -22,7 +22,7 @@ export default function SimilarCourses() {
           <SectionHeader title="دوره های مشابه" description="" img={true} />
         </div>
 
-        <div className="mt-7 grid w-[95%] grid-cols-1 justify-items-center gap-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 max-[450px]:grid">
+<div className="mt-7 flex w-[100%] flex-wrap justify-center gap-5 ">
           {showSkeleton ? (
             (courses.length > 0 ? courses : Array(3).fill(null)).map(
               (_, index) => <CardDefaultSkeleton key={index} />,
@@ -36,7 +36,7 @@ export default function SimilarCourses() {
               <Link
                 key={course.courseId}
                 to={`/course/${course.courseId}`}
-                className="block w-full"
+                className="block "
               >
                 <CoursesItemsCard
                   title={course.title}
