@@ -7,7 +7,7 @@ export default function Landing() {
     window.scrollTo(0, 0);
   }, []);
   return (
-    <div className="animate__animated animate__slideInUp bg-landing-background">
+    <div className="animate__animated animate__slideInUp">
         <HeroSection />
         <NewsAndFilter />
     </div>

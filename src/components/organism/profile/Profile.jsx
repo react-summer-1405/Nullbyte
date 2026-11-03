@@ -134,7 +134,7 @@ export default function Profile() {
     : data?.userImage || [];
 
   return (
-    <section className="min-[1600px]:w-[1200px] min-[1000px]:w-[700px] px-4 py-6">
+    <section className="min-[1600px]:w-[1200px] min-[1000px]:w-[950px] px-4 py-6">
       <div className="mx-auto w-full max-w-[1300px]">
         <div className="relative mb-6">
           <div className="h-[200px] w-full rounded-[20px] bg-primary-default" />
