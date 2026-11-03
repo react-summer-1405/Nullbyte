@@ -121,8 +121,8 @@ export default function AboutNews({ newsId }) {
           <div className="absolute inset-0 bg-[#E4E4E4] animate-pulse" />
         )}
 
-        {/* Like & Dislike */}
-        <div className="absolute bottom-3 left-3 z-10 flex h-[53px] w-[175px] items-center gap-3">
+
+        <div className="absolute bottom-0 left-0 z-10 flex h-[53px] w-[175px] items-center gap-3">
           <div className="flex items-center justify-center gap-3">
             <button
               type="button"

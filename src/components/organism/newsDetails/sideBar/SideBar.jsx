@@ -25,7 +25,7 @@ export default function SideBar({ newsId }) {
 
   return (
     <section className="z-51 shrink-0 flex h-auto flex-col gap-8 min-[600px]:w-[300px] lg:w-[350px]">
-      {/* News Information */}
+
       <div className="flex h-auto w-full flex-col items-center justify-center rounded-[20px] bg-form-background px-7 shadow-card">
         <h1 className="py-5 text-[20px] font-bold text-text">
           {showSkeleton ? (
@@ -70,7 +70,7 @@ export default function SideBar({ newsId }) {
         ))}
       </div>
 
-      {/* Author Card */}
+
       <div className="flex h-[85px] w-full items-center rounded-[20px] bg-form-background px-7 shadow-card">
         {showSkeleton ? (
           <div className="h-[64px] w-[64px] shrink-0 rounded-full bg-[#E4E4E4] animate-pulse" />
@@ -105,7 +105,7 @@ export default function SideBar({ newsId }) {
         </div>
       </div>
 
-      {/* Rating Card */}
+
       <div className="flex h-[85px] w-full flex-col justify-center gap-2 rounded-[20px] bg-form-background px-5 shadow-card">
         {showSkeleton ? (
           <span className="h-5 w-40 rounded-md bg-[#E4E4E4] animate-pulse" />
@@ -126,7 +126,7 @@ export default function SideBar({ newsId }) {
         </div>
       </div>
 
-      {/* Mobile Description */}
+
       <div className="mb-10 hidden flex-col gap-5 max-[800px]:flex">
         {showSkeleton ? (
           <>

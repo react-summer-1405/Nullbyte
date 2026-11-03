@@ -1,25 +1,9 @@
-import { useEffect, useState } from "react";
 import Button from "../../../atom/button/Button";
 import HeroImage from "./HeroImage";
 import HeroInfo from "./HeroInfo";
-import HeroSectionSkeleton from "./HeroSectionSkeleton";
 import { Link } from "react-router-dom";
 
 const HeroSection = () => {
-  const [showSkeleton, setShowSkeleton] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSkeleton(false);
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (showSkeleton) {
-    return <HeroSectionSkeleton />;
-  }
-
   return (
     <section className="w-full bg-background-default py-20 sm:py-22 lg:py-24">
       <div className="flex w-full flex-col items-center px-4 sm:px-4 lg:px-0">
@@ -42,15 +26,15 @@ const HeroSection = () => {
             <br />
             پیشرفت کنید و در مسیر رشد شخصی و حرفه‌ای سرزنده بمانید.
           </p>
-          <Link to={`/courses`}>
-          <Button
-            theme="light_default_primary"
-            className="mt-9 mb-5 h-auto w-auto rounded-4xl px-9 py-3 text-base font-semibold text-[20px] lg:mt-8"
-          >
-            آموزش رو شروع کنیم
-          </Button>
+
+          <Link to="/courses">
+            <Button
+              theme="light_default_primary"
+              className="mt-9 mb-5 h-auto w-auto rounded-4xl px-9 py-3 text-base font-semibold text-[20px] lg:mt-8"
+            >
+              آموزش رو شروع کنیم
+            </Button>
           </Link>
-          
         </div>
 
         <div className="mx-auto mt-1 grid w-full max-w-[1400px] grid-cols-1 items-end justify-items-center gap-x-6 gap-y-8 px-4 sm:px-6 lg:px-8 min-[700px]:grid-cols-2 min-[900px]:grid-cols-3 min-[1024px]:grid-cols-5 min-[1353px]:gap-x-8">
