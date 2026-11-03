@@ -1,18 +1,9 @@
 import SectionHeader from "../landing/SectionHeader";
-import { useState, useEffect } from "react";
+
 export default function HeroSection() {
-  const [showSkeleton, setShowSkeleton] = useState(true);
-
-useEffect(() => {
-  const timer = setTimeout(() => {
-    setShowSkeleton(false);
-  }, 2000);
-
-  return () => clearTimeout(timer);
-}, []);
   return (
-    <section className="w-full bg-background-default px-4 py-11 sm:px-8 lg:px-23 lg:py-12 ">
-      <div className="mx-auto w-full max-w-[1237px] grid items-center grid-cols-1  lg:grid-cols-2 gap-11 lg:gap-15.5">
+    <section className="w-full bg-background-default px-4 py-11 sm:px-8 lg:px-23 lg:py-12">
+      <div className="mx-auto w-full max-w-[1237px] grid items-center grid-cols-1 lg:grid-cols-2 gap-11 lg:gap-15.5">
         <div className="flex flex-col items-center text-center lg:items-end lg:text-right lg:col-start-1 lg:row-start-1">
           <SectionHeader
             title="اموزش برنامه نویسی با بهترین ها"
@@ -22,19 +13,14 @@ useEffect(() => {
           />
         </div>
 
-        <div className={`mx-auto w-full max-w-[611px] relative row-start-1 lg:col-start-2 lg:row-start-1 ${
-    showSkeleton ? "bg-[#E4E4E4] animate-pulse rounded-3xl" : ""
-  }`}>
+        <div className="mx-auto w-full max-w-[611px] relative row-start-1 lg:col-start-2 lg:row-start-1">
           <img
             src="/images/NewsListHerosecImg.png"
-           className={`block h-auto w-full ${
-      showSkeleton ? "invisible" : ""
-    }`}
+            alt="آموزش برنامه نویسی"
+            className="block h-auto w-full"
           />
 
-          <div
-            className={`absolute bottom-1 left-0 w-[13%] aspect-square rounded-[24%] bg-[#56D0E7] flex items-center justify-center ${
-    showSkeleton ? "invisible" : "" }`}>
+          <div className="absolute bottom-1 left-0 w-[13%] aspect-square rounded-[24%] bg-[#56D0E7] flex items-center justify-center">
             <img
               src="/command-line.svg"
               alt="Code icon"

@@ -1,6 +1,8 @@
+
 import { useState, useEffect } from "react";
 
 function LastedNewsCard({
+  viewMode = "grid",
   title,
   description,
   image,
@@ -23,10 +25,11 @@ function LastedNewsCard({
         setCardImage("/python-img.jpg");
       }
     };
-    
+
     if (image) {
       img.src = image;
-    } 
+    }
+
     return () => {
       isActive = false;
     };
@@ -34,7 +37,7 @@ function LastedNewsCard({
 
   return (
     <div
-      className="relative h-[491px] w-[315px]
+      className={`relative h-[491px] w-[315px]
         min-[1000px]:h-[420px]
         min-[1000px]:w-[270px]
         rounded-3xl overflow-hidden shadow-2xl
@@ -42,7 +45,12 @@ function LastedNewsCard({
         min-[1050px]:hover:w-[440px]
         min-[1000px]:hover:w-[400px]
         hover:w-[450px]
-        transition-all duration-1000 ease-in-out bg-cover bg-center"
+        transition-all duration-1000 ease-in-out bg-cover bg-center
+        animate__animated ${
+          viewMode === "grid"
+            ? "animate__rotateInDownRight"
+            : "animate__slideInRight"
+        }`}
       style={{ backgroundImage: `url("${cardImage}")` }}
     >
       <div
@@ -64,10 +72,13 @@ function LastedNewsCard({
 
         <div className="flex w-full gap-[31px]">
           <div className="flex items-center gap-[10px] font-bold">
-            <img src="/user.svg" alt="" className="h-[20px] w-[18px]" />
+            <img
+              src="/user.svg"
+              alt=""
+              className="h-[20px] w-[18px]"
+            />
             <p>{views} بازدید</p>
           </div>
-
         </div>
       </div>
     </div>

@@ -6,7 +6,7 @@ import Sub from "./sub/Sub";
 import TeacherCardSkeleton from "./content/teacherCard/TeacherCardSkeleton";
 
 const TeachersListContent = () => {
- const { data, isLoading, isFetching } = useTeachers(); 
+  const { data, isLoading, isFetching } = useTeachers();
   const navigate = useNavigate();
   const teachers = data ?? [];
   const showSkeleton = isLoading || isFetching;
@@ -16,23 +16,21 @@ const TeachersListContent = () => {
       <MainSub />
       <Sub />
       <div className="flex flex-row flex-wrap gap-0.5 max-sm:flex-col">
-
-{showSkeleton
-  ? (teachers.length > 0 ? teachers : Array(4).fill(null)).map(
-      (_, index) => <TeacherCardSkeleton key={index} />
-    )
-  : teachers.map((value, index) => (
-      <TeacherCard
-        key={value.teacherId ?? index}
-        onClick={() => {
-          navigate(`/teacherDetails/${value.teacherId}`);
-        }}
-        name={value.fullName}
-        courseCount={value.courseCounts}
-        category="طراح وب سایت"
-      />
-    ))}
-
+        {showSkeleton
+          ? (teachers.length > 0 ? teachers : Array(4).fill(null)).map(
+              (_, index) => <TeacherCardSkeleton key={index} />,
+            )
+          : teachers.map((value, index) => (
+              <TeacherCard
+                key={value.teacherId ?? index}
+                onClick={() => {
+                  navigate(`/teacherDetails/${value.teacherId}`);
+                }}
+                name={value.fullName}
+                courseCount={value.courseCounts}
+                category="طراح وب سایت"
+              />
+            ))}
       </div>
     </div>
   );
