@@ -5,7 +5,7 @@ import CheckBox from "../../../../../atom/codeInput/CheckBox";
 import { useState } from "react";
 import { useTeachers } from "../../hooks/Usecourses";
 const TeachersFilter = () => {
-  const [open, setopen] = useState(false);
+  const [open, setopen] = useState(true);
   const [text, settext] = useState("");
   const { data } = useTeachers();
   const teachers = data ?? [];
@@ -18,7 +18,7 @@ const TeachersFilter = () => {
   );
   return (
     <div
-      className={`w-74 ${open ? "max-h-35 overflow-y-auto" : ""} scrollbar-none duration-500 max-h-10 overflow-hidden cursor-pointer  border-b border-[#CCCCCC] pb-4`}
+      className={`w-full ${open ? "max-h-35 overflow-y-auto" : ""} scrollbar-none duration-500 max-h-10 overflow-hidden cursor-pointer  border-b border-[#CCCCCC] pb-4`}
     >
       <div onClick={() => setopen((prev) => !prev)}>
         <FilterHeader open={open} text={"اساتید"} />

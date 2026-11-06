@@ -7,9 +7,7 @@ const Header = () => {
   const { data: profileData } = useProfile();
   const location = useLocation();
 
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    !!localStorage.getItem("token")
-  );
+  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
 
   useEffect(() => {
     const handleAuthChange = () => {
@@ -24,7 +22,7 @@ const Header = () => {
   }, []);
 
   const [isDark, setIsDark] = useState(() =>
-    document.documentElement.classList.contains("dark")
+    document.documentElement.classList.contains("dark"),
   );
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -293,7 +291,11 @@ const Header = () => {
         {[
           { title: "خانه", description: "صفحه اصلی", to: "/" },
           { title: "دوره‌ها", description: "دوره‌های ما", to: "/courses" },
-          { title: "اساتید", description: "اساتید برتر ما", to: "/teacherslist" },
+          {
+            title: "اساتید",
+            description: "اساتید برتر ما",
+            to: "/teacherslist",
+          },
           {
             title: "اخبار و مقالات",
             description: "اخبار و مقالات",

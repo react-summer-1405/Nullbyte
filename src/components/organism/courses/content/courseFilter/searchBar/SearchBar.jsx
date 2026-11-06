@@ -1,13 +1,13 @@
 import { Form, Formik } from "formik";
 import InputAtom from "../../../../../atom/codeInput/InputAtom";
 
-const SearchBar = ({ setText }) => {
+const SearchBar = ({ setText, text }) => {
   return (
     <div className=" ">
       <Formik>
         <Form>
           <InputAtom
-            placeholder={"جستجوی تکنولوژی"}
+            placeholder={text}
             className={
               "w-74 rounded-xl h-10 outline-none placeholder-form-text-timer "
             }

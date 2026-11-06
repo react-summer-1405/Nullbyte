@@ -5,9 +5,8 @@ import Logo from "../../../atom/logo/logo";
 const SidePanel = () => {
   const navigate = useNavigate();
 
-
   return (
-    <div className=" w-74.5 text-text-form gap-77  max-h-250 flex flex-col items-center  justify-between p-3 bg-header-background drop-shadow-2xl rounded-3xl ">
+    <div className=" max-sm:hidden w-74.5 text-text-form gap-77  max-h-250 flex flex-col items-center  justify-between p-3 bg-header-background drop-shadow-2xl rounded-3xl ">
       <div className="flex relative top-6 flex-col gap-15 items-center">
         <Logo />
         <div className="flex flex-col gap-2 items-center">
@@ -228,9 +227,7 @@ const SidePanel = () => {
                   />
                 </svg>
               </span>
-              <p className="focus:text-white  text-[18px]">
-                  علاقه مندی مقالات
-                </p>
+              <p className="focus:text-white  text-[18px]">علاقه مندی مقالات</p>
             </Button>
           </NavLink>
           <NavLink

@@ -2,7 +2,7 @@ import CourseFilter from "./courseFilter/CourseFilter";
 import CourseMain from "./courseList/CourseMain";
 const CoursesListContent = () => {
   return (
-    <div className=" w-326 max-sm:w-[300px]  flex  gap-9 ">
+    <div className="  flex flex-row justify-between gap-1 pt-[2vw] px-[3vw] ">
       <CourseFilter />
       <CourseMain />
     </div>

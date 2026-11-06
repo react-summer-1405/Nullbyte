@@ -4,9 +4,10 @@ import { useCourseType } from "../../hooks/Usecourses";
 import CheckBox from "../../../../../atom/codeInput/CheckBox";
 import { useDispatch } from "react-redux";
 import { setRowsOfPage } from "../../../../../store/courses/CoursesStateManagment";
+import SearchBar from "../searchBar/SearchBar";
 
 const CourseHoliding = () => {
-  const [open, setopen] = useState(false);
+  const [open, setopen] = useState(true);
   const [filter, setfilter] = useState([]);
 
   const { data, isLoading, isFetching } = useCourseType();
@@ -32,7 +33,7 @@ const CourseHoliding = () => {
 
   return (
     <div
-      className={`w-74 ${
+      className={`w-full ${
         open ? "max-h-70" : "max-h-10"
       } scrollbar-none duration-500 overflow-y-auto cursor-pointer border-b border-[#CCCCCC]`}
     >
@@ -42,6 +43,7 @@ const CourseHoliding = () => {
         }}
       >
         <FilterHeader open={open} text={"نحوه برگزاری"} />
+        <SearchBar text={"جستجو نحوه برگزاری"} />
       </div>
 
       <div>

@@ -5,6 +5,9 @@ import { useState } from "react";
 import { setRowsOfPage } from "../../../../../store/courses/CoursesStateManagment";
 import { useCourseLevel } from "../../hooks/Usecourses";
 import Button from "../../../../../atom/button/Button";
+import { Form, Formik } from "formik";
+import InputAtom from "../../../../../atom/codeInput/InputAtom";
+import SearchBar from "../searchBar/SearchBar";
 
 const CourseLevel = () => {
   const [open, setopen] = useState(true);
@@ -34,23 +37,30 @@ const CourseLevel = () => {
 
   return (
     <div
-      className={`w-74 ${
-        open ? "max-h-70" : "max-h-10"
-      } ${
+      className={`w-74 ${open ? "max-h-0" : "max-h-10"} ${
         open2 ? "max-h-300 scrollbar-none" : ""
-      } scrollbar-none duration-500 overflow-y-auto cursor-pointer border-b border-[#CCCCCC]`}
+      } scrollbar-none duration-500 overflow-y-hidden cursor-pointer border-b border-[#CCCCCC]`}
     >
-      <div onClick={() => setopen((prev) => !prev)}>
+      <div
+        onClick={() => {
+          setopen((prev) => !prev);
+          if (open == false && open2 == true) {
+            setopen(true);
+            setopen2(false);
+          }
+          if (open == true && open2 == true) {
+            setopen(false);
+            setopen2(false);
+          }
+        }}
+      >
         <FilterHeader open={open} text={"سطح دوره"} />
+        <SearchBar text={"جستجو سطح دوره"} />
       </div>
 
-      <div
-        className={`${
-          open2 ? "max-h-400" : "max-h-35"
-        } overflow-hidden`}
-      >
+      <div className={`${open2 ? "max-h-400" : ""} max-h-35 overflow-hidden`}>
         {showSkeleton ? (
-          <div className="flex flex-col gap-4 py-3 animate-pulse">
+          <div className="flex flex-col gap-4 py-3 ">
             {Array.from({ length: 4 }).map((_, index) => (
               <div key={index} className="flex items-center gap-3">
                 <div className="h-5 w-5 shrink-0 rounded-md bg-[#E4E4E4]" />
@@ -71,7 +81,13 @@ const CourseLevel = () => {
       </div>
 
       <Button
-        onClick={() => setopen2((prev) => !prev)}
+        onClick={() => {
+          if (open) {
+            setopen2((prev) => !prev);
+          } else {
+            setopen2(false);
+          }
+        }}
         className={"cursor-pointer"}
       >
         <p className="text-primary-default">

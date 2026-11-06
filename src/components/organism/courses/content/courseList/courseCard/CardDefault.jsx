@@ -16,9 +16,12 @@ const CardDefault = ({
 }) => {
   const navigate = useNavigate();
   return (
-    <div className="bg-form-background duration-500 relative animate__animated animate__rotateInDownRight     rounded-2xl flex flex-col w-74.25 h-100 max-w-349">
+    <div className="bg-form-background duration-500 relative animate__animated animate__rotateInDownRight  my-5    rounded-2xl flex flex-col w-74.25 h-100 max-w-349">
       <div onClick={() => navigate(`/course/${courseId}`)}>
-        <img className="max-w-87.25 rounded-bl-none" src={Course1} />
+        <img
+          className="max-w-87.25 cursor-pointer  rounded-bl-none"
+          src={Course1}
+        />
       </div>
       <div className="flex transition-[10s] hover:transition-[10s] duration-1000 hover:translate-y-[-50px] flex-col drop-shadow-2xl rounded-2xl w-full relative bottom-15 h-55.5 bg-header-background py-6 px-3 gap-5 ">
         <h1 className="text-base leading-0.5 text-text-form font-bold text-[16px]">

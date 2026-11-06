@@ -60,9 +60,9 @@ const PriceRange = ({ className }) => {
 
   return (
     <div
-      className={`w-74 ${className || ""} ${
-        open ? "max-h-100 overflow-y-auto" : "max-h-10 overflow-x-hidden"
-      } cursor-pointer border-b border-[#CCCCCC] pb-4`}
+      className={`w-full ${className || ""} ${
+        open ? "max-h-100 overflow-y-auto" : "max-h-10 "
+      } cursor-pointer border-b overflow-x-hidden scrollbar-none duration-500 border-[#CCCCCC] pb-4`}
     >
       <div onClick={() => setopen((prev) => !prev)}>
         <FilterHeader open={open} text={"قیمت"} />
@@ -107,14 +107,7 @@ const PriceRange = ({ className }) => {
             ))}
           </div>
         ) : (
-          PriceOption.map((value) => (
-            <CheckBox
-              key={value}
-              text={value}
-              rememberMe={checkedIds.includes(value)}
-              setrememberMe={() => handleFilter(value)}
-            />
-          ))
+          ""
         )}
       </div>
     </div>

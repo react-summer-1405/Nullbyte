@@ -5,67 +5,80 @@ import { AnimatePresence, motion } from "motion/react";
 
 export default function SortingHeader({
   searchQuery,
+  isSearching,
   onSearchChange,
   onSortChange,
   viewMode,
   onViewModeChange,
+  label1,
+  label2,
+  sortBy,
 }) {
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [selectedSortValue, setSelectedSortValue] = useState("popular");
 
   const sortOptions = [
-    { label: "محبوب‌ترین‌ها", value: "popular" },
-    { label: "پربازدیدترین‌ها", value: "mostViewed" },
+    { label: label1, value: "popular" },
+    { label: label2, value: "mostViewed" },
   ];
 
   const selectedSort =
-    sortOptions.find((option) => option.value === selectedSortValue) ?? sortOptions[0];
+    sortOptions.find((option) => option.value === selectedSortValue) ??
+    sortOptions[0];
 
   return (
     <>
       <div className="flex w-full flex-row justify-center gap-2 sm:items-center sm:gap-5">
-        <div className="order-1 hidden h-12 shrink-0 items-center gap-2 self-start rounded-2xl bg-input-background p-1 sm:self-auto lg:flex">
-          <button
-            type="button"
-            onClick={() => onViewModeChange("grid")}
-            className={`flex h-10 w-10 items-center justify-center rounded-lg ${
-              viewMode === "grid"
-                ? "bg-background-carts text-text"
-                : "text-text hover:bg-background-carts"
-            }`}
-          >
-            <LayoutGrid size={24} strokeWidth={1.7} className="text-text" />
-          </button>
+        {isSearching && (
+          <>
+            {" "}
+            <div className="order-1 hidden h-12 shrink-0 items-center gap-2 self-start rounded-2xl bg-input-background p-1 sm:self-auto lg:flex">
+              <button
+                type="button"
+                onClick={() => onViewModeChange("grid")}
+                className={`flex h-10 w-10 items-center justify-center rounded-lg ${
+                  viewMode === "grid"
+                    ? "bg-background-carts text-text"
+                    : "text-text hover:bg-background-carts"
+                }`}
+              >
+                <LayoutGrid size={24} strokeWidth={1.7} className="text-text" />
+              </button>
 
-          <button
-            type="button"
-            onClick={() => onViewModeChange("list")}
-            className={`flex h-10 w-10 items-center justify-center rounded-lg ${
-              viewMode === "list"
-                ? "bg-background-carts text-text"
-                : "text-text hover:bg-background-carts"
-            }`}
-          >
-            <Rows3 size={24} strokeWidth={1.7} className="text-text" />
-          </button>
-        </div>
-
-        <div className="order-2 flex h-12 min-w-0 flex-1 items-center self-start rounded-2xl bg-input-background px-2 sm:px-3">
-          <Search size={22} strokeWidth={1.6} className="shrink-0 text-text" />
-          <input
-            type="search"
-            value={searchQuery}
-            onChange={(event) => onSearchChange(event.target.value)}
-            placeholder="جستجو خبرها"
-            className="min-w-0 flex-1 px-2 text-sm text-text outline-none placeholder-text"
-          />
-        </div>
+              <button
+                type="button"
+                onClick={() => onViewModeChange("list")}
+                className={`flex h-10 w-10 items-center justify-center rounded-lg ${
+                  viewMode === "list"
+                    ? "bg-background-carts text-text"
+                    : "text-text hover:bg-background-carts"
+                }`}
+              >
+                <Rows3 size={24} strokeWidth={1.7} className="text-text" />
+              </button>
+            </div>
+            <div className="order-2 flex h-12 min-w-0 flex-1 items-center self-start rounded-2xl bg-input-background px-2 sm:px-3">
+              <Search
+                size={22}
+                strokeWidth={1.6}
+                className="shrink-0 text-text"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(event) => onSearchChange(event.target.value)}
+                placeholder="جستجو خبرها"
+                className="min-w-0 flex-1 px-2 text-sm text-text outline-none placeholder-text"
+              />
+            </div>
+          </>
+        )}
 
         <div className="relative order-3 hidden w-full shrink-0 sm:w-auto lg:flex">
           <button
             type="button"
             onClick={() => setIsSortOpen((prev) => !prev)}
-            className="flex h-12 w-full items-center justify-between gap-2 rounded-2xl bg-input-background px-5 text-sm text-text sm:w-auto"
+            className="flex h-12 w-full items-center justify-between gap-2 rounded-2xl bg-input-background px-5 text-[18px] text-text sm:w-auto"
           >
             <Rows3 size={23} strokeWidth={1.8} />
 
@@ -97,7 +110,7 @@ export default function SortingHeader({
                       onSortChange?.(option.value);
                       setIsSortOpen(false);
                     }}
-                    className={`w-full rounded-lg px-3 py-2 text-right text-sm ${
+                    className={`w-full rounded-lg px-3 py-2 text-right text-[18px] ${
                       selectedSortValue === option.value
                         ? "bg-[#E7F8FB] text-[#07687C]"
                         : "text-text"
