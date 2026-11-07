@@ -41,13 +41,13 @@ const PanelHeader = ({ userName, userEmail }) => {
   };
   return (
     <div className=" w-full flex justify-between items-center p-3 bg-header-background drop-shadow-2xl rounded-2xl h-20  ">
-      <div className="flex gap-3">
+      <div className="flex justify-center items-center gap-3">
         <img
             src={profileData?.currentPictureAddress ||"/images/Profile(1).png"}
             alt="پروفایل کاربر"
-            className="h-14 w-14 rounded-full object-cover max-[800px]:h-9 max-[800px]:w-9"
+            className="h-14 w-14 rounded-full object-cover max-[800px]:h-11 max-[800px]:w-11 "
          />
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col ">
           <h2 className="font-bold text-text-form text-[20px] ">{userName}</h2>
           <p className="font-bold text-[16px] text-text-describe ">
             {userEmail}

@@ -1,9 +1,11 @@
 import Profile from "../../../profile/Profile";
 
 const UserProfile = () => {
-  return <div>
+  return (
+    <div className="w-full border">
     <Profile/>
-  </div>;
+  </div>
+  ) 
 };
 
 export default UserProfile;

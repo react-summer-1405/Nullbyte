@@ -9,6 +9,7 @@ export const getNews = async (params) => {
 
 export const getNewsDetails = async (newsId) => {
   const response = await apiClient.get(`/News/${newsId}`);
+  console.log("getNewsDetails called:", newsId);
 
   return response.data;
 };
@@ -194,5 +195,5 @@ export const getUserFavoriteCourse = async () => {
 };
 export const getUserFavoriteNews = async () => {
   const response = await apiClient.get("/SharePanel/GetMyFavoriteNews");
-  return response;
+  return response.data;
 };

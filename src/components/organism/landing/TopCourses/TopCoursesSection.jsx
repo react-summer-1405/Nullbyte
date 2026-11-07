@@ -15,9 +15,9 @@ export default function TopCoursesSection() {
 
   return (
     <section className=" w-full   ">
-      <div className="flex items-center w-full h-full  bg-[url('/Union-light.svg')]  bg-cover dark:bg-[url('/Union-dark.svg')] ">
-        <div className=" mx-auto  my-30 max-[1500px]:my-20 flex w-full max-w-328 flex-col items-center justify-center  ">
-          <div className=" mx-auto w-full max-w-141 px-6">
+      <div className="flex items-center   bg-[url('/Union.png')]  dark:bg-[url('/Union(1).png')] bg-[10%_50%] bg-[length:100%_100%] bg-no-repeat ">
+        <div className=" mx-auto  my-40 max-[1500px]:my-20 flex w-full max-w-328 flex-col items-center justify-center  ">
+          <div className=" mx-auto w-full max-w-141 px-6 mt-20">
             <SectionHeader title="برترین دوره ها" description="" img={true} />
           </div>
 
@@ -27,7 +27,7 @@ export default function TopCoursesSection() {
                   <TopCoursesCardSkeleton key={index} />
                 ))
               : courses
-                  .slice(0, 9)
+                  .slice(3, 9)
                   .map((course) => (
                     <TopCoursesCard
                       key={course.courseId}

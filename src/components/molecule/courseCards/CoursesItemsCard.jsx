@@ -58,7 +58,7 @@ function CoursesItemsCard({
   })();
   console.log("امتیاز دوره:", courseRate);
   return (
-    <div className=" relative group  transition-all duration-1000 flex flex-col justify-start items-center w-[355px] h-[351px]  mt-[50px]">
+    <div className=" relative group  transition-all duration-1000 flex flex-col justify-start items-center w-[280px] h-[401px]  ">
       <div
         className=" w-[280px] h-[240px] bg-cover bg-center bg-size-[100%_100%]   
           rounded-3xl overflow-hidden shadow-2xl
@@ -68,7 +68,7 @@ function CoursesItemsCard({
       ></div>
       <div
         className="absolute top-50 flex flex-col gap-[14px] p-[12px] pb-[16px] pt-[16px] w-[280px] h-[200px]
-          bg-background-carts shadow-[0px_50px_100px_0px_#48484840] rounded-[16px] 
+          bg-background-carts shadow-[0px_40px_40px_0px_#48484830] rounded-[16px] 
           transition-transform duration-1000 group-hover:-translate-y-[45px]
           "
       >

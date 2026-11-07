@@ -9,7 +9,8 @@ import DateObject from "react-date-object";
 import persian from "react-date-object/calendars/persian";
 import gregorian from "react-date-object/calendars/gregorian";
 import persian_fa from "react-date-object/locales/persian_fa";
-
+import "leaflet/dist/leaflet.css";
+import MapSelector from "./MapSelector";
 const DatePicker = DatePickerModule.default;
 
 const convertPersianNumbers = (value = "") => {
@@ -122,11 +123,11 @@ export default function Profile() {
 
   const birthDayValue = formData.birthDay
     ? new DateObject({
-        date: convertPersianNumbers(formData.birthDay),
-        calendar: gregorian,
-      })
-        .convert(persian)
-        .format("YYYY/MM/DD")
+      date: convertPersianNumbers(formData.birthDay),
+      calendar: gregorian,
+    })
+      .convert(persian)
+      .format("YYYY/MM/DD")
     : "";
 
   const profileImages = data?.userPicture?.length
@@ -134,8 +135,8 @@ export default function Profile() {
     : data?.userImage || [];
 
   return (
-    <section className="min-[1600px]:w-[1200px] min-[1000px]:w-[950px] px-4 py-6">
-      <div className="mx-auto w-full max-w-[1300px]">
+    <section className="w-full ">
+      <div className="mx-auto w-full  ">
         <div className="relative mb-6">
           <div className="h-[200px] w-full rounded-[20px] bg-primary-default" />
 
@@ -150,7 +151,7 @@ export default function Profile() {
           </div>
         </div>
 
-        <div className="mt-[52px] flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="mt-[52px] mr-5 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col items-start">
             <div className="flex items-center gap-3">
               {showSkeleton ? (
@@ -173,9 +174,9 @@ export default function Profile() {
                   alt=""
                 />
                 {showSkeleton ? (
-                  <span className="h-5 w-28 animate-pulse rounded-md bg-[#E4E4E4]" />
+                  <span className="h-5 w-40 animate-pulse rounded-md bg-[#E4E4E4]" />
                 ) : (
-                  <span>{profileData.phoneNumber || "ثبت نشده"}</span>
+                  <span className="h-5 w-40">{profileData.phoneNumber || "ثبت نشده"}</span>
                 )}
               </div>
 
@@ -188,7 +189,7 @@ export default function Profile() {
                 {showSkeleton ? (
                   <span className="h-5 w-40 animate-pulse rounded-md bg-[#E4E4E4]" />
                 ) : (
-                  <span>{profileData.gmail || "ثبت نشده"}</span>
+                  <span className="h-5 w-40">{profileData.gmail || "ثبت نشده"}</span>
                 )}
               </div>
             </div>
@@ -212,18 +213,17 @@ export default function Profile() {
 
         <div
           dir="rtl"
-          className="mt-8 flex flex-wrap items-center gap-2 rounded-[20px] bg-neutral-disabled-bg p-3 shadow-card"
+          className="mt-8 grid grid-cols-2 gap-3 rounded-[20px] bg-neutral-disabled-bg p-3 shadow-card md:flex md:flex-wrap md:items-center md:gap-2"
         >
           {tabs.map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-300 ${
-                activeTab === tab
-                  ? "bg-primary-default text-white"
-                  : "text-form-text-caption hover:bg-light-gray"
-              }`}
+              className={`flex min-h-[60px] w-full items-center justify-center rounded-full px-3 py-3 text-xs font-bold transition-all duration-300 md:min-h-0 md:w-auto md:rounded-full md:px-4 md:py-2 ${activeTab === tab
+                  ? "bg-primary-default text-white shadow-sm"
+                  : "bg-default-light text-form-text-caption hover:bg-light-gray"
+                }`}
             >
               {tab}
             </button>
@@ -235,7 +235,7 @@ export default function Profile() {
             aria-busy={showSkeleton}
             onSubmit={handleSubmit}
             dir="rtl"
-            className="w-full max-w-[800px] rounded-[20px] bg-form-background p-5 shadow-card md:p-6"
+            className="w-full  rounded-[20px] bg-form-background p-5 shadow-card md:p-6"
           >
             <h3 className="mb-6 text-lg font-bold text-text">{activeTab}</h3>
             <fieldset disabled={showSkeleton || !data} className="min-w-0">
@@ -320,8 +320,8 @@ export default function Profile() {
                           ...previousData,
                           birthDay: date
                             ? convertPersianNumbers(
-                                date.convert(gregorian).format("YYYY-MM-DD"),
-                              )
+                              date.convert(gregorian).format("YYYY-MM-DD"),
+                            )
                             : "",
                         }));
                       }}
@@ -411,74 +411,72 @@ export default function Profile() {
 
                     {isLoading
                       ? [1, 2, 3].map((item) => (
-                          <div
-                            key={item}
-                            className="h-36 w-36 shrink-0 animate-pulse rounded-xl bg-[#E4E4E4]"
-                          />
-                        ))
+                        <div
+                          key={item}
+                          className="h-36 w-36 shrink-0 animate-pulse rounded-xl bg-[#E4E4E4]"
+                        />
+                      ))
                       : profileImages.map((image) => {
-                          const imageId =
-                            image.id || image.imageId || image.ImageId;
+                        const imageId =
+                          image.id || image.imageId || image.ImageId;
 
-                          const imageAddress =
-                            image.puctureAddress ||
-                            image.pictureAddress ||
-                            image.imageAddress ||
-                            image.url ||
-                            image.currentPictureAddress;
+                        const imageAddress =
+                          image.puctureAddress ||
+                          image.pictureAddress ||
+                          image.imageAddress ||
+                          image.url ||
+                          image.currentPictureAddress;
 
-                          const isSelected =
-                            imageAddress === profileData.currentPictureAddress;
+                        const isSelected =
+                          imageAddress === profileData.currentPictureAddress;
 
-                          return (
-                            <div
-                              key={imageId}
-                              className={`relative h-36 w-36 shrink-0 overflow-hidden rounded-xl border-2 bg-default-light transition ${
-                                isSelected
-                                  ? "border-primary-default"
-                                  : "border-gray-300"
+                        return (
+                          <div
+                            key={imageId}
+                            className={`relative h-36 w-36 shrink-0 overflow-hidden rounded-xl border-2 bg-default-light transition ${isSelected
+                                ? "border-primary-default"
+                                : "border-gray-300"
                               }`}
-                            >
-                              <img
-                                src={imageAddress}
-                                alt="تصویر پروفایل"
-                                className="h-full w-full object-cover"
+                          >
+                            <img
+                              src={imageAddress}
+                              alt="تصویر پروفایل"
+                              className="h-full w-full object-cover"
+                            />
+
+                            <div className="absolute bottom-1 left-1 flex items-center gap-1 rounded-full bg-white">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  selectProfileImage.mutate(imageId)
+                                }
+                                disabled={
+                                  !imageId ||
+                                  selectProfileImage.isPending ||
+                                  isSelected
+                                }
+                                title="انتخاب تصویر"
+                                className={`flex h-5 w-5 items-center justify-center rounded-full bg-cover text-xs transition ${isSelected
+                                    ? "bg-[url('/images/Frame238.png')]"
+                                    : "bg-[url('/images/Frame238(1).png')]"
+                                  } disabled:cursor-default`}
                               />
 
-                              <div className="absolute bottom-1 left-1 flex items-center gap-1 rounded-full bg-white">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    selectProfileImage.mutate(imageId)
-                                  }
-                                  disabled={
-                                    !imageId ||
-                                    selectProfileImage.isPending ||
-                                    isSelected
-                                  }
-                                  title="انتخاب تصویر"
-                                  className={`flex h-5 w-5 items-center justify-center rounded-full bg-cover text-xs transition ${
-                                    isSelected
-                                      ? "bg-[url('/images/Frame238.png')]"
-                                      : "bg-[url('/images/Frame238(1).png')]"
-                                  } disabled:cursor-default`}
-                                />
-
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    deleteProfileImage.mutate(imageId)
-                                  }
-                                  disabled={
-                                    !imageId || deleteProfileImage.isPending
-                                  }
-                                  title="حذف تصویر"
-                                  className="h-5 w-5 shrink-0 bg-[url('/images/Frame239.png')] bg-cover bg-center disabled:cursor-not-allowed"
-                                />
-                              </div>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  deleteProfileImage.mutate(imageId)
+                                }
+                                disabled={
+                                  !imageId || deleteProfileImage.isPending
+                                }
+                                title="حذف تصویر"
+                                className="h-5 w-5 shrink-0 bg-[url('/images/Frame239.png')] bg-cover bg-center disabled:cursor-not-allowed"
+                              />
                             </div>
-                          );
-                        })}
+                          </div>
+                        );
+                      })}
                   </div>
 
                   {selectProfileImage.isPending && (
@@ -516,14 +514,28 @@ export default function Profile() {
               {activeTab === "آدرس سکونت" && (
                 <div>
                   <label className={labelClass}>آدرس محل سکونت</label>
-                  <textarea
-                    name="homeAdderess"
-                    value={formData.homeAdderess}
-                    onChange={handleChange}
-                    placeholder="آدرس خود را وارد کنید"
-                    rows="3"
-                    className={inputClass}
+
+                  <MapSelector
+                    onSelect={(location) => {
+                      setFormData((previousData) => ({
+                        ...previousData,
+                        homeAdderess: location.address,
+                      }));
+                    }}
                   />
+
+                  <div className="mt-4">
+                    <label className={labelClass}>آدرس انتخاب‌شده</label>
+
+                    <textarea
+                      name="homeAdderess"
+                      value={formData.homeAdderess}
+                      readOnly
+                      rows="3"
+                      placeholder="موقعیت خود را روی نقشه انتخاب کنید"
+                      className={inputClass}
+                    />
+                  </div>
                 </div>
               )}
 
@@ -591,11 +603,10 @@ export default function Profile() {
                     className="stroke-primary-default"
                     strokeWidth="7"
                     strokeLinecap="round"
-                    strokeDasharray={`${
-                      (showSkeleton
+                    strokeDasharray={`${(showSkeleton
                         ? 0
                         : (data?.profileCompletionPercentage ?? 0)) * 2.639
-                    } 264`}
+                      } 264`}
                   />
                 </svg>
 

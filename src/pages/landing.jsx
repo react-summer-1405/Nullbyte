@@ -11,7 +11,7 @@ import CommentsSection from "../components/organism/landing/Comments/CommentsSec
 
 export default function Landing() {
   return (
-    <div className="bg-landing-background">
+    <div className="">
       <HeroSection />
       <NewCoursesSection />
       <TeachersSection />

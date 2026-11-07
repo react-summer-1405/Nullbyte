@@ -11,7 +11,7 @@ const Range = ({
 }) => {
   return (
     <div>
-      <div className="relative   w-72 mt-6 h-2">
+      <div className="relative   w-72 mt-6 h-2 ">
         <div className="absolute inset-0 rounded-full  bg-rectangle-border" />
 
         <div
@@ -39,11 +39,11 @@ const Range = ({
           step={step}
           value={maxPrice}
           onChange={handleMax}
-          className="range-thumb z-10"
+          className="range-thumb z-10 "
         />
       </div>
 
-      <div className="mt-4 flex text-primary-default justify-between px-4 text-sm">
+      <div className="mt-4 flex text-range-thumb justify-between px-4 text-sm">
         <p>از {minPrice} تومان</p>
         <p>تا {maxPrice} تومان</p>
       </div>

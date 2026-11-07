@@ -51,10 +51,10 @@ const UserReserved = () => {
     );
   };
   return (
-    <div className="  flex flex-col gap-6">
+    <div className="w-full  flex flex-col gap-6">
       <h1 className="font-bold text-[32px] text-text-form ">رزرو های من</h1>
-      <div className="w-[1070px] h-[695px] flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
-        <div className="flex justify-between  items-center">
+      <div className="w-full h-auto flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
+        <div className="flex justify-between max-[500px]:flex-col items-center gap-30 max-[500px]:gap-5">
           <PanelSearch />
           <Range
             min={min}
