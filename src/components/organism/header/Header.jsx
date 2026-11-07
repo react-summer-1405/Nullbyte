@@ -34,7 +34,7 @@ const Header = () => {
   const itemRefs = useRef([]);
 
   const [indicator, setIndicator] = useState({
-    left: 0,
+    right: 0,
     width: 0,
     visible: false,
   });
@@ -72,21 +72,56 @@ const Header = () => {
     );
   });
 
+
   const updateIndicator = (index) => {
     const active = itemRefs.current[index];
     const nav = navRef.current;
 
     if (active && nav) {
+      const navRect = nav.getBoundingClientRect();
+      const activeRect = active.getBoundingClientRect();
+
       setIndicator({
-        left: nav.clientWidth - active.offsetLeft - active.offsetWidth,
-        width: active.offsetWidth,
+        right: navRect.right - activeRect.right,
+        width: activeRect.width,
         visible: true,
       });
     }
   };
 
+
   useEffect(() => {
-    updateIndicator(activeItem);
+    if (activeItem === -1) {
+      setIndicator((prev) => ({
+        ...prev,
+        visible: false,
+      }));
+
+      return;
+    }
+
+    const nav = navRef.current;
+    const active = itemRefs.current[activeItem];
+
+    if (!nav || !active) return;
+
+    const handleResize = () => {
+      updateIndicator(activeItem);
+    };
+
+    const observer = new ResizeObserver(handleResize);
+
+    observer.observe(nav);
+    observer.observe(active);
+
+    window.addEventListener("resize", handleResize);
+
+    handleResize();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", handleResize);
+    };
   }, [activeItem, location.pathname]);
 
   const toggleTheme = () => {
@@ -126,13 +161,13 @@ const Header = () => {
       <header
         dir="rtl"
         style={{ backgroundColor: "var(--header-background)" }}
-        className="z-50 flex h-[80px] w-auto justify-between rounded-2xl shadow-card sm:px-4 lg:px-8"
+        className="z-50 flex h-[80px]   min-[1800px]:h-[120px] w-auto justify-between rounded-2xl shadow-card sm:px-4 lg:px-8"
       >
         <div className="mx-auto flex w-full items-center justify-between">
           <img
             src="/headerLogo.png"
             alt="لوگو"
-            className="m-1 hidden h-[40px] w-[200px] sm:block"
+            className="m-1 hidden h-[40px] w-[200px] min-[1800px]:w-[300px] min-[1800px]:h-[60px]  sm:block"
           />
 
           <img
@@ -163,7 +198,7 @@ const Header = () => {
                 to={item.to}
                 onMouseEnter={() => updateIndicator(index)}
                 onFocus={() => updateIndicator(index)}
-                className="relative whitespace-nowrap py-2 text-[14px] font-bold leading-normal text-header-text"
+                className="relative whitespace-nowrap py-2 text-[14px] min-[1800px]:text-[20px] font-bold leading-normal text-header-text"
               >
                 {item.label}
               </Link>
@@ -172,7 +207,7 @@ const Header = () => {
             <span
               className="pointer-events-none absolute bottom-0 h-1 rounded-full bg-[#0cbde2] transition-all duration-300 ease-in-out"
               style={{
-                right: indicator.left,
+                right: indicator.right,
                 width: indicator.width,
                 opacity: indicator.visible ? 1 : 0,
               }}
@@ -185,7 +220,7 @@ const Header = () => {
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? "فعال کردن تم روشن" : "فعال کردن تم تاریک"}
-              className="hidden h-8 w-8 items-center justify-center rounded-full transition-colors hover:opacity-70 @[900px]:flex"
+              className="hidden h-8 w-8 min-[1800px]:w-12 min-[1800px]:h-12  items-center justify-center rounded-full transition-colors hover:opacity-70 @[900px]:flex"
             >
               {isDark ? (
                 <img
@@ -207,7 +242,7 @@ const Header = () => {
                 <button
                   type="button"
                   aria-label="اعلانات"
-                  className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:opacity-70"
+                  className="flex h-8 w-8  min-[1800px]:w-12 min-[1800px]:h-12 items-center justify-center rounded-full transition-colors hover:opacity-70"
                 >
                   {isDark ? (
                     <img
@@ -231,7 +266,7 @@ const Header = () => {
                       "/images/Profile(1).png"
                     }
                     alt="پروفایل کاربر"
-                    className="h-12 w-12 rounded-full object-cover max-[800px]:h-9 max-[800px]:w-9"
+                    className="h-12 w-12  min-[1800px]:w-16 min-[1800px]:h-16 rounded-full object-cover max-[800px]:h-9 max-[800px]:w-9"
                   />
                 </Link>
               </div>
@@ -293,7 +328,11 @@ const Header = () => {
         {[
           { title: "خانه", description: "صفحه اصلی", to: "/" },
           { title: "دوره‌ها", description: "دوره‌های ما", to: "/courses" },
-          { title: "اساتید", description: "اساتید برتر ما", to: "/teacherslist" },
+          {
+            title: "اساتید",
+            description: "اساتید برتر ما",
+            to: "/teacherslist",
+          },
           {
             title: "اخبار و مقالات",
             description: "اخبار و مقالات",

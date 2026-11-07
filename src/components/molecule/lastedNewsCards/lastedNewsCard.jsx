@@ -36,15 +36,12 @@ function LastedNewsCard({
 
   return (
     <div
-      className={`relative h-[491px] w-[315px]
-        min-[1000px]:h-[420px]
-        min-[1000px]:w-[270px]
-        rounded-3xl overflow-hidden shadow-2xl
+      className={`relative h-[491px] w-[315px] min-[1000px]:h-[420px]
+        min-[1000px]:w-[270px] rounded-3xl overflow-hidden shadow-2xl
         flex flex-col justify-end items-start p-5 text-white
         min-[1050px]:hover:w-[350px]
         min-[1000px]:hover:w-[350px]
-        hover:w-[350px]
-        transition-all duration-1000 ease-in-out bg-cover bg-center
+        hover:w-[350px] transition-all duration-1000 ease-in-out bg-cover bg-center
         animate__animated ${
           viewMode === "grid"
             ? "animate__rotateInDownRight"

@@ -7,7 +7,7 @@ const SidePanel = () => {
 
 
   return (
-    <div className=" w-74.5 text-text-form gap-77  max-h-250 flex flex-col items-center  justify-between p-3 bg-header-background drop-shadow-2xl rounded-3xl ">
+    <div className=" w-full text-text-form gap-77  max-h-250 flex flex-col items-start  justify-between p-3 bg-header-background drop-shadow-2xl rounded-3xl ">
       <div className="flex relative top-6 flex-col gap-15 items-center">
         <Logo />
         <div className="flex flex-col gap-2 items-center">

@@ -28,8 +28,8 @@ const UserFavoriteCourses = () => {
     <div>
       <h1 className="font-bold text-[32px] text-text-form ">علاقه مندی دوره</h1>
 
-      <div className="w-[1070px] h-[695px] flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
-        <div className="flex justify-between items-center">
+      <div className="w-full h-auto  flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
+        <div className="flex justify-between max-[500px]:flex-col items-center gap-30 max-[500px]:gap-5">
           <PanelSearch />
           <Range
             min={min}
@@ -49,7 +49,7 @@ const UserFavoriteCourses = () => {
               {Array.from({ length: 5 }).map((_, index) => (
                 <div
                   key={index}
-                  className="flex h-[70px] w-full items-center justify-between"
+                  className="flex h-[70px] w-full items-center justify-between "
                 >
                   <div className="flex items-center gap-4">
                     <div className="h-[60px] w-[90px] shrink-0 animate-pulse rounded-xl bg-[#E4E4E4]" />
@@ -85,7 +85,7 @@ const UserFavoriteCourses = () => {
             <div>
               {response.map((value) => {
                 return (
-                  <div className="flex justify-between  items-center">
+                  <div className="flex justify-between  items-center border">
                     <PanelCard
                       title={value.courseName}
                       miniDescribe={value.miniDescribe}

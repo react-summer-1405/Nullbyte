@@ -6,8 +6,8 @@ import useCourseDetails from "../../../../core/hooks/useCourseDetail/useCourseDe
 export default function CourseDescription() {
   const { courseId } = useParams();
 
-  const { data, isLoading, isFetching, isError } = useCourseDetails(courseId);
-  const showSkeleton = isLoading || isFetching;
+  const { data, isLoading, isError } = useCourseDetails(courseId);
+  const showSkeleton = isLoading ;
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [showButton, setShowButton] = useState(false);
@@ -34,15 +34,15 @@ export default function CourseDescription() {
 
   useEffect(() => {
     if (descriptionRef.current) {
-      setShowButton(descriptionRef.current.scrollHeight > 500);
+      setShowButton(descriptionRef.current.scrollHeight > 400);
     }
   }, [course]);
 
   if (!showSkeleton && (isError || !course)) return null;
 
   return (
-    <section className="relative about-course h-full ml-0 ">
-      <div className="mb-10 flex flex-col gap-5 max-[800px]:hidden min-[1000px]:w-[950px]">
+    <section className="relative about-course h-full ml-0 right-0 w-full">
+      <div className="mb-10 flex flex-col gap-5 max-[800px]:hidden">
         {showSkeleton ? (
           <>
             <span className="h-8 w-64 rounded-lg bg-[#E4E4E4] animate-pulse" />
@@ -58,14 +58,14 @@ export default function CourseDescription() {
               {course.title}
             </p>
 
-            <p className="text-[16px] font-normal leading-8 text-form-text-caption">
+            <p className="text-[16px] min-[2000px]:text-[20px] font-normal text-form-text-caption">
               {course.miniDescribe || ""}
             </p>
           </>
         )}
       </div>
 
-      <div className="flex flex-col gap-5 rounded-[32px] max-[900px]:hidden min-[1000px]:w-[900px]">
+      <div className="flex flex-col gap-5 rounded-[32px] max-[900px]:hidden">
         {showSkeleton ? (
           <span className="mr-10 h-8 w-36 rounded-lg bg-[#E4E4E4] animate-pulse" />
         ) : (
@@ -78,18 +78,17 @@ export default function CourseDescription() {
           className={`relative flex flex-col overflow-hidden rounded-[32px]
     bg-form-background px-10 pt-10 pb-30 transition-[max-height]
     duration-1000 ease-in-out shadow-[0px_50px_100px_0px_rgba(72,72,72,0.16)]
-    ${isExpanded ? "max-h-[5000px]" : "max-h-[500px]"}
-    ${showSkeleton ? "min-h-[500px]" : ""}
-  `}
+    ${isExpanded ? "max-h-[5000px]" : "max-h-[400px]"}
+    ${showSkeleton ? "min-h-[500px]" : ""}`}
         >
           {showSkeleton ? (
-            <div className="flex flex-col gap-6 animate-pulse">
-              <span className="h-6 w-[45%] rounded-lg bg-[#E4E4E4]" />
-              <span className="h-4 w-full rounded-md bg-[#E4E4E4]" />
-              <span className="h-4 w-[95%] rounded-md bg-[#E4E4E4]" />
-              <span className="h-4 w-[85%] rounded-md bg-[#E4E4E4]" />
-              <span className="h-4 w-full rounded-md bg-[#E4E4E4]" />
-              <span className="h-4 w-[75%] rounded-md bg-[#E4E4E4]" />
+            <div className="flex flex-col gap-3 animate-pulse">
+              {Array.from({ length: 12 }).map((_, index) => (
+                <span
+                  key={index}
+                  className="h-4 w-full rounded-md bg-[#E4E4E4]"
+                />
+              ))}
             </div>
           ) : (
             <>
@@ -100,7 +99,7 @@ export default function CourseDescription() {
                       return (
                         <h2
                           key={index}
-                          className="text-[24px] font-bold leading-relaxed text-text"
+                          className="text-[24px] font-bold text-text"
                         >
                           {block.data.text}
                         </h2>
@@ -111,7 +110,7 @@ export default function CourseDescription() {
                       return (
                         <p
                           key={index}
-                          className="text-[18px] font-normal leading-10 text-form-text-caption whitespace-pre-line"
+                          className="text-[21px] min-[2000px]:text-[25px] font-normal leading-9 text-form-text-caption whitespace-pre-line"
                         >
                           {block.data.text}
                         </p>
@@ -120,11 +119,11 @@ export default function CourseDescription() {
 
                     if (block.type === "list") {
                       return (
-                        <ul key={index} className="mr-6 list-disc space-y-3">
+                        <ul key={index} className="mr-6 list-disc space-y-2">
                           {block.data.items?.map((item, itemIndex) => (
                             <li
                               key={itemIndex}
-                              className="text-[18px] leading-10 text-form-text-caption"
+                              className="text-[21px] leading-9 text-form-text-caption"
                             >
                               {typeof item === "string" ? item : item.content}
                             </li>
@@ -136,7 +135,7 @@ export default function CourseDescription() {
                     return null;
                   })
                 ) : (
-                  <p className="text-[18px] font-normal leading-10 text-form-text-caption">
+                  <p className="text-[21px] font-normal leading-9 text-form-text-caption">
                     توضیحاتی برای این دوره ثبت نشده است.
                   </p>
                 )}

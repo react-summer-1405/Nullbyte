@@ -2,7 +2,7 @@ import { Formik, Form } from "formik";
 import InputAtom from "../../atom/codeInput/InputAtom";
 const PanelSearch = ({ onChange }) => {
   return (
-    <div className=" flex flex-col gap-3">
+    <div className="w-full flex flex-col gap-3 ">
       <label className="flex   gap-3 ">
         <div>
           <svg
@@ -30,7 +30,7 @@ const PanelSearch = ({ onChange }) => {
         </div>
         <p className=" text-text-form text-[16px]">جستجو دوره</p>
       </label>
-      <div className="w-74 h-10">
+      <div className="w-full h-10">
         <Formik>
           <Form>
             <InputAtom
@@ -41,7 +41,7 @@ const PanelSearch = ({ onChange }) => {
               }}
               placeholder={"جستجو کنید"}
               className={
-                " outline-0  placeholder-form-text-timer p-3 w-74 h-10 rounded-2xl "
+                " outline-0  placeholder-form-text-timer p-3 w-full h-10 rounded-2xl "
               }
             />
           </Form>

@@ -4,7 +4,7 @@ import Footer from "../components/organism/footer/Footer";
 
 function MainLayout() {
   return (
-    <div className="bg-layout-background">
+    <div className="bg-layout-background p-2">
       <Header />
 
       <main>
