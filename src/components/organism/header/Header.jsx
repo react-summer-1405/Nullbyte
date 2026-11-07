@@ -7,9 +7,7 @@ const Header = () => {
   const { data: profileData } = useProfile();
   const location = useLocation();
 
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    !!localStorage.getItem("token")
-  );
+  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
 
   useEffect(() => {
     const handleAuthChange = () => {
@@ -24,7 +22,7 @@ const Header = () => {
   }, []);
 
   const [isDark, setIsDark] = useState(() =>
-    document.documentElement.classList.contains("dark")
+    document.documentElement.classList.contains("dark"),
   );
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);

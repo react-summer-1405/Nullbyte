@@ -68,12 +68,18 @@ export default function NewsAndFilter() {
 
         <div className="min-w-0">
           <SortingHeader
+            isSearching={true}
+            isSearch={true}
             searchQuery={searchQuery}
             onSearchChange={handleSearchChange}
             sortBy={sortBy}
             onSortChange={setSortBy}
             viewMode={viewMode}
             onViewModeChange={setViewMode}
+            label1={"محبوب‌ترین‌ها"}
+            label2={"پربازدیدترین‌ها"}
+            value1={"popular"}
+            value2={"mostViewed"}
           />
 
           <div className="mt-6 overflow-hidden">

@@ -31,9 +31,12 @@ const CodeInput = () => {
       { verifyCode: code, gmail: gmail },
       {
         onSuccess: (response) => {
-          toast.success(response.data.message);
-
-          navigate("/register");
+          if (response.data.success == true) {
+            toast.success(response.data.message);
+            navigate("/register");
+          } else {
+            toast.error(response.data.message);
+          }
         },
         onError: (error) => {
           toast.error(error.response.data.message);

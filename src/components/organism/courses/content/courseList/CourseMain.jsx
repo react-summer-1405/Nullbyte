@@ -7,12 +7,12 @@ import { useCourses } from "../hooks/Usecourses";
 import { setRowsOfPage } from "../../../../store/courses/CoursesStateManagment";
 import SliderCardSkeleton from "../../../../molecule/courseCards/SliderCardSkeleton";
 import CardDefaultSkeleton from "./courseCard/CardDefaultSkeleton";
-
+import Pagination from "../../../../molecule/Pagination/Pagination";
 const CourseMain = () => {
   const dispatch = useDispatch();
   const view = useSelector((state) => state.view.view);
   const [text, setText] = useState("");
-
+  const [currentPage, setCurrentPage] = useState(1);
   const params = useSelector((state) => state.params);
   const { data, isLoading, isFetching } = useCourses(params);
   const showSkeleton = isLoading || isFetching;
@@ -22,6 +22,15 @@ const CourseMain = () => {
     (course.title ?? "").toLowerCase().includes(text.toLowerCase()),
   );
 
+  const handleChange = (page) => {
+    setCurrentPage(page);
+    if (page == 2) {
+      dispatch(setRowsOfPage({ key: "PageNumber", value: 2 }));
+      console.log(page);
+    } else {
+      dispatch(setRowsOfPage({ key: "PageNumber", value: 1 }));
+    }
+  };
   const handleSearch = (value) => {
     dispatch(setRowsOfPage({ key: "RowsOfPage", value: "5" }));
     setText(value);
@@ -29,10 +38,10 @@ const CourseMain = () => {
   };
 
   return (
-    <div className="flex  flex-col gap-10">
+    <div className="flex items-center   border   flex-col gap-10  ">
       <CourseListHeader onChange={handleSearch} />
 
-      <div className=" flex gap-5 flex-wrap   max-h-1000 overflow-auto scrollbar-none flex-row w-auto">
+      <div className=" flex border   flex-wrap items-center lg:justify-between gap-3 w-full   max-h-1000  scrollbar-none ">
         {showSkeleton
           ? Array.from({ length: 6 }).map((_, index) =>
               view === "grid" ? (
@@ -42,7 +51,7 @@ const CourseMain = () => {
                   key={index}
                   className="border 
             max-w-240 max-sm:hidden
-            w-[98%] h-[320px]
+             h-[320px] 
             rounded-2xl bg-form-background drop-shadow-xl
             flex items-center justify-center overflow-hidden
             [&>div]:!w-full
@@ -97,6 +106,17 @@ const CourseMain = () => {
               ),
             )}
       </div>
+      <Pagination
+        totalPages={2}
+        currentPage={currentPage}
+        onPageChange={(page) => {
+          handleChange(page);
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+        }}
+      />
     </div>
   );
 };

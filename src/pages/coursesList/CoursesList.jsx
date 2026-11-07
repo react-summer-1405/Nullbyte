@@ -6,8 +6,8 @@ import HeroSection from "../../components/organism/news list/HeroSection";
 
 const CoursesList = () => {
   return (
-    <div className="  flex   flex-col  relative  ">
-      <div className="flex animate__animated animate__slideInUp flex-col items-center">
+    <div>
+      <div className="flex animate__animated animate__slideInUp  justify-between  flex-col ">
         <HeroSection />
         <CoursesListContent />
       </div>
