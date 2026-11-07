@@ -16,11 +16,11 @@ const showSkeleton = isLoading;
   const response = data?.listOfMyCourses ?? [];
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="w-full flex flex-col gap-8 border">
       <div>
         <h1 className="text-[32px] text-text-form font-bold  ">دوره های من</h1>
       </div>
-      <div className="w-[1070px] h-[690px] relative flex flex-col gap-7 p-5 bg-header-background drop-shadow-2xl rounded-2xl ">
+      <div className="w-full h-full relative flex flex-col gap-7 p-5 bg-header-background drop-shadow-2xl rounded-2xl ">
         <div>
           <PanelSearch />
         </div>

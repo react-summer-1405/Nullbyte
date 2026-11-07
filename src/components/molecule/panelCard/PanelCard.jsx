@@ -9,7 +9,7 @@ const PanelCard = ({
   isButton = true,
 }) => {
   return (
-    <div className="flex justify-between gap-14 items-center">
+    <div className="flex justify-between gap-14 items-center border">
       {" "}
       <div>
         <img className="w-30 h-17" src={Course1} />

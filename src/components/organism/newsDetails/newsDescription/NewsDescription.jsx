@@ -6,8 +6,8 @@ import useNewsDetails from "../../../../core/hooks/useNewsDetail/useNewsDetails"
 export default function NewsDescription() {
   const { newsId } = useParams();
 
-  const { data, isLoading, isFetching, isError } = useNewsDetails(newsId);
-  const showSkeleton = isLoading || isFetching;
+  const { data, isLoading, isError } = useNewsDetails(newsId);
+  const showSkeleton = isLoading ;
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [showButton, setShowButton] = useState(false);
@@ -41,7 +41,7 @@ export default function NewsDescription() {
   if (!showSkeleton && (isError || !news)) return null;
 
   return (
-    <section className="relative about-course h-full ml-0">
+    <section className="relative  h-full ml-0 right-0  w-full ">
       <div className="mb-10 flex flex-col gap-5 max-[800px]:hidden">
         {showSkeleton ? (
           <>
@@ -58,7 +58,7 @@ export default function NewsDescription() {
               {news.title}
             </p>
 
-            <p className="text-[16px] font-normal text-form-text-caption">
+            <p className="text-[16px] min-[2000px]:text-[20px] font-normal text-form-text-caption">
               {news.miniDescribe || ""}
             </p>
           </>
@@ -75,7 +75,7 @@ export default function NewsDescription() {
         )}
 
         <div
-          className={`relative flex flex-col overflow-hidden rounded-[32px]
+          className={`relative flex flex-col overflow-hidden rounded-[32px] 
     bg-form-background px-10 pt-10 pb-30 transition-[max-height]
     duration-1000 ease-in-out shadow-[0px_50px_100px_0px_rgba(72,72,72,0.16)]
     ${isExpanded ? "max-h-[5000px]" : "max-h-[500px]"}
@@ -86,7 +86,7 @@ export default function NewsDescription() {
               {Array.from({ length: 12 }).map((_, index) => (
                 <span
                   key={index}
-                  className="h-4 w-full rounded-md bg-[#E4E4E4]"
+                  className="h-4 w-full rounded-md bg-[#E4E4E4] "
                 />
               ))}
             </div>
@@ -99,7 +99,7 @@ export default function NewsDescription() {
                       return (
                         <h2
                           key={index}
-                          className="text-[24px] font-bold text-text"
+                          className="text-[24px]  font-bold text-text"
                         >
                           {block.data.text}
                         </h2>
@@ -110,7 +110,7 @@ export default function NewsDescription() {
                       return (
                         <p
                           key={index}
-                          className="text-[21px] font-normal leading-9 text-form-text-caption whitespace-pre-line"
+                          className="text-[21px] min-[2000px]:text-[25px] font-normal leading-9 text-form-text-caption whitespace-pre-line"
                         >
                           {block.data.text}
                         </p>

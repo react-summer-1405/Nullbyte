@@ -30,7 +30,7 @@ export default function SimilarNews() {
     (news) =>
       news.addUserFullName === currentNews?.addUserFullName &&
       news.id !== newsId
-  ).slice(0, 3);
+  ).slice(0, 8);
 
   useEffect(() => {
     if (isNewsLoading || isDetailsLoading || isNewsError || isDetailsError) {
@@ -60,7 +60,7 @@ export default function SimilarNews() {
   }
 
   return (
-    <section className="w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10">
+    <section className="w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10 ">
       <div className="flex w-full flex-col items-center">
         <div className="mx-auto w-full max-w-141 px-6">
           <SectionHeader
@@ -70,7 +70,7 @@ export default function SimilarNews() {
           />
         </div>
 
-        <div className="mt-12 flex w-full flex-col items-center justify-center gap-5 min-[1000px]:flex-row">
+        <div className=" flex w-full flex-wrap h-[650px] items-center justify-center gap-5  mb-20 overflow-hidden">
           {similarNews.length === 0 ? (
             <p className="text-text">
               خبر مشابهی از این نویسنده پیدا نشد.
@@ -80,6 +80,7 @@ export default function SimilarNews() {
               <Link
                 key={news.id}
                 to={`/news/${news.id}`}
+                className="mt-30"
               >
                 <LastedNewsCard
                   title={news.title}

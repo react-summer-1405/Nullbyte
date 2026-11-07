@@ -7,7 +7,9 @@ import { useMutation } from "@tanstack/react-query";
 import {
   addCourseToReserved,
   setCourseRating,
-} from "../../../../core/service/Post";
+}
+  from "../../../../core/service/Post";
+import Rating from "@mui/material/Rating";
 import toast from "react-hot-toast";
 
 export default function SideBar({ courseId }) {
@@ -20,7 +22,6 @@ export default function SideBar({ courseId }) {
     data: course,
     isLoading,
     isError,
-    isFetching,
   } = useCourseDetails(courseId);
 
   useEffect(() => {
@@ -28,7 +29,7 @@ export default function SideBar({ courseId }) {
     setHasRated(Boolean(course?.currentUserSetRate));
   }, [course?.currentUserRateNumber, course?.currentUserSetRate]);
 
-  const showSkeleton = isLoading || isFetching;
+  const showSkeleton = isLoading;
 
   if (!showSkeleton && (isError || !course)) return null;
 
@@ -117,11 +118,11 @@ export default function SideBar({ courseId }) {
   const rating = Number(course?.courseRate?.avg ?? course?.courseRate ?? 0);
 
   return (
-    <section className="flex h-auto flex-col gap-8 min-[600px]:w-[300px] lg:w-[350px]">
-      <div className="flex h-auto w-full flex-col items-center justify-center rounded-[20px] bg-form-background px-7 shadow-card">
-        <h1 className="py-5 text-[20px] font-bold text-text">
+    <section className="sticky top-5 z-51 shrink-0 flex h-auto flex-col gap-5 w-full">
+      <div className="flex h-auto w-full flex-col items-start justify-center rounded-[20px] bg-form-background px-7 shadow-card">
+        <h1 className="py-2 text-[20px] min-[2200px]:text-[30px] font-bold text-text">
           {showSkeleton ? (
-            <span className="block h-5 w-32 animate-pulse rounded-md bg-[#E4E4E4]" />
+            <span className="block h-5 w-32 animate-pulse rounded-md bg-[#E4E4E4] py-3" />
           ) : (
             course.title
           )}
@@ -130,7 +131,7 @@ export default function SideBar({ courseId }) {
         {info.map(([title, value, icon]) => (
           <div
             key={title}
-            className="flex h-[70px] w-full items-center justify-between border-b border-[#DDDDDD]"
+            className="flex h-[70px] w-full items-center justify-between border-b border-[#e3e3e38d] "
           >
             <div className="flex items-center gap-2">
               <img
@@ -148,7 +149,7 @@ export default function SideBar({ courseId }) {
               {showSkeleton ? (
                 <span className="h-4 w-16 animate-pulse rounded-md bg-[#E4E4E4]" />
               ) : (
-                <p className="text-[14px] font-bold text-form-text-caption">
+                <p className="text-[14px] min-[2200px]:text-[20px] font-bold text-form-text-caption">
                   {title}
                 </p>
               )}
@@ -157,16 +158,16 @@ export default function SideBar({ courseId }) {
             {showSkeleton ? (
               <span className="h-4 w-16 animate-pulse rounded-md bg-[#E4E4E4]" />
             ) : (
-              <p className="text-[14px] text-text">{value}</p>
+              <p className="text-[14px] min-[2200px]:text-[20px]  text-text">{value}</p>
             )}
           </div>
         ))}
 
-        <div className="m-8 flex w-full items-center justify-between gap-3">
+        <div className="ml-5 my-5 flex w-full items-center justify-between gap-3">
           <Button
             onClick={() => handleReserved(courseId)}
             theme="light_default_primary"
-            className="!mx-0 !mb-0 !mt-0 w-[136px] rounded-4xl p-[12px] text-[16px] font-semibold hover:bg-primary-hover"
+            className="!mx-0 !mb-0 !mt-0 w-[136px] min-[2000px]:w-[170px]  rounded-4xl p-[12px] text-[16px] min-[2200px]:text-[20px] font-semibold hover:bg-primary-hover"
           >
             {showSkeleton ? (
               <span className="block h-4 w-20 animate-pulse rounded-md bg-[#E4E4E4]" />
@@ -177,16 +178,16 @@ export default function SideBar({ courseId }) {
             )}
           </Button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 ">
             {showSkeleton ? (
               <span className="h-5 w-20 animate-pulse rounded-md bg-[#E4E4E4]" />
             ) : (
               <>
-                <p className="text-[22px] font-bold text-form-price">
+                <p className="text-[22px] min-[2200px]:text-[33px]  font-bold text-form-price">
                   {course.cost?.toLocaleString()}
                 </p>
 
-                <p className="text-[20px] font-semibold text-text">تومان</p>
+                <p className="text-[20px] min-[2200px]:text-[33px]  font-semibold text-text">تومان</p>
               </>
             )}
           </div>
@@ -197,7 +198,7 @@ export default function SideBar({ courseId }) {
         to={`/teacherdetails/${course?.teacherId}`}
         className={`block w-full ${showSkeleton ? "pointer-events-none" : ""}`}
       >
-        <div className="flex h-[85px] w-full items-center rounded-[20px] bg-form-background px-7 shadow-card transition-all duration-300 hover:scale-[1.02]">
+        <div className="flex h-[85px] min-[1800px]:py-15 w-full items-center rounded-[20px] bg-form-background px-7 shadow-card transition-all duration-300 hover:scale-[1.02]">
           {showSkeleton ? (
             <div className="h-[64px] w-[64px] shrink-0 animate-pulse rounded-full bg-[#E4E4E4]" />
           ) : (
@@ -208,7 +209,7 @@ export default function SideBar({ courseId }) {
             />
           )}
 
-          <div className="mr-[10px] flex flex-col gap-2">
+          <div className="mr-[10px] flex flex-col gap-2 ">
             {showSkeleton ? (
               <>
                 <span className="h-5 w-32 animate-pulse rounded-md bg-[#E4E4E4]" />
@@ -216,11 +217,11 @@ export default function SideBar({ courseId }) {
               </>
             ) : (
               <>
-                <p className="text-[20px] font-bold text-text">
+                <p className="text-[20px] min-[2200px]:text-[30px]  font-bold text-text">
                   {course.teacherName || "مدرس دوره"}
                 </p>
 
-                <p className="text-[16px] font-bold text-form-text-caption">
+                <p className="text-[16px] min-[2200px]:text-[20px]  font-bold text-form-text-caption">
                   @teacher
                 </p>
               </>
@@ -229,11 +230,11 @@ export default function SideBar({ courseId }) {
         </div>
       </Link>
 
-      <div className="flex h-[85px] w-full flex-col justify-center gap-2 rounded-[20px] bg-form-background px-5 shadow-card">
+      <div className="flex h-[85px] min-[1800px]:py-15 w-full flex-col justify-center gap-2 rounded-[20px] bg-form-background px-5 shadow-card">
         {showSkeleton ? (
           <span className="h-5 w-40 animate-pulse rounded-md bg-[#E4E4E4]" />
         ) : (
-          <p className="text-lg font-bold text-text">رضایت کاربران از دوره</p>
+          <p className="text-lg min-[2200px]:text-[26px]  font-bold text-text">رضایت کاربران از دوره</p>
         )}
 
         <div className="flex w-full items-center justify-between gap-2">
@@ -242,7 +243,7 @@ export default function SideBar({ courseId }) {
           {showSkeleton ? (
             <span className="h-4 w-16 animate-pulse rounded-md bg-[#E4E4E4]" />
           ) : (
-            <p className="text-[16px] text-form-text-caption">
+            <p className="text-[16px] min-[2200px]:text-[20px]  text-form-text-caption">
               {Number(rating.toFixed(1))} امتیاز
             </p>
           )}
@@ -252,25 +253,26 @@ export default function SideBar({ courseId }) {
       <div className="flex h-auto w-full flex-col gap-4 rounded-[20px] bg-form-background p-5 shadow-card">
         <p className="text-lg font-bold text-text">امتیاز شما به این دوره</p>
 
-        <p className="text-[14px] text-form-text-caption">
-          میزان رضایت خود را از ۱ تا ۵ ستاره ثبت کنید.
-        </p>
+        <div className="flex flex-row justify-center items-center gap-10">
+          <div dir="ltr">
+            <Rating
+              value={selectedRating}
+              precision={0.1}
+              size="large"
+              onChange={(event, newValue) => setSelectedRating(newValue ?? 0)}
+              readOnly={Boolean(hasRated || course?.currentUserSetRate)}
+              sx={{
+                fontSize: 30,
+                "& .MuiRating-iconFilled": { color: "#FACC15" },  
+                "& .MuiRating-iconEmpty": { color: "#D1D5DB" },  
+                "& .MuiRating-iconHover": { color: "#FACC15" },   
+              }}
+            />
+          </div>
 
-        <div dir="ltr" className="flex items-center justify-center gap-3">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <button
-              key={star}
-              type="button"
-              onClick={() => setSelectedRating(star)}
-              disabled={hasRated || course?.currentUserSetRate}
-              className={`text-3xl transition hover:scale-110 disabled:cursor-not-allowed disabled:opacity-50 ${
-                star <= selectedRating ? "text-yellow-400" : "text-gray-300"
-              }`}
-              aria-label={`امتیاز ${star} از 5`}
-            >
-              ★
-            </button>
-          ))}
+          <p className="text-[18px] min-[2200px]:text-[20px] font-bold text-form-text-caption">
+            {Number(selectedRating.toFixed(2))} از 5
+          </p>
         </div>
 
         <Button
@@ -281,7 +283,7 @@ export default function SideBar({ courseId }) {
             course?.currentUserSetRate
           }
           theme="light_default_primary"
-          className="!mx-0 !mb-0 !mt-0 w-full rounded-4xl p-[12px] text-[16px] font-semibold hover:bg-primary-hover"
+          className="!mx-0 !mb-0 !mt-0 w-full rounded-4xl  p-[12px] text-[16px] min-[2200px]:text-[20px]  font-semibold hover:bg-primary-hover"
         >
           {isRatingPending
             ? "در حال ثبت..."

@@ -188,3 +188,39 @@ export const twoStepVerify = async (values) => {
   const response = await apiClient.put("/SharePanel/EditSecurity", values);
   return response;
 };
+
+export const addNewsFavorite = async (newsId) => {
+  const response = await apiClient.post("/News/AddFavoriteNews", null, {
+    params: {
+      NewsId: newsId,
+    },
+  });
+
+  return response.data;
+};
+
+export const deleteNewsFavorite = async (favoriteId) => {
+  const response = await apiClient.delete("/News/DeleteFavoriteNews", {
+    data: {
+      deleteEntityId: favoriteId,
+    },
+  });
+
+  return response.data;
+};
+
+export const addCourseFavorite = async (courseId) => {
+  const response = await apiClient.post("/Course/AddCourseFavorite", {
+    courseId,
+  });
+  return response.data;
+};
+
+export const deleteCourseFavorite = async (favoriteId) => {
+  const formData = new FormData();
+  formData.append("CourseFavoriteId", favoriteId);
+  const response = await apiClient.delete("/Course/DeleteCourseFavorite", {
+    data: formData,
+  });
+  return response.data;
+};

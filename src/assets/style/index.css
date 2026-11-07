@@ -741,7 +741,6 @@ html:not(.dark)::view-transition-new(root) {
 
 .about-course {
   width: 100%;
-  max-width: 1650px;
 }
 
 .about-course__img {
