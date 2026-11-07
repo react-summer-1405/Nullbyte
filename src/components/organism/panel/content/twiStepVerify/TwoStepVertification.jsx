@@ -1,0 +1,109 @@
+import { Form, Formik, ErrorMessage } from "formik";
+import InputAtom from "../../../../atom/codeInput/InputAtom";
+import * as Yup from "yup";
+import CheckBox from "../../../../atom/codeInput/CheckBox";
+import Button from "../../../../atom/button/Button";
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { twoStepVerify } from "../../../../../core/service/Post";
+import toast from "react-hot-toast";
+const TwoStepVertification = () => {
+  const [twoStepAuth, settwoStepAuth] = useState(false);
+  const validation = Yup.object({
+    recoveryEmail: Yup.string().email().required("بخش مورد نظر را تکمیل کنید"),
+    telegramUsername: Yup.string().required("بخش مورد نظر را تکمیل کنید"),
+  });
+
+  const { mutate, isPending } = useMutation({ mutationFn: twoStepVerify });
+  const handleDataSubmit = (values) => {
+    mutate(
+      { ...values, twoStepAuth },
+      {
+        onSuccess: (response) => {
+          if (response.data.success) {
+            toast.success(response.data.message);
+          } else {
+            toast.error(response.data.message);
+          }
+        },
+        onError: (error) => {
+          toast.error(
+            error?.response?.data?.message || "خطایی رخ داده دوباره تلاش کنید",
+          );
+        },
+      },
+    );
+  };
+  return (
+    <div>
+      <Formik
+        validationSchema={validation}
+        initialValues={{ recoveryEmail: "", telegramUsername: "" }}
+        onSubmit={(values) => {
+          handleDataSubmit(values);
+        }}
+      >
+        <Form>
+          <div className="flex flex-col p-4 gap-5 justify-center items-start">
+            <div className="flex gap-15">
+              <div className="w-110 flex flex-col gap-3  ">
+                <label className="text-text-form  text-[16px] ">
+                  ایمیل جایگزین
+                </label>
+                <InputAtom
+                  name={"recoveryEmail"}
+                  placeholder={"ایمیل جایگزین را وارد کتید"}
+                  className={
+                    " outline-none rounded-xl text-text-form p-3 placeholder:text-text-caption h-12"
+                  }
+                ></InputAtom>
+                <ErrorMessage
+                  component={"div"}
+                  className="text-danger-neutral p-1"
+                  name="recoveryEmail"
+                />
+              </div>
+              <div>
+                <div className="w-110 flex flex-col gap-3  ">
+                  <label className="text-text-form  text-[16px] ">
+                    نام کاربری تلگرام
+                  </label>
+                  <InputAtom
+                    name={"telegramUsername"}
+                    placeholder={"نام کاربری تلگرام را وارد کنید"}
+                    className={
+                      " outline-none rounded-xl text-text-form p-3 placeholder:text-text-caption h-12"
+                    }
+                  ></InputAtom>
+                  <ErrorMessage
+                    component={"div"}
+                    className="text-danger-neutral p-1"
+                    name="telegramUsername"
+                  />
+                </div>
+              </div>
+            </div>
+            <CheckBox
+              setrememberMe={settwoStepAuth}
+              rememberMe={twoStepAuth}
+              className={"text-text-form relative p-0 "}
+              text={"مایل به ورود دو مرحله ای هستم"}
+            />
+            <Button
+              theme={"light_default_primary"}
+              type={"submit"}
+              disabled={isPending}
+              className={
+                "bg-primary-default  relative  top-10 disabled:cursor-not-allowed  text-white rounded-2xl"
+              }
+            >
+              ذخیره تغییرات امنیتی
+            </Button>
+          </div>
+        </Form>
+      </Formik>
+    </div>
+  );
+};
+
+export default TwoStepVertification;

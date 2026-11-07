@@ -9,7 +9,7 @@ import closeEye from "../../../assets/icon/eye.png";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { loginVerify } from "../../../core/service/Post";
-import toast, { Toaster } from "react-hot-toast";
+import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
 import * as Yup from "yup";
 const useVerifyLogin = () => {
@@ -25,13 +25,16 @@ const LoginForm = () => {
 
   const validation = Yup.object({
     phoneOrGmail: Yup.string().required("فیلد نمی تواند خالی باشد"),
+    password: Yup.string().required("فیلد نمی تواند خالی باشد"),
   });
 
   const { mutate, isPending } = useVerifyLogin();
 
   const handleDataSubmit = (values) => {
+    const loading = toast.loading("لطفا منتظر بمانید...");
     mutate(values, {
       onSuccess: (response) => {
+        toast.dismiss(loading);
         console.log("اطلاعات ورود کاربر:", response.data);
 
         toast.success(response.data.message);
@@ -40,7 +43,7 @@ const LoginForm = () => {
       },
       onError: (error) => {
         console.log("خطای ورود:", error);
-
+        toast.dismiss(loading);
         toast.error(error.response.data.message);
       },
     });
@@ -74,31 +77,38 @@ const LoginForm = () => {
               >
                 <img src={userIcon} />
               </InputAtom>
-              <Toaster>
-                {<ErrorMessage name="phoneOrGmail" component={"div"} />}
-              </Toaster>
+              <ErrorMessage
+                className="text-danger-neutral p-1"
+                name="phoneOrGmail"
+                component={"div"}
+              />
             </div>
-
-            <InputAtom
-              them={"default"}
-              name="password"
-              className="
-                 box-border
-                rounded-xl text-[16px] flex
+            <div>
+              <InputAtom
+                them={"default"}
+                name="password"
+                className="
+                rounded-xl  text-[16px] flex
                 outline-none h-12.25
               "
-              type={show ? "text" : "password"}
-              placeholder={"رمز عبور"}
-            >
-              <img src={passwordIcon} />
-              <img
-                onClick={() => {
-                  setshow((prev) => !prev);
-                }}
-                src={show ? eye : closeEye}
-                className="relative bottom-5 right-85 opacity-50 cursor-pointer"
+                type={show ? "text" : "password"}
+                placeholder={"رمز عبور"}
+              >
+                <img src={passwordIcon} />
+                <img
+                  onClick={() => {
+                    setshow((prev) => !prev);
+                  }}
+                  src={show ? eye : closeEye}
+                  className="relative bottom-5 right-85 opacity-50 cursor-pointer"
+                />
+              </InputAtom>
+              <ErrorMessage
+                className="text-danger-neutral p-1"
+                name="password"
+                component={"div"}
               />
-            </InputAtom>
+            </div>
           </div>
 
           <div className="w-full flex justify-center ">

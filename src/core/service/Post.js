@@ -159,8 +159,6 @@ export const addCourseToReserved = async (values) => {
   return response;
 };
 
-
-
 export const setCourseRating = async (courseId, rateNumber) => {
   const response = await apiClient.post("/Course/SetCourseRating", null, {
     params: {
@@ -172,9 +170,6 @@ export const setCourseRating = async (courseId, rateNumber) => {
   return response.data;
 };
 
-
-
-
 export const setNewsRating = async (newsId, rateNumber) => {
   const response = await apiClient.post("/News/NewsRate", null, {
     params: {
@@ -184,4 +179,12 @@ export const setNewsRating = async (newsId, rateNumber) => {
   });
 
   return response.data;
+};
+export const changePassword = async (value) => {
+  const response = await apiClient.post("/SharePanel/ChangePassword", value);
+  return response;
+};
+export const twoStepVerify = async (values) => {
+  const response = await apiClient.put("/SharePanel/EditSecurity", values);
+  return response;
 };

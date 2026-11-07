@@ -1,3 +1,4 @@
+import Pagination from "../../../../molecule/Pagination/Pagination";
 import teacherImg from "../../../../../../public/images/teacher.png";
 const TeacherCard = ({ name, category, courseCount, onClick }) => {
   return (
@@ -13,6 +14,7 @@ const TeacherCard = ({ name, category, courseCount, onClick }) => {
           {`تعداد دوره ها:${courseCount}`}{" "}
         </p>
       </div>
+      <Pagination totalPages={1} currentPage={1} />
     </div>
   );
 };

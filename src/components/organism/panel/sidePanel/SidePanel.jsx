@@ -231,6 +231,48 @@ const SidePanel = () => {
             </Button>
           </NavLink>
           <NavLink
+            to={"/twostepverify"}
+            className={({ isActive }) =>
+              `w-57 h-14 rounded-full ${isActive ? "bg-primary-default text-white" : ""} justify-start px-5 items-center   `
+            }
+          >
+            <Button>
+              <span className="relative left-2">
+                <svg
+                  width="22"
+                  height="26"
+                  viewBox="0 0 18 22"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className={({ isActive }) =>
+                    `w-57 h-14 rounded-full ${isActive ? "bg-primary-default text-white" : ""} justify-start px-5 items-center   `
+                  }
+                >
+                  <path
+                    d="M11.241 14.25H11.25M6.25 14.25H6.25897"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M8.75 20.75C7.1653 20.75 5.72627 20.716 4.30966 20.6509C2.62613 20.5735 1.24269 19.265 1.01781 17.5947C0.871046 16.5047 0.75 15.3876 0.75 14.25C0.75 13.1124 0.871046 11.9953 1.01781 10.9053C1.24269 9.23502 2.62613 7.92649 4.30966 7.84909C5.72627 7.78397 7.1653 7.75 8.75 7.75C10.3347 7.75 11.7737 7.78397 13.1903 7.84909C14.8739 7.92649 16.2573 9.23502 16.4822 10.9053C16.629 11.9953 16.75 13.1124 16.75 14.25C16.75 15.3876 16.629 16.5047 16.4822 17.5947C16.2573 19.265 14.8739 20.5735 13.1903 20.6509C11.7737 20.716 10.3347 20.75 8.75 20.75Z"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M4.25 7.75V5.25C4.25 2.76472 6.26472 0.75 8.75 0.75C11.2353 0.75 13.25 2.76472 13.25 5.25V7.75"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke="currentColor"
+                  />
+                </svg>
+              </span>
+              <p className="focus:text-white text-[18px]">تنظیمات امنیتی</p>
+            </Button>{" "}
+          </NavLink>
+          <NavLink
             to={"/profile"}
             className={({ isActive }) =>
               `w-57 h-14 rounded-full ${isActive ? "bg-primary-default text-white" : ""} justify-start px-5 items-center   `
