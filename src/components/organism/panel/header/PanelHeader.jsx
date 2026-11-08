@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import useProfile from "../../../../core/hooks/useProfile";
 
-const PanelHeader = ({ userName, userEmail }) => {
+const PanelHeader = ({ userName, userLastName,phoneNumber }) => {
   const themeButtonRef = useRef(null);
 
   const [isDark, setIsDark] = useState(() =>
@@ -42,15 +42,29 @@ const PanelHeader = ({ userName, userEmail }) => {
   return (
     <div className=" w-full flex justify-between items-center p-3 bg-header-background drop-shadow-2xl rounded-2xl h-20  ">
       <div className="flex justify-center items-center gap-3">
+            <a
+              href="/"
+              aria-label="آکادمی کدنویسی بحر"
+              className="max-[500px]:block hidden"
+            >
+            <img
+                src="/public/Logo.png"
+                alt="آکادمی کدنویسی بحر"
+                className="w-[45px] h-[44px]"
+            />    
+        
+        
+            
+            </a>
         <img
             src={profileData?.currentPictureAddress ||"/images/Profile(1).png"}
             alt="پروفایل کاربر"
             className="h-14 w-14 rounded-full object-cover max-[800px]:h-11 max-[800px]:w-11 "
          />
         <div className="flex flex-col ">
-          <h2 className="font-bold text-text-form text-[20px] ">{userName}</h2>
-          <p className="font-bold text-[16px] text-text-describe ">
-            {userEmail}
+          <h2 className="font-bold text-text-form text-[20px] max-[550px]:text-[18px]">{userName} {userLastName}</h2>
+          <p className="font-bold text-[16px] text-text-describe max-[550px]:text-[14px] max-[550px]:hidden">
+            {phoneNumber}
           </p>
         </div>
       </div>

@@ -7,6 +7,7 @@ import { useUserInfo } from "../../core/hooks/useUserInfo";
 const PanelLayout = () => {
   const { data } = useUserInfo();
   const info = data ?? [];
+  console.log("User Info:", info);
 
   return (
     <div className="bg-panel-profile-background min-h-dvh">
@@ -16,7 +17,7 @@ const PanelLayout = () => {
         </div>
 
         <div className="w-full flex items-center flex-col gap-6 pb-24 min-[501px]:pb-0">
-          <PanelHeader userName={info.fName} userEmail={info.userName} />
+          <PanelHeader userName={info.fName} phoneNumber={info.phoneNumber} userLastName={info.lName} />
 
           <div className="flex w-full flex-col">
             <Outlet />

@@ -1,6 +1,38 @@
 import Button from "../../atom/button/Button";
 import Course1 from "../../../../public/images/1001Rec.png";
 
+const getDescriptionText = (description) => {
+  if (!description) return "";
+
+  try {
+    const parsed = JSON.parse(description);
+
+    if (parsed.blocks) {
+      return parsed.blocks
+        .map((block) => {
+          if (block.type === "paragraph") {
+            return block.data.text;
+          }
+
+          if (block.type === "header") {
+            return block.data.text;
+          }
+
+          if (block.type === "list") {
+            return block.data.items.join(" ");
+          }
+
+          return "";
+        })
+        .filter(Boolean)
+        .join(" ");
+    }
+
+    return description;
+  } catch {
+    return description;
+  }
+};
 const PanelCard = ({
   title,
   miniDescribe,
@@ -9,25 +41,29 @@ const PanelCard = ({
   isButton = true,
 }) => {
   return (
-    <div className="flex justify-between gap-14 items-center border">
+    <div className="w-[90%] flex justify-between gap-2 items-center  ">
       {" "}
-      <div>
-        <img className="w-30 h-17" src={Course1} />
+      <div className="w-full flex justify-start gap-5 items-center  ">
+        <div className="w-[100px]  h-[100px] shrink-0 " >
+          <img className="w-[100%] h-[100%]" src={Course1} />
+        </div>
+        <div className="flex max-[500px]:flex-col items-start gap-3 max-[500px]:w-[150px] w-full shrink-0">
+          <p className=" w-full  text-right  line-clamp-2 max-[500px]:line-clamp-1 text-[20px] max-[500px]:text-[12px] font-bold  text-text-form  ">
+            {title}
+          </p>
+          <p className="  w-full   line-clamp-3 max-[500px]:line-clamp-2  text-[16px] max-[500px]:text-[11px] text-text-describe ">
+            {getDescriptionText(miniDescribe)}
+          </p>
+          <p className="  w-full   text-[18px] max-[500px]:text-[12px] font-bold  text-text-form ">
+            {teacherName}
+          </p>        
+        </div>        
       </div>
-      <p className="w-[118px] h-[30px] text-right  line-clamp-1 text-[20px] text-text-form   ">
-        {title}
-      </p>
-      <p className=" w-[228px] h-6 line-clamp-1  text-[16px] text-text-describe ">
-        {miniDescribe}
-      </p>
-      <p className=" w-[141px] h-6 text-[16px] text-text-form ">
-        {teacherName}
-      </p>
       {isButton && (
         <Button
           theme={"default"}
           className={
-            "w-[143px] flex justify-center items-center bg-primary-default h-10 rounded-full "
+            "w-[143px] flex justify-center items-center bg-primary-default h-10 rounded-full  max-[500px]:hidden "
           }
         >
           <p className="text-[16px] text-white font-bold ">{text}</p>{" "}

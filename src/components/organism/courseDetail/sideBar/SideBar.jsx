@@ -7,14 +7,14 @@ import { useMutation } from "@tanstack/react-query";
 import {
   addCourseToReserved,
   setCourseRating,
-}
-  from "../../../../core/service/Post";
+}from "../../../../core/service/Post";
+import { useQueryClient } from "@tanstack/react-query";
 import Rating from "@mui/material/Rating";
 import toast from "react-hot-toast";
 
 export default function SideBar({ courseId }) {
   const navigate = useNavigate();
-
+  const queryClient = useQueryClient();
   const [selectedRating, setSelectedRating] = useState(0);
   const [hasRated, setHasRated] = useState(false);
 
@@ -56,26 +56,37 @@ export default function SideBar({ courseId }) {
     ],
   ];
 
-  const { mutate, isPending } = useMutation({
-    mutationFn: addCourseToReserved,
-  });
+const { mutate, isPending } = useMutation({
+  mutationFn: addCourseToReserved,
+});
 
-  const handleReserved = (id) => {
-    mutate(
-      { courseId: id },
-      {
-        onSuccess: (res) => {
-          toast.success(res);
-          navigate("/userreserved");
-        },
-        onError: (error) => {
-          toast.error(
-            error?.response?.data?.message || "رزرو دوره با خطا مواجه شد.",
-          );
-        },
+const handleReserved = (id) => {
+  mutate(
+    { courseId: id },
+    {
+      onSuccess: (res) => {
+        const message =
+          typeof res?.data === "string"
+            ? res.data
+            : res?.data?.message || "رزرو دوره با موفقیت انجام شد";
+
+        toast.success(message);
+
+        queryClient.invalidateQueries({
+          queryKey: ["courseReserved"],
+        });
+
+        navigate("/userreserved");
       },
-    );
-  };
+
+      onError: (error) => {
+        toast.error(
+          error?.response?.data?.message || "رزرو دوره با خطا مواجه شد.",
+        );
+      },
+    },
+  );
+};
 
   const {
     mutate: submitRating,

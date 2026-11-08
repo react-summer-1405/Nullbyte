@@ -16,7 +16,7 @@ const MobilePanelNav = () => {
 
   return (
     <>
-      {/* منوی بازشونده */}
+
       {isMenuOpen && (
         <>
           <div
@@ -24,7 +24,7 @@ const MobilePanelNav = () => {
             className="fixed inset-0 z-40 bg-black/30"
           />
 
-          <div className="fixed bottom-24 left-4 right-4 z-50 rounded-3xl bg-header-background p-4 shadow-2xl">
+          <div className="fixed bottom-24 left-4 right-4 z-50 rounded-2xl bg-header-background p-4 shadow-2xl">
             <div className="flex flex-col gap-3">
               <NavLink
                 to="/userfavoritecourses"
@@ -53,41 +53,41 @@ const MobilePanelNav = () => {
         </>
       )}
 
-      {/* نوار پایین موبایل */}
-      <div className="fixed bottom-3 left-3 right-3 z-50 flex h-16 items-center justify-around rounded-full bg-header-background shadow-xl">
+
+      <div className="fixed bottom-3 left-3 right-3 z-50 flex h-20 items-center justify-around rounded-[30px] bg-header-background shadow-2xl">
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           className={`flex h-12 w-12 items-center justify-center rounded-full ${
-            isMenuOpen ? "bg-primary-default text-white" : "text-text-form"
+            isMenuOpen ? " text-text-form" : "text-text-form"
           }`}
         >
           <svg
-            width="24"
-            height="24"
+            width="30"
+            height="30"
             viewBox="0 0 24 24"
             fill="currentColor"
           >
-            <circle cx="5" cy="12" r="1.5" />
-            <circle cx="12" cy="12" r="1.5" />
-            <circle cx="19" cy="12" r="1.5" />
+            <circle cx="5" cy="12" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="19" cy="12" r="2" />
           </svg>
         </button>
 
         <NavLink
           to="/profile"
           className={({ isActive }) =>
-            `flex h-12 w-12 items-center justify-center rounded-full ${
+            `flex h-16 w-16 items-center justify-center rounded-full ${
               isActive ? "bg-primary-default text-white" : "text-text-form"
             }`
           }
         >
           <svg
-            width="24"
-            height="24"
+            width="30"
+            height="30"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.5"
+            strokeWidth="2"
           >
             <circle cx="12" cy="8" r="4" />
             <path d="M4 21c0-4 3.5-6 8-6s8 2 8 6" />
@@ -97,70 +97,134 @@ const MobilePanelNav = () => {
         <NavLink
           to="/userreserved"
           className={({ isActive }) =>
-            `flex h-12 w-12 items-center justify-center rounded-full ${
+            `flex h-16 w-16 items-center justify-center rounded-full ${
               isActive ? "bg-primary-default text-white" : "text-text-form"
             }`
           }
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M12 2l2 3 4-1 1 4 3 2-2 3 1 4-4 1-2 3-3-2-4 1-1-4-3-2 2-3-1-4 4-1z" />
-            <path d="M12 8v4l3 2" />
-          </svg>
+          <span>
+                <svg
+                  width="30"
+                  height="30"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className={({ isActive }) =>
+                    `text-viewCard-icon ${isActive ? " text-white" : ""}`
+                  }
+                >
+                  <path
+                    d="M16.3083 4.38394C15.7173 4.38394 15.4217 4.38394 15.1525 4.28405C15.1151 4.27017 15.0783 4.25491 15.042 4.23828C14.781 4.11855 14.5721 3.90959 14.1541 3.49167C13.1922 2.52977 12.7113 2.04882 12.1195 2.00447C12.04 1.99851 11.96 1.99851 11.8805 2.00447C11.2887 2.04882 10.8077 2.52977 9.84585 3.49166C9.42793 3.90959 9.21897 4.11855 8.95797 4.23828C8.92172 4.25491 8.88486 4.27017 8.84747 4.28405C8.57825 4.38394 8.28273 4.38394 7.69171 4.38394H7.58269C6.07478 4.38394 5.32083 4.38394 4.85239 4.85239C4.38394 5.32083 4.38394 6.07478 4.38394 7.58269V7.69171C4.38394 8.28273 4.38394 8.57825 4.28405 8.84747C4.27017 8.88486 4.25491 8.92172 4.23828 8.95797C4.11855 9.21897 3.90959 9.42793 3.49166 9.84585C2.52977 10.8077 2.04882 11.2887 2.00447 11.8805C1.99851 11.96 1.99851 12.04 2.00447 12.1195C2.04882 12.7113 2.52977 13.1922 3.49166 14.1541C3.90959 14.5721 4.11855 14.781 4.23828 15.042C4.25491 15.0783 4.27017 15.1151 4.28405 15.1525C4.38394 15.4217 4.38394 15.7173 4.38394 16.3083V16.4173C4.38394 17.9252 4.38394 18.6792 4.85239 19.1476C5.32083 19.6161 6.07478 19.6161 7.58269 19.6161H7.69171C8.28273 19.6161 8.57825 19.6161 8.84747 19.7159C8.88486 19.7298 8.92172 19.7451 8.95797 19.7617C9.21897 19.8815 9.42793 20.0904 9.84585 20.5083C10.8077 21.4702 11.2887 21.9512 11.8805 21.9955C11.96 22.0015 12.04 22.0015 12.1195 21.9955C12.7113 21.9512 13.1922 21.4702 14.1541 20.5083C14.5721 20.0904 14.781 19.8815 15.042 19.7617C15.0783 19.7451 15.1151 19.7298 15.1525 19.7159C15.4217 19.6161 15.7173 19.6161 16.3083 19.6161H16.4173C17.9252 19.6161 18.6792 19.6161 19.1476 19.1476C19.6161 18.6792 19.6161 17.9252 19.6161 16.4173V16.3083C19.6161 15.7173 19.6161 15.4217 19.7159 15.1525C19.7298 15.1151 19.7451 15.0783 19.7617 15.042C19.8815 14.781 20.0904 14.5721 20.5083 14.1541C21.4702 13.1922 21.9512 12.7113 21.9955 12.1195C22.0015 12.04 22.0015 11.96 21.9955 11.8805C21.9512 11.2887 21.4702 10.8077 20.5083 9.84585C20.0904 9.42793 19.8815 9.21897 19.7617 8.95797C19.7451 8.92172 19.7298 8.88486 19.7159 8.84747C19.6161 8.57825 19.6161 8.28273 19.6161 7.69171V7.58269C19.6161 6.07478 19.6161 5.32083 19.1476 4.85239C18.6792 4.38394 17.9252 4.38394 16.4173 4.38394H16.3083Z"
+                    stroke-width="2"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M12 8V12L14.8037 13.5"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke="currentColor"
+                  />
+                </svg>
+              </span>
         </NavLink>
 
         <NavLink
           to="/usercourses"
           className={({ isActive }) =>
-            `flex h-12 w-12 items-center justify-center rounded-full ${
+            `flex h-16 w-16 items-center justify-center rounded-full ${
               isActive ? "bg-primary-default text-white" : "text-text-form"
             }`
           }
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M5 3h14v18H5z" />
-            <path d="M8 7h8M8 11h8M8 15h5" />
-          </svg>
+                        <span>
+                <svg
+                  width="30"
+                  height="30"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className={({ isActive }) =>
+                    `text-viewCard-icon ${isActive ? " text-white" : ""}`
+                  }
+                >
+                  <path
+                    d="M20.5 16.9286V10C20.5 6.22876 20.5 4.34315 19.3284 3.17157C18.1569 2 16.2712 2 12.5 2H11.5C7.72876 2 5.84315 2 4.67157 3.17157C3.5 4.34315 3.5 6.22876 3.5 10V19.5"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M20.5 17H6C4.61929 17 3.5 18.1193 3.5 19.5C3.5 20.8807 4.61929 22 6 22H20.5"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M20.5 22C19.1193 22 18 20.8807 18 19.5C18 18.1193 19.1193 17 20.5 17"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M15 7H9"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M12 11H9"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke="currentColor"
+                  />
+                </svg>
+              </span>
         </NavLink>
 
         <NavLink
           to="/dashboard"
           className={({ isActive }) =>
-            `flex h-12 w-12 items-center justify-center rounded-full ${
+            `flex h-16 w-16 items-center justify-center rounded-full ${
               isActive ? "bg-primary-default text-white" : "text-text-form"
             }`
           }
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          >
-            <rect x="3" y="3" width="8" height="8" rx="2" />
-            <rect x="13" y="3" width="8" height="8" rx="2" />
-            <rect x="3" y="13" width="8" height="8" rx="2" />
-            <rect x="13" y="13" width="8" height="8" rx="2" />
-          </svg>
+          <span>
+                <svg
+                  width="30"
+                  height="30"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className={({ isActive }) =>
+                    `text-viewCard-icon ${isActive ? " text-white" : ""}`
+                  }
+                >
+                  <path
+                    d="M22 6.25C22 8.59721 20.0972 10.5 17.75 10.5C15.4028 10.5 13.5 8.59721 13.5 6.25C13.5 3.90279 15.4028 2 17.75 2C20.0972 2 22 3.90279 22 6.25Z"
+                    stroke-width="2"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M10.5 6.25C10.5 8.59721 8.59721 10.5 6.25 10.5C3.90279 10.5 2 8.59721 2 6.25C2 3.90279 3.90279 2 6.25 2C8.59721 2 10.5 3.90279 10.5 6.25Z"
+                    stroke-width="2"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M22 17.75C22 20.0972 20.0972 22 17.75 22C15.4028 22 13.5 20.0972 13.5 17.75C13.5 15.4028 15.4028 13.5 17.75 13.5C20.0972 13.5 22 15.4028 22 17.75Z"
+                    stroke-width="2"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M10.5 17.75C10.5 20.0972 8.59721 22 6.25 22C3.90279 22 2 20.0972 2 17.75C2 15.4028 3.90279 13.5 6.25 13.5C8.59721 13.5 10.5 15.4028 10.5 17.75Z"
+                    stroke-width="2"
+                    stroke="currentColor"
+                  />
+                </svg>
+              </span>
         </NavLink>
       </div>
     </>
