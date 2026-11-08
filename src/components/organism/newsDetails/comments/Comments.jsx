@@ -39,9 +39,8 @@ export default function Comments() {
     data: comments = emptyComments,
     isLoading,
     isError,
-    isFetching,
   } = useNewsComments(newsId);
-  const showSkeleton = isLoading || isFetching;
+  const showSkeleton = isLoading ;
 
   const {
     data: replies = [],
@@ -221,7 +220,7 @@ export default function Comments() {
   }
 
   return (
-    <section dir="rtl" className="relative max-w-[600px] pb-10">
+    <section dir="rtl" className="relative  pb-10">
       {message && (
         <p
           role="status"
@@ -251,7 +250,7 @@ export default function Comments() {
         >
           <img
             className="h-[24px] w-[24px]"
-            src="/CourseDetail/comment add-02.png"
+            src="/CourseDetail/comment add-02.png "
             alt=""
           />
 
@@ -393,7 +392,7 @@ export default function Comments() {
                         className="flex items-center gap-2"
                       >
                         <img
-                          className="h-6 w-6 dark:hidden"
+                          className="h-6 w-6 dark:hidden cursor-pointer"
                           src={
                             isLiked
                               ? "/CourseDetail/like-active.png"
@@ -403,7 +402,7 @@ export default function Comments() {
                         />
 
                         <img
-                          className="hidden h-6 w-6 dark:block"
+                          className="hidden h-6 w-6 dark:block cursor-pointer"
                           src={
                             isLiked
                               ? "/CourseDetail/like-dark-active.png"
@@ -423,7 +422,7 @@ export default function Comments() {
                         className="flex items-center gap-2"
                       >
                         <img
-                          className="h-6 w-6 dark:hidden"
+                          className="h-6 w-6 dark:hidden cursor-pointer"
                           src={
                             isDisliked
                               ? "/CourseDetail/dislike-active.png"
@@ -433,7 +432,7 @@ export default function Comments() {
                         />
 
                         <img
-                          className="hidden h-6 w-6 dark:block"
+                          className="hidden h-6 w-6 dark:block cursor-pointer"
                           src={
                             isDisliked
                               ? "/CourseDetail/dislike-dark-active.png"
@@ -451,10 +450,10 @@ export default function Comments() {
                     <button
                       type="button"
                       onClick={() => handleReplyClick(comment.id)}
-                      className="flex items-center gap-2 text-sm text-text"
+                      className="flex items-center gap-2 text-sm text-text cursor-pointer"
                     >
                       <img
-                        src="/CourseDetail/reply.png"
+                        src="/CourseDetail/reply.png "
                         alt="پاسخ"
                         className="h-5 w-5 dark:hidden"
                       />

@@ -23,6 +23,8 @@ export default function NewsAndFilter() {
     selectedCategory,
   );
 
+  const showSkeleton = isLoading;
+
   const itemsPerPage = 12;
 
   const currentNews = data?.news ?? [];
@@ -64,101 +66,74 @@ export default function NewsAndFilter() {
           />
         </div>
 
-        {/* News */}
         <div className="min-w-0">
           <SortingHeader
+            isSearching={true}
+            isSearch={true}
             searchQuery={searchQuery}
             onSearchChange={handleSearchChange}
             sortBy={sortBy}
             onSortChange={setSortBy}
             viewMode={viewMode}
             onViewModeChange={setViewMode}
-            isLoading={isLoading || isFetching}
-            mobileFilters={
-              <NewsFilter
-                selectedCategory={selectedCategory}
-                onCategoriesChange={(id) => {
-                  setSelectedCategory(id);
-                  setCurrentPage(1);
-                }}
-                showSearch={false}
-              />
-            }
+            label1={"محبوب‌ترین‌ها"}
+            label2={"پربازدیدترین‌ها"}
+            value1={"popular"}
+            value2={"mostViewed"}
           />
 
-          <>
-            <LayoutGroup>
-              <motion.div
-                layout
-                className={`mt-6 grid gap-4 ${
-                  viewMode === "grid"
-                    ? "grid-cols-1 min-[1400px]:grid-cols-3"
-                    : "grid-cols-1"
-                }`}
-                transition={{
-                  layout: {
-                    duration: 0.85,
-                    ease: [0.22, 1, 0.36, 1],
-                  },
-                }}
-              >
-                {isLoading || isFetching
-                  ? Array.from({ length: 12 }).map((_, index) => (
-                      <motion.div
-                        key={`skeleton-${index}`}
-                        className="min-w-0 [&>div]:!w-full [&>div]:!h-[491px] min-[1000px]:[&>div]:!h-[420px]"
-                      >
-                        <LastedNewsCardSkeleton />
-                      </motion.div>
-                    ))
-                  : sortedNews.map((item, index) => (
-                      <motion.div
-                        key={item.id ?? index}
-                        onClick={() => navigate(`/news/${item.id}`)}
-                        layout
-                        initial={false}
-                        animate={{
-                          opacity: viewMode === "grid" ? 1 : 0.9,
-                        }}
-                        transition={{
-                          layout: {
-                            duration: 0.9,
-                            ease: [0.22, 1, 0.36, 1],
-                          },
-                          opacity: {
-                            duration: 0.3,
-                          },
-                        }}
-                        className="[&>div]:!w-full min-w-0 [&>div]:hover:!w-full  cursor-pointer"
-                      >
-                        <LastedNewsCard
-                          title={item.title}
-                          description={
-                            item.miniDescribe?.length > 60
-                              ? item.miniDescribe.slice(0, 60) + "..."
-                              : item.miniDescribe
-                          }
-                          image={item.currentImageAddress}
-                          views={item.currentView ?? 0}
-                          category={item.newsCatregoryName}
-                        />
-                      </motion.div>
-                    ))}
-              </motion.div>
-            </LayoutGroup>
+          <div className="mt-6 overflow-hidden">
+            <div
+              className={`grid gap-4 ${
+                viewMode === "grid"
+                  ? "grid-cols-1 min-[1400px]:grid-cols-3"
+                  : "grid-cols-1"
+              }`}
+            >
+              {showSkeleton
+                ? Array.from({ length: 12 }).map((_, index) => (
+                    <div
+                      key={`skeleton-${index}`}
+                      className="min-w-0 [&>div]:!w-full [&>div]:!h-[491px] min-[1000px]:[&>div]:!h-[420px]"
+                    >
+                      <LastedNewsCardSkeleton />
+                    </div>
+                  ))
+                : sortedNews.map((item, index) => (
+                    <div
+                      key={`${viewMode}-${item.id ?? index}`}
+                      onClick={() => navigate(`/news/${item.id}`)}
+                      className="min-w-0 cursor-pointer [&>div]:!w-full [&>div]:hover:!w-full"
+                    >
+                      <LastedNewsCard
+                        viewMode={viewMode}
+                        title={item.title}
+                        description={
+                          item.miniDescribe?.length > 60
+                            ? item.miniDescribe.slice(0, 60) + "..."
+                            : item.miniDescribe
+                        }
+                        image={item.currentImageAddress}
+                        views={item.currentView ?? 0}
+                        category={item.newsCatregoryName}
+                      />
+                    </div>
+                  ))}
+            </div>
+          </div>
 
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={(page) => {
-                setCurrentPage(page);
-                window.scrollTo({
-                  top: 0,
-                  behavior: "smooth",
-                });
-              }}
-            />
-          </>
+          {/* Pagination */}
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={(page) => {
+              setCurrentPage(page);
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              });
+            }}
+          />
         </div>
       </div>
     </section>

@@ -5,10 +5,12 @@ import { useState } from "react";
 import SearchBar from "../searchBar/SearchBar";
 import { useDispatch } from "react-redux";
 import { setRowsOfPage } from "../../../../../store/courses/CoursesStateManagment";
+import Button from "../../../../../atom/button/Button";
 
 const Category = () => {
   const [open, setopen] = useState(true);
   const [checkedIds, setCheckedIds] = useState([]);
+  const [open2, setopen2] = useState(false);
   const dispatch = useDispatch();
 
   const { data, isLoading, isFetching } = useTechnologies();
@@ -27,19 +29,31 @@ const Category = () => {
 
   return (
     <div
-      className={`w-74 overflow-hidden ${
-        open ? "max-h-55 overflow-y-auto" : ""
-      } max-h-8 duration-500 scrollbar-none border-b border-[#CCCCCC]`}
+      className={` w-full overflow-hidden ${
+        open ? "max-h-65 " : "h-8"
+      } ${open2 ? "max-h-300" : "max-h-75"} max-h-8  scrollbar-none  border-[#CCCCCC]`}
     >
       <div
         className="sticky top-0 bg-header-background z-10000"
-        onClick={() => setopen((prev) => !prev)}
+        onClick={() => {
+          setopen((prev) => !prev);
+          if (open == false && open2 == true) {
+            setopen(true);
+            setopen2(false);
+          }
+          if (open == true && open2 == true) {
+            setopen(false);
+            setopen2(false);
+          }
+          console.log("openis:", open);
+          console.log("open2 is:", open2);
+        }}
       >
         <FilterHeader open={open} text={"دسته بندی"} />
-        <SearchBar />
+        <SearchBar text={"جستجوی تکنولوژی"} />
       </div>
 
-      <div>
+      <div className={`${open2 ? "max-h-500" : ""} max-h-35 overflow-hidden`}>
         {showSkeleton ? (
           <div className="flex flex-col gap-4 py-3 animate-pulse">
             {Array.from({ length: 4 }).map((_, index) => (
@@ -61,6 +75,22 @@ const Category = () => {
           ))
         )}
       </div>
+
+      <Button
+        onClick={() => {
+          if (open) {
+            setopen2((prev) => !prev);
+          } else {
+            setopen2(false);
+          }
+          console.log(open);
+        }}
+        className={"cursor-pointer duration-500"}
+      >
+        <p className="text-primary-default">
+          {open2 ? "نمایش کمتر" : "نمایش بیشتر"}
+        </p>
+      </Button>
     </div>
   );
 };

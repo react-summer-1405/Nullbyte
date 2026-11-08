@@ -4,7 +4,7 @@ import SignUpFormPassword from "../../../form/authForm/SignUpFormPassword";
 const SignUpstep3 = () => {
   return (
     <div
-      className="   z-1000     relative  mx-auto
+      className=" mt-50  z-1000     relative  mx-auto
         flex flex-col items-center justify-center
         gap-8
         w-[clamp(300px,80vw,403px)]

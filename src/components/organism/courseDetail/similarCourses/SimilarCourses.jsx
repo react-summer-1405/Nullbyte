@@ -16,13 +16,13 @@ export default function SimilarCourses() {
   const showSkeleton = isLoading || isFetching;
 
   return (
-    <section className="w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10">
+    <section className="w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10 ">
       <div className="flex w-full flex-col items-center">
         <div className="mx-auto w-full max-w-141 px-6">
           <SectionHeader title="دوره های مشابه" description="" img={true} />
         </div>
 
-        <div className="mt-7 grid w-[95%] grid-cols-1 justify-items-center gap-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 max-[450px]:grid">
+        <div className="mt-5 flex w-[100%] h-[550px] max-[400px]:h-[auto] flex-wrap justify-center gap-5  overflow-hidden max-[400px]:overflow-visible">
           {showSkeleton ? (
             (courses.length > 0 ? courses : Array(3).fill(null)).map(
               (_, index) => <CardDefaultSkeleton key={index} />,
@@ -32,11 +32,11 @@ export default function SimilarCourses() {
           ) : courses.length === 0 ? (
             <p>دوره مشابهی پیدا نشد.</p>
           ) : (
-            courses.map((course) => (
+            courses.slice(0, 9).map((course) => (
               <Link
                 key={course.courseId}
                 to={`/course/${course.courseId}`}
-                className="block w-full"
+                className="mt-20 "
               >
                 <CoursesItemsCard
                   title={course.title}

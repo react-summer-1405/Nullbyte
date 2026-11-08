@@ -1,7 +1,15 @@
 import CardDefault from "../../courses/content/courseList/courseCard/CardDefault";
 import CardDefaultSkeleton from "../../courses/content/courseList/courseCard/CardDefaultSkeleton";
-
+import Pagination from "../../../molecule/Pagination/Pagination";
+import { useState } from "react";
 const TeacherContent = ({ courses = [], teacherName, showSkeleton }) => {
+  const [currentPage, setCurrentPage] = useState(1);
+  if (currentPage == 1) {
+    courses = courses.slice(0, 8);
+  }
+  if (currentPage == 2) {
+    courses = courses.slice(8);
+  }
   return (
     <div className="flex flex-col gap-9 items-center">
       <div>
@@ -36,18 +44,26 @@ const TeacherContent = ({ courses = [], teacherName, showSkeleton }) => {
           ? (courses.length > 0 ? courses : Array(4).fill(null)).map(
               (_, index) => <CardDefaultSkeleton key={index} />,
             )
-          : courses.map((value) => (
-              <CardDefault
-                key={value.courseId}
-                courseId={value.courseId}
-                title={value.title}
-                teacherName={teacherName}
-                describe={value.miniDescribe}
-                capacity={"50"}
-                costPrice={"5000000"}
-                rating={4}
-              />
-            ))}
+          : courses
+              .slice(0, 8)
+              .map((value) => (
+                <CardDefault
+                  key={value.courseId}
+                  courseId={value.courseId}
+                  title={value.title}
+                  teacherName={teacherName}
+                  describe={value.miniDescribe}
+                  capacity={"50"}
+                  costPrice={"5000000"}
+                  rating={4}
+                />
+              ))}
+        ,
+        <Pagination
+          totalPages={2}
+          onPageChange={setCurrentPage}
+          currentPage={currentPage}
+        />
       </div>
     </div>
   );

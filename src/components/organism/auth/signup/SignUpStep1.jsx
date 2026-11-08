@@ -5,6 +5,7 @@ const SignUpStep1 = () => {
   return (
     <div
       className="      
+      mt-50
         relative bottom-20 mx-auto
         animate__animated animate__fadeInUp
         flex flex-col items-center justify-start

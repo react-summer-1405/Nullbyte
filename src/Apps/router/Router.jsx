@@ -25,6 +25,7 @@ import UserCourses from "../../components/organism/panel/content/userCourses/Use
 import UserFavoriteCourses from "../../components/organism/panel/content/userFavoriteCourses/UserFavoriteCourses";
 import UserFavoriteNews from "../../components/organism/panel/content/userFavoriteNews/UserFavoriteNews";
 import UserReserved from "../../components/organism/panel/content/userReserved/UserReserved";
+import TwoStepVerify from "../../components/organism/panel/content/twiStepVerify/TwoStepVerify";
 const Router = createBrowserRouter([
   { element: <Login />, path: "/login" },
   { element: <SignUp />, path: "/sendverifymessage" },
@@ -41,6 +42,9 @@ const Router = createBrowserRouter([
       { element: <CourseDetail />, path: "/course/:courseId" },
       { element: <TeachersList />, path: "/teacherslist" },
       { element: <TeacherDetails />, path: "/teacherdetails/:teacherId" },
+      { element: <CoursesList />, path: "/courses" },
+      { element: <NewsList />, path: "/newsList" },
+      { element: <ErrorPage />, path: "*" },
     ],
   },
   {
@@ -51,14 +55,14 @@ const Router = createBrowserRouter([
       { element: <UserCourses />, path: "/usercourses" },
       { element: <UserFavoriteCourses />, path: "/userfavoritecourses" },
       { element: <UserFavoriteNews />, path: "/userfavoritenews" },
-      { element: <UserProfile />, path: "/profile" },
+      { element: <Profile />, path: "/profile" },
+      { element: <TwoStepVerify />, path: "/twostepverify" },
       { element: <UserReserved />, path: "/userreserved" },
       // { element: <Profile />, path: "/profile" },
     ],
   },
 
   { element: <ErrorPage />, path: "*" },
-  { element: <NewsList />, path: "/newsList" },
   { element: <CoursesList />, path: "/courses" },
   { element: <ContractUs />, path: "/contractus" },
 ]);

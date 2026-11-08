@@ -1,4 +1,4 @@
-import { Formik, Form } from "formik";
+import { Formik, Form, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { useState } from "react";
 import InputAtom from "../../atom/codeInput/InputAtom";
@@ -18,15 +18,20 @@ const SignUpFormPassword = () => {
   const [show2, setshow2] = useState(false);
 
   const validation = Yup.object({
-    phoneNumber: Yup.string().required(),
+    phoneNumber: Yup.string()
+      .required("فیلد مورد نظر راتکمیل کنید")
+      .matches(/^09\d{9}$/, "شماره موبایل  را معتبر و انگلیسی وارد کنید"),
     password: Yup.string()
-      .required()
-      .min(8)
-      .matches(/^[A-Za-z0-9]/),
+      .required("فیلد مورد نظر راتکمیل کنید")
+      .min(8, "رمز باید حداقل ۸ کاراکتر باشد ")
+      .matches(/^[A-Za-z0-9]/, "کاراکتر را انگلیسی وارد کنید"),
     repeatPassword: Yup.string()
-      .required()
+      .required("فیلد مورد نظر راتکمیل کنید")
       .min(8)
-      .oneOf([Yup.ref("password")])
+      .oneOf(
+        [Yup.ref("password")],
+        "رمز عبور باید با تکرار رمز عبور یکسان باشد",
+      )
       .matches(/^[A-Za-z0-9]/),
   });
 
@@ -37,12 +42,18 @@ const SignUpFormPassword = () => {
   const gmail = useSelector((state) => state.signUp.gmail);
   console.log(gmail);
   const handleDataSubmit = (values) => {
+    const loading = toast.loading("لطفا منتظر بمانید...");
     mutate(
       { ...values, gmail: gmail },
       {
         onSuccess: (response) => {
+          toast.dismiss(loading);
           toast.success(response.data.message);
           setTimeout(() => navigate("/login"), 1000);
+        },
+        onError: (error) => {
+          toast.dismiss(loading);
+          toast.error(error.response.data.message);
         },
       },
     );
@@ -63,62 +74,83 @@ const SignUpFormPassword = () => {
       >
         <Form className="flex flex-col gap-5 w-full items-center">
           <div className="flex flex-col gap-5   w-[clamp(280px,70vw,380px)]">
-            <InputAtom
-              them={"default"}
-              name="phoneNumber"
-              className="
+            <div>
+              <InputAtom
+                them={"default"}
+                name="phoneNumber"
+                className="
                 mx-1
-                
+                countbar-none
                 rounded-xl text-[16px] flex
                 outline-none h-12.25
               "
-              placeholder={" شماره موبایل"}
-            >
-              <img src={userIcon} />
-            </InputAtom>
+                placeholder={" شماره موبایل"}
+              >
+                <img src={userIcon} />
+              </InputAtom>
+              <ErrorMessage
+                component={"div"}
+                name="phoneNumber"
+                className="text-danger-neutral p-1"
+              />
+            </div>
 
-            <InputAtom
-              them={"default"}
-              name="password"
-              className="
+            <div>
+              <InputAtom
+                them={"default"}
+                name="password"
+                className="
                  box-border
                 rounded-xl text-[16px] flex
                 outline-none h-12.25
                 
               "
-              type={show1 ? "text" : "password"}
-              placeholder={"رمز عبور خود را وارد کنید"}
-            >
-              <img src={passwordIcon} />
-              <img
-                onClick={() => {
-                  setshow1((prev) => !prev);
-                  console.log(show1);
-                }}
-                src={show1 ? eye : closeEye}
-                className="relative bottom-5 right-85 opacity-50 cursor-pointer"
+                type={show1 ? "text" : "password"}
+                placeholder={"رمز عبور خود را وارد کنید"}
+              >
+                <img src={passwordIcon} />
+                <img
+                  onClick={() => {
+                    setshow1((prev) => !prev);
+                    console.log(show1);
+                  }}
+                  src={show1 ? eye : closeEye}
+                  className="relative bottom-5 right-85 opacity-50 cursor-pointer"
+                />
+              </InputAtom>
+              <ErrorMessage
+                component={"div"}
+                name="password"
+                className="text-danger-neutral p-1"
               />
-            </InputAtom>
-            <InputAtom
-              them={"default"}
-              name="repeatPassword"
-              className="
+            </div>
+            <div>
+              <InputAtom
+                them={"default"}
+                name="repeatPassword"
+                className="
                  box-border
                 rounded-xl text-[16px] flex
                 outline-none h-12.25
               "
-              type={show2 ? "text" : "password"}
-              placeholder={"تکرار رمز عبور خود "}
-            >
-              <img src={passwordIcon} alt="" />
-              <img
-                onClick={() => {
-                  setshow2((prev) => !prev);
-                }}
-                src={show2 ? eye : closeEye}
-                className="relative bottom-5 right-85 opacity-50 cursor-pointer"
+                type={show2 ? "text" : "password"}
+                placeholder={"تکرار رمز عبور خود "}
+              >
+                <img src={passwordIcon} alt="" />
+                <img
+                  onClick={() => {
+                    setshow2((prev) => !prev);
+                  }}
+                  src={show2 ? eye : closeEye}
+                  className="relative bottom-5 right-85 opacity-50 cursor-pointer"
+                />
+              </InputAtom>
+              <ErrorMessage
+                name="repeatPassword"
+                component={"div"}
+                className="text-danger-neutral p-1 "
               />
-            </InputAtom>
+            </div>
           </div>
 
           <Button

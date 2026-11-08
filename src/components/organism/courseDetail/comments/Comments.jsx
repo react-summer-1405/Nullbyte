@@ -33,9 +33,8 @@ export default function Comments() {
     data: comments = [],
     isLoading,
     isError,
-    isFetching,
   } = useCourseComments(courseId);
-  const showSkeleton = isLoading || isFetching;
+  const showSkeleton = isLoading ;
 
   const mainComments = comments.filter((comment) => !comment.parentId);
 
@@ -100,6 +99,7 @@ export default function Comments() {
   }, [message]);
 
   const handleLike = async (comment) => {
+     setMessage("در حال ارسال  ...");
     try {
       await addCourseCommentLike(comment.id);
       setMessage("✅ لایک کامنت با موفقیت ثبت شد.");
@@ -124,6 +124,8 @@ export default function Comments() {
   };
 
   const handleDislike = async (comment) => {
+    setMessage("در حال ارسال  ...");
+
     try {
       await addCourseCommentDissLike(comment.id);
       setMessage("✅ دیسلایک کامنت با موفقیت ثبت شد.");
@@ -215,7 +217,7 @@ export default function Comments() {
   }
 
   return (
-    <section dir="rtl" className="relative max-w-[600px] pb-10">
+    <section dir="rtl" className="relative  pb-10">
       {message && (
         <p
           role="status"
@@ -390,7 +392,7 @@ export default function Comments() {
                         className="flex items-center gap-2"
                       >
                         <img
-                          className="h-6 w-6 dark:hidden"
+                          className="h-6 w-6 dark:hidden cursor-pointer"
                           src={
                             isLiked
                               ? "/CourseDetail/like-active.png"
@@ -399,7 +401,7 @@ export default function Comments() {
                           alt="لایک"
                         />
                         <img
-                          className="hidden h-6 w-6 dark:block"
+                          className="hidden h-6 w-6 dark:block cursor-pointer"
                           src={
                             isLiked
                               ? "/CourseDetail/like-dark-active.png"
@@ -418,7 +420,7 @@ export default function Comments() {
                         className="flex items-center gap-2"
                       >
                         <img
-                          className="h-6 w-6 dark:hidden"
+                          className="h-6 w-6 dark:hidden cursor-pointer"
                           src={
                             isDisliked
                               ? "/CourseDetail/dislike-active.png"
@@ -427,7 +429,7 @@ export default function Comments() {
                           alt="دیسلایک"
                         />
                         <img
-                          className="hidden h-6 w-6 dark:block"
+                          className="hidden h-6 w-6 dark:block cursor-pointer"
                           src={
                             isDisliked
                               ? "/CourseDetail/dislike-dark-active.png"
@@ -451,7 +453,7 @@ export default function Comments() {
                       }}
                       aria-label="پاسخ به کامنت"
                       aria-expanded={replyingTo === comment.id}
-                      className="flex items-center gap-2 text-sm text-text"
+                      className="flex items-center gap-2 text-sm text-text cursor-pointer"
                     >
                       <img
                         className="h-6 w-6 dark:hidden"
@@ -483,7 +485,7 @@ export default function Comments() {
                         <button
                           type="submit"
                           disabled={isSendingReply}
-                          className="rounded-xl bg-primary-default px-5 py-2 text-white disabled:opacity-50"
+                          className="rounded-xl bg-primary-default px-5 py-2 text-white disabled:opacity-50 cursor-pointer"
                         >
                           {isSendingReply ? "در حال ارسال..." : "ارسال پاسخ"}
                         </button>
@@ -494,7 +496,7 @@ export default function Comments() {
                             setReplyingTo(null);
                             setReplyText("");
                           }}
-                          className="rounded-xl border border-light-gray px-5 py-2 text-text"
+                          className="rounded-xl border border-light-gray px-5 py-2 text-text cursor-pointer"
                         >
                           انصراف
                         </button>

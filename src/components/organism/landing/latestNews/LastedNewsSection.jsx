@@ -1,36 +1,17 @@
-import { useEffect, useState } from "react";
 import Button from "../../../atom/button/Button";
 import LastedNewsCard from "../../../molecule/lastedNewsCards/lastedNewsCard";
 import SectionHeader from "../SectionHeader";
 import useNews from "../../../../core/hooks/useNews";
-import LastedNewsSectionSkeleton from "./LastedNewsSectionSkeleton";
+import LastedNewsCardSkeleton from "../../../molecule/lastedNewsCards/LastedNewsCardSkeleton";
 import { Link } from "react-router-dom";
 
 export default function LastedNewsSection() {
   const { data, isLoading, isError, error } = useNews(1, "");
 
   const newsList = data?.news || [];
-  const sliderNews = newsList
-    .filter((news) => news.isSlider === true)
-    .slice(0, 3);
-  const [showSkeleton, setShowSkeleton] = useState(true);
 
-  useEffect(() => {
-    if (isLoading || isError) return;
-
-    const timer = setTimeout(() => {
-      setShowSkeleton(false);
-    }, 3000);
-
-    return () => clearTimeout(timer);
-  }, [isLoading, isError]);
-
-  if (showSkeleton || isLoading || isError) {
-    if (isError) {
-      console.error("خطا در دریافت اخبار:", error);
-    }
-
-    return <LastedNewsSectionSkeleton />;
+  if (isError) {
+    console.error("خطا در دریافت اخبار:", error);
   }
 
   return (
@@ -67,22 +48,50 @@ export default function LastedNewsSection() {
           </Button>
         </div>
 
-        <div className="mt-12 flex w-full flex-col items-center justify-center gap-5 min-[1000px]:flex-row">
-          {newsList.slice(1, 4).map((news) => (
-            <Link key={news.id} to={`/news/${news.id}`}>
-              <LastedNewsCard
-                title={news.title}
-                description={news.miniDescribe}
-                image={
-                  news.currentImageAddressTumb ||
-                  news.currentImageAddress ||
-                  "/python-img.jpg"
-                }
-                views={news.currentView}
-              />
-            </Link>
-          ))}
-        </div>
+<div className="mt-12 flex w-full flex-col items-center justify-center gap-5 min-[1000px]:flex-row">
+  {isLoading
+    ? Array.from({ length: 4 }).map((_, index) => (
+        <LastedNewsCardSkeleton key={index} />
+      ))
+    : newsList.slice(1, 5).map((news) => (
+        <Link
+          key={news.id}
+          to={`/news/${news.id}`}
+          className="hidden min-[1400px]:block"
+        >
+          <LastedNewsCard
+            title={news.title}
+            description={news.miniDescribe}
+            image={
+              news.currentImageAddressTumb ||
+              news.currentImageAddress ||
+              "/python-img.jpg"
+            }
+            views={news.currentView}
+          />
+        </Link>
+      ))}
+
+  {!isLoading &&
+    newsList.slice(1, 4).map((news) => (
+      <Link
+        key={news.id}
+        to={`/news/${news.id}`}
+        className="min-[1400px]:hidden"
+      >
+        <LastedNewsCard
+          title={news.title}
+          description={news.miniDescribe}
+          image={
+            news.currentImageAddressTumb ||
+            news.currentImageAddress ||
+            "/python-img.jpg"
+          }
+          views={news.currentView}
+        />
+      </Link>
+    ))}
+</div>
 
         <Link to="/newsList">
           <Button

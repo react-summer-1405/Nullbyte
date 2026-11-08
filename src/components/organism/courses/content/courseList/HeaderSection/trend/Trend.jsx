@@ -2,30 +2,29 @@ import { useState } from "react";
 import Button from "../../../../../../atom/button/Button";
 import { useDispatch } from "react-redux";
 import { setRowsOfPage } from "../../../../../../store/courses/CoursesStateManagment";
+import SortingHeader from "../../../../../../molecule/sorting header/SortingHeader";
 const Trend = () => {
-  const [open, setopen] = useState(false);
-  const [items, setItems] = useState(["ارزان ترین ها", "گران ترین ها"]);
+  const [sortBy, setSortBy] = useState("popular");
 
   const dispatch = useDispatch();
 
-  const handleSwap = (index) => {
-    setItems((prev) => {
-      const next = [...prev];
-      [next[0], next[index]] = [next[index], next[0]];
-      return next;
-    });
-
-    setopen(false);
+  const handleSwap = () => {
+    if (sortBy === "popular") {
+      dispatch(setRowsOfPage({ key: "SortType", value: "asc" }));
+    }
+    if (sortBy === "mostViewed") {
+      dispatch({ key: "SortType", value: "desc" });
+    }
   };
 
   return (
     <div>
-      <Button
+      {/* <Button
         theme={"default"}
         onClick={() => {
           setopen((prev) => !prev);
         }}
-        className={`z-1000 max-sm:hidden  relative bg-input-background flex items-center  justify-center rounded-xl    h-12.5 w-53`}
+        className={`z-1000 max-sm:hidden   relative bg-input-background flex items-center  justify-center rounded-xl    h-12.5 w-47`}
       >
         <svg
           width="22"
@@ -54,11 +53,11 @@ const Trend = () => {
             stroke="currentColor"
           />
         </svg>
-        <p className=" text-form-text-timer  text-[18px] cursor-pointer ">
+        <p className=" text-form-text-timer  text-[17px] cursor-pointer ">
           {items[0]}
         </p>
         <div
-          className={`${open ? "rotate-180 transition-3" : ""} transition-[1.5s] cursor-pointer`}
+          className={`${open ? "rotate-180 transition-3" : ""}  transition-[1.5s] cursor-pointer`}
         >
           <svg
             width="24"
@@ -79,9 +78,9 @@ const Trend = () => {
         </div>
       </Button>
       <div
-        className={`bg-input-background max-sm:hidden p-5 ${
+        className={`bg-input-background max-sm:hidden p-3 ${
           open ? "opacity-100 translate-y-0 " : "opacity-0 -translate-y-2 "
-        }  transition-[2s]  relative bottom-5 rounded-xl z-500 h-14 flex  flex-col gap-3 text-[18px] items-center `}
+        }  transition-[2s] hover:bg-primary-hover  relative bottom-5 rounded-xl z-500 h-14 flex  flex-col gap-3 text-[18px] items-center `}
       >
         <p
           onClick={() => {
@@ -95,11 +94,17 @@ const Trend = () => {
               console.log("first");
             }
           }}
-          className="  text-form-text-timer cursor-pointer"
+          className="  hover:text-white text-form-text-timer cursor-pointer"
         >
           {items[1]}
         </p>
-      </div>
+      </div> */}
+      <SortingHeader
+        onSortChange={setSortBy}
+        sortBy={sortBy}
+        label1={"ارزان ترین"}
+        label2={"گران ترین"}
+      />
     </div>
   );
 };
