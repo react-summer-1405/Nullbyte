@@ -86,9 +86,9 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
   console.log(course);
 
   return (
-    <div className="flex flex-col gap-7">
-      <div className="flex justify-between items-center gap-7.5">
-        <h1 className="font-bold text-[32px] text-text-form">
+    <div className="w-full flex flex-col gap-7 ">
+      <div className="flex max-[700px]:flex-wrap justify-between items-center gap-10 max-[700px]:gap-2">
+        <h1 className=" font-bold text-[32px] max-[700px]:text-[26px] text-text-form w-full  p-5 ">
           {showSkeleton ? (
             <span className="block h-8 w-44 rounded-md bg-[#E4E4E4] animate-pulse" />
           ) : (
@@ -100,7 +100,7 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
           return (
             <div
               key={index}
-              className="w-58 h-29 flex justify-center gap-3 items-center flex-row bg-header-background drop-shadow-2xl rounded-xl"
+              className=" w-full min-w-auto h-29 flex justify-start gap-3 items-center flex-row bg-header-background drop-shadow-2xl rounded-xl p-5"
             >
               <div
                 className={`w-16 h-16 ${value[1]} rounded-xl`}
@@ -129,8 +129,8 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
         })}
       </div>
 
-      <div className="flex gap-4">
-        <div className="w-193 h-71.5 bg-header-background flex flex-col p-3 justify-items-center drop-shadow-2xl gap-3 rounded-3xl">
+      <div className="flex gap-4 max-[700px]:flex-wrap justify-center">
+        <div className="w-full  h-auto  bg-header-background flex flex-col p-3 justify-items-center drop-shadow-2xl gap-3 rounded-3xl">
           <h2 className="font-bold text-text-form text-[20px]">
             {showSkeleton ? (
               <span className="block h-5 w-44 rounded-md bg-[#E4E4E4] animate-pulse" />
@@ -144,7 +144,7 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
               {Array.from({ length: 5 }).map((_, index) => (
                 <div
                   key={index}
-                  className="flex h-8 justify-between w-187 items-center border-b border-dashed border-[#B5B5B5]"
+                  className="flex h-8 justify-between w-full items-center border-b border-dashed border-[#B5B5B5]"
                 >
                   <span className="h-3 w-80 rounded-md bg-[#E4E4E4] animate-pulse" />
                   <span className="h-3 w-20 rounded-md bg-[#E4E4E4] animate-pulse" />
@@ -155,7 +155,7 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
             newNewsData.map((value) => {
               return (
                 <div className=" " key={value.id}>
-                  <div className="flex h-8 justify-between w-187 h items-center border-b border-dashed border-[#B5B5B5]">
+                  <div className="flex h-8 justify-between w-full h items-center border-b border-dashed border-[#B5B5B5]">
                     <h3 className="text-[14px] text-[#4F4F4F] dark:text-white">
                       {" "}
                       {value.title}{" "}
@@ -171,7 +171,7 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
           )}
         </div>
 
-        <div className="rounded-3xl p-3 flex justify-center flex-col gap-5 items-center bg-header-background drop-shadow-2xl w-68.5 h-72">
+        <div className="max-[700px]:order-first rounded-3xl p-3 flex justify-center flex-col gap-5 items-center bg-header-background drop-shadow-2xl w-90 h-70">
           <h3 className="text-text-form text-[20px]">
             {showSkeleton ? (
               <span className="block h-5 w-36 rounded-md bg-[#E4E4E4] animate-pulse" />
@@ -225,8 +225,8 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
         </div>
       </div>
 
-      <div className="w-267.5 h-111 gap-7 p-4 flex flex-col bg-header-background drop-shadow-2xl rounded-3xl">
-        <div className="flex justify-between">
+      <div className="w-full h-auto  gap-7 p-4 flex flex-col bg-header-background drop-shadow-2xl rounded-3xl">
+        <div className="flex justify-between gap-5 max-[700px]:flex-wrap">
           <PanelSearch onChange={handleSearch} />
           <div>
             {showSkeleton ? (
@@ -236,7 +236,7 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
             )}
 
             {showSkeleton ? (
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-3 ">
                 <span className="block h-3 w-52 rounded-md bg-[#E4E4E4] animate-pulse" />
 
                 <div className="flex justify-between">
@@ -261,12 +261,12 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
         </div>
 
         <div>
-          <div className="flex flex-col gap-4 items-center">
+          <div className="flex flex-col gap-4 items-center w-full">
             {showSkeleton ? (
               Array.from({ length: 5 }).map((_, index) => (
                 <div
                   key={index}
-                  className="flex justify-between items-center w-257.5"
+                  className="flex justify-between items-center w-full"
                 >
                   <span className="h-7 w-30 rounded-md bg-[#E4E4E4] animate-pulse" />
 
@@ -286,55 +286,57 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
             ) : (
               course.map((value) => {
                 return (
-                  <div className="flex justify-between items-center w-257.5">
-                    <p className="text-text-form h-7 line-clamp-1 w-30 text-[20px]">
-                      {value.title}
-                    </p>
+                  <div className="flex justify-between items-start w-full p-2 shadow-[0px_4px_10px_0px_#00000010] rounded-[20px] ">
+                    <div className="flex justify-between  w-full max-[700px]:flex-col max-[700px]:gap-5">
+                        <p className="flex justify-start text-text-form h-7 line-clamp-1 w-30 text-[20px] font-bold ">
+                          {value.title}
+                        </p>
 
-                    <p className="text-text-describe w-70 h-6 line-clamp-1 text-[16px]">
-                      {value.miniDescribe}
-                    </p>
+                        <p className="flex justify-start text-text-describe w-70 h-6 line-clamp-1 text-[16px] max-[700px]:hidden">
+                          {value.miniDescribe}
+                        </p>
 
-                    <p className="text-text-form w-35 text-[16px]">
-                      {value.teacherName}
-                    </p>
+                        <p className="flex justify-start text-text-form w-35 text-[16px]  max-[700px]:text-[14px]">
+                          {value.teacherName}
+                        </p>
 
-                    <p
-                      dir="rtl"
-                      className="text-text-form w-32 text-[16px]"
-                    >
-                      {convertDate2(value.startTime.split("T")[0])}{" "}
-                    </p>
+                        <p
+                          dir="rtl"
+                          className="text-text-form w-32 text-[16px] max-[700px]:hidden"
+                        >
+                          {convertDate2(value.startTime.split("T")[0])}{" "}
+                        </p>
 
-                    <p className="text-text-form text-[20px]">
-                      {`${value.cost} تومان`}
-                    </p>
+                        <p className=" w-45 text-primary-default text-[20px] max-[700px]:text-[16px] ">
+                          {`${value.cost} تومان`}
+                        </p>
+                    </div>
+
 
                     <div
                       onClick={() => {
                         navigate(`/course/${value.courseId}`);
                       }}
-                      className="border border-[#B5B5B5] w-10 h-10 rounded-full flex justify-center items-center bg-white"
+                      className="border border-[#B5B5B5] w-10 h-10 rounded-full flex justify-center items-center bg-white cursor-pointer"
                     >
-                      <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M21.544 11.045C21.848 11.4713 22 11.6845 22 12C22 12.3155 21.848 12.5287 21.544 12.955C20.1779 14.8706 16.6892 19 12 19C7.31078 19 3.8221 14.8706 2.45604 12.955C2.15201 12.5287 2 12.3155 2 12C2 11.6845 2.15201 11.4713 2.45604 11.045C3.8221 15 12 5C16.6892 5 20.1779 9.12944 21.544 11.045Z"
-                          strokeWidth="1.5"
-                          stroke="#909090"
-                        />
-
-                        <path
-                          d="M15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12Z"
-                          strokeWidth="1.5"
-                          stroke="#909090"
-                        />
-                      </svg>
+                        <svg
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M21.544 11.045C21.848 11.4713 22 11.6845 22 12C22 12.3155 21.848 12.5287 21.544 12.955C20.1779 14.8706 16.6892 19 12 19C7.31078 19 3.8221 14.8706 2.45604 12.955C2.15201 12.5287 2 12.3155 2 12C2 11.6845 2.15201 11.4713 2.45604 11.045C3.8221 9.12944 7.31078 5 12 5C16.6892 5 20.1779 9.12944 21.544 11.045Z"
+                            stroke-width="1.5"
+                            stroke="#909090 "
+                          />
+                          <path
+                            d="M15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12Z"
+                            stroke-width="1.5"
+                            stroke="#909090"
+                          />
+                        </svg>
                     </div>
                   </div>
                 );

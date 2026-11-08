@@ -11,10 +11,10 @@ const UserFavoriteNews = () => {
   const response = data?.myFavoriteNews ?? [];
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-bold text-[32px] text-text-form ">
+      <h1 className="font-bold text-[32px] max-[600px]:text-[25px] text-text-form my-5">
         علاقه مندی مقالات
       </h1>
-      <div className="w-[1070px] h-[695px] flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
+      <div className="w-full h-auto  flex flex-col gap-10 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-2 ">
         <div className="flex justify-between items-center">
           <PanelSearch />
         </div>
@@ -27,10 +27,10 @@ const UserFavoriteNews = () => {
                   className="flex h-[70px] w-full items-center justify-between"
                 >
                   <div className="flex items-center gap-4">
-                    {/* News Image */}
+
                     <div className="h-[60px] w-[90px] shrink-0 animate-pulse rounded-xl bg-[#E4E4E4]" />
 
-                    {/* News Information */}
+
                     <div className="flex flex-col gap-3">
                       <div className="h-4 w-[190px] animate-pulse rounded-md bg-[#E4E4E4]" />
                       <div className="h-3 w-[260px] animate-pulse rounded-md bg-[#E4E4E4]" />
@@ -38,7 +38,7 @@ const UserFavoriteNews = () => {
                     </div>
                   </div>
 
-                  {/* View and Delete Actions */}
+
                   <div className="h-10 w-[72px] shrink-0 animate-pulse rounded-full bg-[#E4E4E4]" />
                 </div>
               ))}
@@ -58,18 +58,19 @@ const UserFavoriteNews = () => {
               </Button>
             </div>
           ) : (
-            <div>
+            <div className="flex flex-col gap-5 ">
               {response.map((value) => {
+                console.log("Favorite news:", value);
                 return (
-                  <div className="flex justify-between  items-center">
+                  <div className="flex  justify-between  items-center gap-2 p-5  shadow-[0px_4px_20px_0px_#00000030] rounded-[20px]">
                     <PanelCard
-                      title={"value.courseName"}
-                      miniDescribe={"value.miniDescribe"}
-                      teacherName={"value.teacher"}
-                      imgUrl={"value.image"}
+                      title={value.title}
+                      miniDescribe={value.news?.miniDescribe}
+                      teacherName={value.auther}
+                      imgUrl={value.currentImageAddressTumb}
                       isButton={false}
                     />
-                    <div className="w-18 flex gap-2 h-10   p-2  justify-center items-center mx-2 border bg-header-background border-neutral-300 rounded-full ">
+                    <div className=" flex max-[500px]:flex-col gap-2    p-2  justify-center items-center mx-2 border bg-header-background border-neutral-300 rounded-full ">
                       <div>
                         <svg
                           width="24"
@@ -93,7 +94,7 @@ const UserFavoriteNews = () => {
                       <div
                         className="cursor-pointer"
                         onClick={() => {
-                          // handleDelete(value.id);
+
                           console.log(value.id);
                         }}
                       >

@@ -53,8 +53,8 @@ const UserReserved = () => {
   return (
     <div className="w-full  flex flex-col gap-6">
       <h1 className="font-bold text-[32px] text-text-form ">رزرو های من</h1>
-      <div className="w-full h-auto flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
-        <div className="flex justify-between max-[500px]:flex-col items-center gap-30 max-[500px]:gap-5">
+      <div className="w-full h-auto flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-2 ">
+        <div className="flex justify-between max-[500px]:flex-col items-center gap-30 max-[500px]:gap-5 m-5">
           <PanelSearch />
           <Range
             min={min}
@@ -110,7 +110,7 @@ const UserReserved = () => {
             <div className="flex flex-col gap-4">
               {response.map((value) => {
                 return (
-                  <div className="flex justify-between  items-center">
+                  <div className="flex  justify-between  items-center gap-2 p-5  shadow-[0px_4px_20px_0px_#00000030] rounded-[20px]">
                     <PanelCard
                       title={value.courseName}
                       miniDescribe={value.miniDescribe}
@@ -118,7 +118,7 @@ const UserReserved = () => {
                       text={"شروع یادگیری"}
                       imgUrl={value.image}
                     />
-                    <div className="w-18 flex gap-2 h-10   p-2  justify-center items-center mx-2 border bg-header-background border-neutral-300 rounded-full ">
+                    <div className=" flex max-[500px]:flex-col gap-2    p-2  justify-center items-center  bg-header-background border border-neutral-300 rounded-full">
                       <div>
                         <svg
                           width="24"

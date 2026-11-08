@@ -38,10 +38,10 @@ const CourseMain = () => {
   };
 
   return (
-    <div className="flex items-center   border   flex-col gap-10  ">
+    <div className="w-full flex items-center flex-col gap-10  ">
       <CourseListHeader onChange={handleSearch} />
 
-      <div className=" flex border   flex-wrap items-center lg:justify-between gap-3 w-full   max-h-1000  scrollbar-none ">
+      <div className=" flex   flex-wrap items-center lg:justify-between justify-center gap-3 w-full   max-h-1000  scrollbar-none ">
         {showSkeleton
           ? Array.from({ length: 6 }).map((_, index) =>
               view === "grid" ? (

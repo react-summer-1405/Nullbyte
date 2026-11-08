@@ -213,15 +213,15 @@ export default function Profile() {
 
         <div
           dir="rtl"
-          className="mt-8 grid grid-cols-2 gap-3 rounded-[20px] bg-neutral-disabled-bg p-3 shadow-card md:flex md:flex-wrap md:items-center md:gap-2"
+          className="mt-8 grid grid-cols-2 gap-3 rounded-[20px] bg-neutral-disabled-bg p-3 shadow-card md:flex md:flex-wrap md:items-center md:gap-2 h-[110px]"
         >
           {tabs.map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`flex min-h-[60px] w-full items-center justify-center rounded-full px-3 py-3 text-xs font-bold transition-all duration-300 md:min-h-0 md:w-auto md:rounded-full md:px-4 md:py-2 ${activeTab === tab
-                  ? "bg-primary-default text-white shadow-sm"
+              className={`flex min-h-[40px] w-full items-center justify-center rounded-full px-3 py-3 text-xs font-bold transition-all duration-300 md:min-h-0 md:w-auto md:rounded-full md:px-4 md:py-2 ${activeTab === tab
+                  ? "bg-primary-default text-white shadow-sm text-[15px]"
                   : "bg-default-light text-form-text-caption hover:bg-light-gray"
                 }`}
             >
@@ -230,7 +230,7 @@ export default function Profile() {
           ))}
         </div>
 
-        <div className="mt-6 flex flex-col items-start gap-5 md:flex-row">
+        <div  className="mt-6 flex flex-col items-start gap-5 md:flex-row">
           <form
             aria-busy={showSkeleton}
             onSubmit={handleSubmit}
@@ -576,7 +576,7 @@ export default function Profile() {
           </form>
 
           {activeTab === "اطلاعات شخصی" && (
-            <div className="order-1 flex h-[200px] w-full flex-col items-center justify-center rounded-[20px] bg-default-light shadow-card md:order-none md:w-[200px]">
+            <div className="order-first flex h-[200px] w-full flex-col items-center justify-center rounded-[20px] bg-form-background shadow-card md:order-none md:w-[200px]">
               <h3 className="mb-4 text-sm font-bold text-text">
                 پروفایل تکمیل شده
               </h3>

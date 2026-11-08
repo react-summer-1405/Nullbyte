@@ -26,9 +26,9 @@ const UserFavoriteCourses = () => {
   const response = data?.favoriteCourseDto ?? [];
   return (
     <div>
-      <h1 className="font-bold text-[32px] text-text-form ">علاقه مندی دوره</h1>
+      <h1 className="font-bold text-[32px] max-[600px]:text-[25px] text-text-form my-5 ">علاقه مندی دوره</h1>
 
-      <div className="w-full h-auto  flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
+      <div className="w-full h-auto  flex flex-col gap-10 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-2 ">
         <div className="flex justify-between max-[500px]:flex-col items-center gap-30 max-[500px]:gap-5">
           <PanelSearch />
           <Range
@@ -82,18 +82,19 @@ const UserFavoriteCourses = () => {
               </Button>
             </div>
           ) : (
-            <div>
+            <div className="flex flex-col gap-5 "> 
               {response.map((value) => {
+                console.log("Favorite course:", value);
                 return (
-                  <div className="flex justify-between  items-center border">
+                  <div className="flex justify-between  items-center gap-2 p-5  shadow-[0px_4px_20px_0px_#00000030] rounded-[20px]">
                     <PanelCard
-                      title={value.courseName}
-                      miniDescribe={value.miniDescribe}
-                      teacherName={value.teacher}
-                      text={"شروع یادگیری"}
-                      imgUrl={value.image}
+                      title={value.courseTitle}
+                      miniDescribe={value.course?.describe}
+                      teacherName={value.teacheName}
+                      text="شروع یادگیری"
+                      imgUrl={value.imageAddress}
                     />
-                    <div className="w-18 flex gap-2 h-10   p-2  justify-center items-center mx-2 border bg-header-background border-neutral-300 rounded-full ">
+                    <div className=" flex max-[500px]:flex-col gap-2    p-2  justify-center items-center  bg-header-background border border-neutral-300 rounded-full ">
                       <div>
                         <svg
                           width="24"
@@ -105,7 +106,7 @@ const UserFavoriteCourses = () => {
                           <path
                             d="M21.544 11.045C21.848 11.4713 22 11.6845 22 12C22 12.3155 21.848 12.5287 21.544 12.955C20.1779 14.8706 16.6892 19 12 19C7.31078 19 3.8221 14.8706 2.45604 12.955C2.15201 12.5287 2 12.3155 2 12C2 11.6845 2.15201 11.4713 2.45604 11.045C3.8221 9.12944 7.31078 5 12 5C16.6892 5 20.1779 9.12944 21.544 11.045Z"
                             stroke-width="1.5"
-                            stroke="# "
+                            stroke="#909090 "
                           />
                           <path
                             d="M15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12Z"

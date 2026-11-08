@@ -16,7 +16,7 @@ const showSkeleton = isLoading;
   const response = data?.listOfMyCourses ?? [];
 
   return (
-    <div className="w-full flex flex-col gap-8 border">
+    <div className="w-full flex flex-col gap-8 ">
       <div>
         <h1 className="text-[32px] text-text-form font-bold  ">دوره های من</h1>
       </div>
