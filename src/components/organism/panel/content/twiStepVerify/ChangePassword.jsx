@@ -52,7 +52,7 @@ const ChangePassword = () => {
     });
   };
   return (
-    <div className="flex flex-col justify-start items-start">
+    <div className="flex flex-col justify-start items-start ">
       <Formik
         initialValues={{
           oldPassword: "",
@@ -67,8 +67,8 @@ const ChangePassword = () => {
         }}
       >
         <Form className="flex flex-col gap-5 justify-end items-start ">
-          <div className="flex p-4 gap-15 ">
-            <div dir="rtl" className="w-110 flex flex-col gap-2  ">
+          <div className="flex max-[700px]:flex-col p-4 max-[700px]:p-2 gap-15 ">
+            <div dir="rtl" className="w-110 max-[700px]:w-90  flex flex-col gap-2  ">
               <label className="text-text-form  text-[16px] ">
                 رمز عبور فعلی
               </label>
@@ -87,7 +87,7 @@ const ChangePassword = () => {
                     setshow((prev) => !prev);
                   }}
                   src={show ? eye : closeEye}
-                  className=" w-6 bottom-5 right-98 z-1000 h-6 relative   opacity-50 cursor-pointer"
+                  className=" w-6 bottom-5 right-98 max-[700px]:right-80  z-1000 h-6 relative   opacity-50 cursor-pointer"
                 />
               </InputAtom>
               <ErrorMessage
@@ -96,8 +96,8 @@ const ChangePassword = () => {
                 name="oldPassword"
               />
             </div>
-            <div className="flex flex-col gap-7">
-              <div className="flex w-110 gap-3 relative justify-start flex-col ">
+            <div className="flex flex-col gap-7 ">
+              <div className="flex w-110 max-[700px]:w-90 gap-3 relative justify-start flex-col ">
                 <label className="text-text-form  text-[16px]">
                   رمز عبور جدید
                 </label>
@@ -116,7 +116,7 @@ const ChangePassword = () => {
                       setshow2((prev) => !prev);
                     }}
                     src={show2 ? eye : closeEye}
-                    className=" w-6 bottom-5 right-98 z-1000 h-6 relative   opacity-50 cursor-pointer"
+                    className=" w-6 bottom-5 right-98 max-[700px]:right-80  z-1000 h-6 relative   opacity-50 cursor-pointer"
                   />
                 </InputAtom>
                 <ErrorMessage
@@ -125,7 +125,7 @@ const ChangePassword = () => {
                   name="newPassword"
                 />
               </div>
-              <div className="flex w-110 gap-2 flex-col ">
+              <div className="flex w-110 max-[700px]:w-90 gap-2 flex-col ">
                 <label className="text-text-form  text-[16px]">
                   تکرار رمز عبور جدید{" "}
                 </label>
@@ -145,7 +145,7 @@ const ChangePassword = () => {
                       setshow3((prev) => !prev);
                     }}
                     src={show3 ? eye : closeEye}
-                    className=" w-6 bottom-5 right-98 z-1000 h-6 relative   opacity-50 cursor-pointer"
+                    className=" w-6 bottom-5 right-98 max-[700px]:right-80 z-1000 h-6 relative   opacity-50 cursor-pointer"
                   />
                 </InputAtom>
                 <ErrorMessage
@@ -154,19 +154,20 @@ const ChangePassword = () => {
                   name="repeatPassword"
                 />
               </div>
+              <Button
+                type={"submit"}
+                theme={"light_default_primary"}
+                disabled={isPending}
+                className={
+                  "bg-primary-default w-50  my-7 disabled:cursor-not-allowed  px-4 text-white rounded-2xl"
+                }
+              >
+                {" "}
+                تغییر رمز عبور{" "}
+              </Button>
             </div>
           </div>
-          <Button
-            type={"submit"}
-            theme={"light_default_primary"}
-            disabled={isPending}
-            className={
-              "bg-primary-default relative my-7 disabled:cursor-not-allowed bottom-8 right-125 mx-4 px-4 text-white rounded-2xl"
-            }
-          >
-            {" "}
-            تغییر رمز عبور{" "}
-          </Button>
+
         </Form>
       </Formik>
     </div>

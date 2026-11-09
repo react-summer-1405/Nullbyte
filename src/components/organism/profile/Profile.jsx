@@ -220,9 +220,9 @@ export default function Profile() {
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`flex min-h-[40px] w-full items-center justify-center rounded-full px-3 py-3 text-xs font-bold transition-all duration-300 md:min-h-0 md:w-auto md:rounded-full md:px-4 md:py-2 ${activeTab === tab
-                  ? "bg-primary-default text-white shadow-sm text-[15px]"
-                  : "bg-default-light text-form-text-caption hover:bg-light-gray"
+              className={`flex cursor-pointer min-h-[40px] w-full items-center justify-center rounded-full px-3 py-3 text-xs font-bold transition-all duration-300 md:min-h-0 md:w-auto md:rounded-full md:px-4 md:py-2 ${activeTab === tab
+                ? "bg-primary-default text-white shadow-sm text-[15px]"
+                : "bg-default-light text-form-text-caption hover:bg-light-gray"
                 }`}
             >
               {tab}
@@ -230,7 +230,7 @@ export default function Profile() {
           ))}
         </div>
 
-        <div  className="mt-6 flex flex-col items-start gap-5 md:flex-row">
+        <div className="mt-6 flex flex-col items-start gap-5 md:flex-row">
           <form
             aria-busy={showSkeleton}
             onSubmit={handleSubmit}
@@ -382,7 +382,7 @@ export default function Profile() {
                     dir="ltr"
                     className="flex flex-wrap items-center justify-end gap-3"
                   >
-                    <label className="flex h-36 w-36 shrink-0 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-primary-default bg-default-light transition hover:bg-light-gray">
+                    <label className="flex h-50 w-50 shrink-0 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-primary-default bg-default-light transition hover:bg-light-gray">
                       <img
                         src="/images/image-add-02-stroke-rounded 1.png"
                         className="mb-2 text-xl text-primary-default"
@@ -433,9 +433,9 @@ export default function Profile() {
                         return (
                           <div
                             key={imageId}
-                            className={`relative h-36 w-36 shrink-0 overflow-hidden rounded-xl border-2 bg-default-light transition ${isSelected
-                                ? "border-primary-default"
-                                : "border-gray-300"
+                            className={`relative h-50 w-50 shrink-0 overflow-hidden rounded-xl border-2 bg-default-light transition ${isSelected
+                              ? "border-primary-default"
+                              : "border-gray-300"
                               }`}
                           >
                             <img
@@ -456,22 +456,36 @@ export default function Profile() {
                                   isSelected
                                 }
                                 title="انتخاب تصویر"
-                                className={`flex h-5 w-5 items-center justify-center rounded-full bg-cover text-xs transition ${isSelected
-                                    ? "bg-[url('/images/Frame238.png')]"
-                                    : "bg-[url('/images/Frame238(1).png')]"
+                                className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-cover text-xs transition ${isSelected
+                                  ? "bg-[url('/images/Frame238.png')]"
+                                  : "bg-[url('/images/Frame238(1).png')]"
                                   } disabled:cursor-default`}
                               />
 
                               <button
                                 type="button"
-                                onClick={() =>
-                                  deleteProfileImage.mutate(imageId)
-                                }
+                                onClick={() => {
+                                  deleteProfileImage.mutate(imageId, {
+                                    onSuccess: () => {
+                                      if (isSelected) {
+                                        setProfileData((previousData) => ({
+                                          ...previousData,
+                                          currentPictureAddress: "",
+                                        }));
+
+                                        setFormData((previousData) => ({
+                                          ...previousData,
+                                          currentPictureAddress: "",
+                                        }));
+                                      }
+                                    },
+                                  });
+                                }}
                                 disabled={
                                   !imageId || deleteProfileImage.isPending
                                 }
                                 title="حذف تصویر"
-                                className="h-5 w-5 shrink-0 bg-[url('/images/Frame239.png')] bg-cover bg-center disabled:cursor-not-allowed"
+                                className="h-8 w-8 shrink-0 cursor-pointer bg-[url('/images/Frame239.png')] bg-cover bg-center disabled:cursor-not-allowed"
                               />
                             </div>
                           </div>
@@ -604,8 +618,8 @@ export default function Profile() {
                     strokeWidth="7"
                     strokeLinecap="round"
                     strokeDasharray={`${(showSkeleton
-                        ? 0
-                        : (data?.profileCompletionPercentage ?? 0)) * 2.639
+                      ? 0
+                      : (data?.profileCompletionPercentage ?? 0)) * 2.639
                       } 264`}
                   />
                 </svg>
