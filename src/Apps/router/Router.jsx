@@ -26,6 +26,7 @@ import UserFavoriteCourses from "../../components/organism/panel/content/userFav
 import UserFavoriteNews from "../../components/organism/panel/content/userFavoriteNews/UserFavoriteNews";
 import UserReserved from "../../components/organism/panel/content/userReserved/UserReserved";
 import TwoStepVerify from "../../components/organism/panel/content/twiStepVerify/TwoStepVerify";
+import Payment from "../../components/organism/panel/content/payment/Payment";
 const Router = createBrowserRouter([
   { element: <Login />, path: "/login" },
   { element: <SignUp />, path: "/sendverifymessage" },
@@ -58,6 +59,7 @@ const Router = createBrowserRouter([
       { element: <Profile />, path: "/profile" },
       { element: <TwoStepVerify />, path: "/twostepverify" },
       { element: <UserReserved />, path: "/userreserved" },
+      { element: <Payment />, path: "/payment" },
       // { element: <Profile />, path: "/profile" },
     ],
   },
