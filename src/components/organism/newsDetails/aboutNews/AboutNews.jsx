@@ -166,7 +166,7 @@ export default function AboutNews({ newsId }) {
         {showSkeleton && (
           <div className="absolute inset-0 animate-pulse bg-[#E4E4E4]" />
         )}
-        {/* Favorite */}
+
         <button
           type="button"
           onClick={handleFavorite}
@@ -185,7 +185,7 @@ export default function AboutNews({ newsId }) {
           />
         </button>
         <div className="absolute bottom-0 left-0 z-10 flex h-[53px] w-[175px] items-center gap-3">
-          {/* Like */}
+
           <div className="flex items-center justify-center gap-3">
             <button
               type="button"
@@ -222,7 +222,7 @@ export default function AboutNews({ newsId }) {
             )}
           </div>
 
-          {/* Dislike */}
+
           <div className="flex items-center justify-center gap-3">
             <button
               type="button"

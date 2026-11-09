@@ -44,9 +44,9 @@ const TwoStepVertification = () => {
         }}
       >
         <Form>
-          <div className="flex flex-col p-4 gap-5 justify-center items-start">
-            <div className="flex gap-15">
-              <div className="w-110 flex flex-col gap-3  ">
+          <div className="flex flex-col  p-4  max-[700px]:p-2 gap-5 justify-center items-start mb-10">
+            <div className="flex max-[700px]:flex-col   gap-15">
+              <div className="w-110 max-[700px]:w-90 flex flex-col gap-3  ">
                 <label className="text-text-form  text-[16px] ">
                   ایمیل جایگزین
                 </label>
@@ -64,7 +64,7 @@ const TwoStepVertification = () => {
                 />
               </div>
               <div>
-                <div className="w-110 flex flex-col gap-3  ">
+                <div className="w-110 max-[700px]:w-90 flex flex-col gap-3  ">
                   <label className="text-text-form  text-[16px] ">
                     نام کاربری تلگرام
                   </label>
@@ -94,7 +94,7 @@ const TwoStepVertification = () => {
               type={"submit"}
               disabled={isPending}
               className={
-                "bg-primary-default  relative  top-10 disabled:cursor-not-allowed  text-white rounded-2xl"
+                "bg-primary-default w-50   disabled:cursor-not-allowed  text-white rounded-2xl"
               }
             >
               ذخیره تغییرات امنیتی

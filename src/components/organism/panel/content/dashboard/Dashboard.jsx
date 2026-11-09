@@ -88,12 +88,20 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
   return (
     <div className="w-full flex flex-col gap-7 ">
       <div className="flex max-[700px]:flex-wrap justify-between items-center gap-10 max-[700px]:gap-2">
-        <h1 className=" font-bold text-[32px] max-[700px]:text-[26px] text-text-form w-full  p-5 ">
+        <h1 className="flex flex-col font-bold text-[32px] max-[700px]:text-[26px] text-text-form w-full  p-5 gap-1 ">
           {showSkeleton ? (
+            <span className="block h-8 w-20 rounded-md bg-[#E4E4E4] animate-pulse" />
+          ) : (
+            `سلام`
+          )}
+          <h1>
+            {showSkeleton ? (
             <span className="block h-8 w-44 rounded-md bg-[#E4E4E4] animate-pulse" />
           ) : (
-            `سلام,${data?.fName ? data?.fName : " کاربر جدید"}`
+            `${data?.fName ? data?.fName : " کاربر جدید"}`
           )}
+            
+          </h1>
         </h1>
 
         {info.map((value, index) => {

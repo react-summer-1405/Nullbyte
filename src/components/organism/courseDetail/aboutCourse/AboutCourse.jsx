@@ -25,7 +25,7 @@ export default function AboutCourse() {
 
   const [cardImage, setCardImage] = useState("/javaScript.jpg");
 
-  // وضعیت فیوریت همین دوره
+
   const [currentFavorite, setCurrentFavorite] = useState(null);
   const [favoritesLoading, setFavoritesLoading] = useState(true);
 
@@ -40,11 +40,11 @@ export default function AboutCourse() {
 
   const isFavorite = !!currentFavorite;
 
-  // شناسه رکورد فیوریت، نه شناسه خود دوره
+
   const favoriteId =
     currentFavorite?.favoriteId || currentFavorite?.id;
 
-  // دریافت وضعیت فیوریت هنگام ورود به صفحه
+
   useEffect(() => {
     let isActive = true;
 
@@ -79,22 +79,22 @@ export default function AboutCourse() {
     };
   }, [courseId]);
 
-  // تنظیم وضعیت لایک و دیسلایک
+
   useEffect(() => {
     setIsLiked(
       course?.currentUserLike === true ||
-        course?.currentUserLike === "1" ||
-        course?.currentUserLike === 1,
+      course?.currentUserLike === "1" ||
+      course?.currentUserLike === 1,
     );
 
     setIsDisliked(
       course?.currentUserDissLike === true ||
-        course?.currentUserDissLike === "1" ||
-        course?.currentUserDissLike === 1,
+      course?.currentUserDissLike === "1" ||
+      course?.currentUserDissLike === 1,
     );
   }, [course]);
 
-  // بررسی تصویر دوره
+
   useEffect(() => {
     let isActive = true;
     const img = new Image();
@@ -122,7 +122,7 @@ export default function AboutCourse() {
     };
   }, [image]);
 
-  // پاک کردن پیام بعد از ۳ ثانیه
+
   useEffect(() => {
     if (!message) return;
 
@@ -133,7 +133,7 @@ export default function AboutCourse() {
     return () => clearTimeout(timer);
   }, [message]);
 
-  // لایک دوره
+
   const handleLike = async () => {
     if (loadingAction) return;
 
@@ -159,7 +159,7 @@ export default function AboutCourse() {
     }
   };
 
-  // دیسلایک دوره
+
   const handleDissLike = async () => {
     if (loadingAction) return;
 
@@ -185,15 +185,15 @@ export default function AboutCourse() {
     }
   };
 
-  // افزودن یا حذف فیوریت دوره
+
   const handleFavorite = async () => {
     if (loadingAction || favoritesLoading) return;
-    
+
     setLoadingAction(true);
     setMessage("در حال ارسال ...");
 
     try {
-      // آخرین لیست فیوریت‌های کاربر را می‌گیریم
+
       const favorites = await getUserFavoriteCourse();
 
       const favorite = favorites?.favoriteCourseDto?.find(
@@ -201,13 +201,13 @@ export default function AboutCourse() {
       );
 
       if (favorite) {
-        // اگر دوره از قبل فیوریت شده، حذفش می‌کنیم
+
         const id = favorite.favoriteId || favorite.id;
         console.log("Favorite object:", favorite);
         console.log("CourseFavoriteId sent:", id);
         console.log("Course ID on page:", courseId);
-console.log("Favorite course ID:", favorite.courseId);
-console.log("Favorite ID sent:", id);
+        console.log("Favorite course ID:", favorite.courseId);
+        console.log("Favorite ID sent:", id);
         if (!id) {
           throw new Error("شناسه فیوریت دریافت نشده است.");
         }
@@ -217,10 +217,10 @@ console.log("Favorite ID sent:", id);
         setCurrentFavorite(null);
         setMessage("✅ دوره از فیوریت حذف شد.");
       } else {
-        // اگر فیوریت نشده، اضافه می‌کنیم
+
         await addCourseFavorite(courseId);
 
-        // بعد از افزودن، لیست را دوباره می‌گیریم
+
         const updatedFavorites = await getUserFavoriteCourse();
 
         const addedFavorite =
@@ -256,9 +256,8 @@ console.log("Favorite ID sent:", id);
     <section className="relative about-course h-full ml-0">
       <div className="relative w-full overflow-hidden rounded-2xl">
         <img
-          className={`about-course__img ${
-            showSkeleton ? "invisible" : ""
-          } max-[400px]:h-[350px]`}
+          className={`about-course__img ${showSkeleton ? "invisible" : ""
+            } max-[400px]:h-[350px]`}
           src={cardImage}
           alt="درباره دوره"
         />
@@ -267,7 +266,7 @@ console.log("Favorite ID sent:", id);
           <div className="absolute inset-0 bg-[#E4E4E4] animate-pulse" />
         )}
 
-        {/* Favorite */}
+
         <button
           type="button"
           onClick={handleFavorite}
@@ -288,9 +287,9 @@ console.log("Favorite ID sent:", id);
           />
         </button>
 
-        {/* Like and Dislike */}
+
         <div className="absolute bottom-0 left-0 z-10 flex h-[53px] w-[175px] items-center gap-3">
-          {/* Like */}
+
           <div className="flex items-center justify-center gap-3">
             <button
               type="button"
@@ -327,7 +326,7 @@ console.log("Favorite ID sent:", id);
             )}
           </div>
 
-          {/* Dislike */}
+
           <div className="flex items-center justify-center gap-3">
             <button
               type="button"
