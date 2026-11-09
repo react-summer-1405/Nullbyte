@@ -197,3 +197,7 @@ export const getUserFavoriteNews = async () => {
   const response = await apiClient.get("/SharePanel/GetMyFavoriteNews");
   return response.data;
 };
+export const getUserPaylist = async (values) => {
+  const response = apiClient.get("/CoursePayment/StudentUserPayList", values);
+  return response.data;
+};
