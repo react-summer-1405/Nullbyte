@@ -3,50 +3,50 @@ import PanelSearch from "../../../../molecule/panelSearch/PanelSearch";
 import { useNavigate } from "react-router-dom";
 import { useUserCourse } from "../../../courses/content/hooks/Usecourses";
 import PanelCard from "../../../../molecule/panelCard/PanelCard";
-
+import Pagination from "../../../../molecule/Pagination/Pagination";
 const UserCourses = () => {
   const navigate = useNavigate();
 
-const { data, isLoading, isError } = useUserCourse({
-  RowsOfPage: 5,
-});
+  const { data, isLoading, isError } = useUserCourse({
+    RowsOfPage: 5,
+  });
 
-const showSkeleton = isLoading;
+  const showSkeleton = isLoading;
 
   const response = data?.listOfMyCourses ?? [];
 
   return (
-    <div className="w-full flex flex-col gap-8 border">
+    <div className="w-full flex flex-col  gap-8">
       <div>
         <h1 className="text-[32px] text-text-form font-bold  ">دوره های من</h1>
       </div>
-      <div className="w-full h-full relative flex flex-col gap-7 p-5 bg-header-background drop-shadow-2xl rounded-2xl ">
+      <div className="w-full h-174   relative flex flex-col gap-7 p-5 bg-header-background drop-shadow-2xl rounded-2xl ">
         <div>
           <PanelSearch />
         </div>
-       
-{showSkeleton ? (
-  <div className="flex flex-col gap-4">
-    {Array.from({ length: 5 }).map((_, index) => (
-      <div
-        key={index}
-        className="flex h-[70px] w-[1030px] items-center justify-between"
-      >
-        <div className="flex items-center gap-4">
-          <div className="h-[60px] w-[90px] animate-pulse rounded-xl bg-[#E4E4E4]" />
 
-          <div className="flex flex-col gap-3">
-            <div className="h-4 w-[190px] animate-pulse rounded-md bg-[#E4E4E4]" />
-            <div className="h-3 w-[260px] animate-pulse rounded-md bg-[#E4E4E4]" />
-            <div className="h-3 w-[120px] animate-pulse rounded-md bg-[#E4E4E4]" />
+        {showSkeleton ? (
+          <div className="flex flex-col   gap-4">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <div
+                key={index}
+                className="flex h-[70px] w-[1030px] items-center justify-between"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="h-[60px] w-[90px] animate-pulse rounded-xl bg-[#E4E4E4]" />
+
+                  <div className="flex flex-col gap-3">
+                    <div className="h-4 w-[190px] animate-pulse rounded-md bg-[#E4E4E4]" />
+                    <div className="h-3 w-[260px] animate-pulse rounded-md bg-[#E4E4E4]" />
+                    <div className="h-3 w-[120px] animate-pulse rounded-md bg-[#E4E4E4]" />
+                  </div>
+                </div>
+
+                <div className="h-10 w-10 animate-pulse rounded-xl bg-[#E4E4E4]" />
+              </div>
+            ))}
           </div>
-        </div>
-
-        <div className="h-10 w-10 animate-pulse rounded-xl bg-[#E4E4E4]" />
-      </div>
-    ))}
-  </div>
-) : response.length === 0 ? (
+        ) : response.length === 0 ? (
           <div className="flex flex-col justify-center items-center gap-15 relative top-20">
             <p className="text-[32px] font-bold text-text-form ">
               شما دوره ای ندارید
@@ -134,6 +134,7 @@ const showSkeleton = isLoading;
           </div>
         )}
       </div>
+      <Pagination totalPages={1} currentPage={1} />
     </div>
   );
 };

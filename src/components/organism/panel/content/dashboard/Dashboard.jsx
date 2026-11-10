@@ -83,8 +83,6 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
     dispatch(setRowsOfPage({ key: "Query", value }));
   };
 
-  console.log(course);
-
   return (
     <div className="flex flex-col gap-7">
       <div className="flex justify-between items-center gap-7.5">
@@ -102,9 +100,7 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
               key={index}
               className="w-58 h-29 flex justify-center gap-3 items-center flex-row bg-header-background drop-shadow-2xl rounded-xl"
             >
-              <div
-                className={`w-16 h-16 ${value[1]} rounded-xl`}
-              />
+              <div className={`w-16 h-16 ${value[1]} rounded-xl`} />
 
               <div className="flex w-27 h-16 justify-center items-center flex-col">
                 {showSkeleton ? (
@@ -262,84 +258,79 @@ const Dashboard = ({ courseCount, courseReserved, watchTime }) => {
 
         <div>
           <div className="flex flex-col gap-4 items-center">
-            {showSkeleton ? (
-              Array.from({ length: 5 }).map((_, index) => (
-                <div
-                  key={index}
-                  className="flex justify-between items-center w-257.5"
-                >
-                  <span className="h-7 w-30 rounded-md bg-[#E4E4E4] animate-pulse" />
+            {showSkeleton
+              ? Array.from({ length: 5 }).map((_, index) => (
+                  <div
+                    key={index}
+                    className="flex justify-between items-center w-257.5"
+                  >
+                    <span className="h-7 w-30 rounded-md bg-[#E4E4E4] animate-pulse" />
 
-                  <span className="h-6 w-70 rounded-md bg-[#E4E4E4] animate-pulse" />
+                    <span className="h-6 w-70 rounded-md bg-[#E4E4E4] animate-pulse" />
 
-                  <span className="h-5 w-35 rounded-md bg-[#E4E4E4] animate-pulse" />
+                    <span className="h-5 w-35 rounded-md bg-[#E4E4E4] animate-pulse" />
 
-                  <span className="h-5 w-32 rounded-md bg-[#E4E4E4] animate-pulse" />
+                    <span className="h-5 w-32 rounded-md bg-[#E4E4E4] animate-pulse" />
 
-                  <span className="h-6 w-24 rounded-md bg-[#E4E4E4] animate-pulse" />
+                    <span className="h-6 w-24 rounded-md bg-[#E4E4E4] animate-pulse" />
 
-                  <div className="border border-[#B5B5B5] w-10 h-10 rounded-full flex justify-center items-center bg-white">
-                    <span className="h-5 w-5 rounded-full bg-[#E4E4E4] animate-pulse" />
-                  </div>
-                </div>
-              ))
-            ) : (
-              course.map((value) => {
-                return (
-                  <div className="flex justify-between items-center w-257.5">
-                    <p className="text-text-form h-7 line-clamp-1 w-30 text-[20px]">
-                      {value.title}
-                    </p>
-
-                    <p className="text-text-describe w-70 h-6 line-clamp-1 text-[16px]">
-                      {value.miniDescribe}
-                    </p>
-
-                    <p className="text-text-form w-35 text-[16px]">
-                      {value.teacherName}
-                    </p>
-
-                    <p
-                      dir="rtl"
-                      className="text-text-form w-32 text-[16px]"
-                    >
-                      {convertDate2(value.startTime.split("T")[0])}{" "}
-                    </p>
-
-                    <p className="text-text-form text-[20px]">
-                      {`${value.cost} تومان`}
-                    </p>
-
-                    <div
-                      onClick={() => {
-                        navigate(`/course/${value.courseId}`);
-                      }}
-                      className="border border-[#B5B5B5] w-10 h-10 rounded-full flex justify-center items-center bg-white"
-                    >
-                      <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M21.544 11.045C21.848 11.4713 22 11.6845 22 12C22 12.3155 21.848 12.5287 21.544 12.955C20.1779 14.8706 16.6892 19 12 19C7.31078 19 3.8221 14.8706 2.45604 12.955C2.15201 12.5287 2 12.3155 2 12C2 11.6845 2.15201 11.4713 2.45604 11.045C3.8221 15 12 5C16.6892 5 20.1779 9.12944 21.544 11.045Z"
-                          strokeWidth="1.5"
-                          stroke="#909090"
-                        />
-
-                        <path
-                          d="M15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12Z"
-                          strokeWidth="1.5"
-                          stroke="#909090"
-                        />
-                      </svg>
+                    <div className="border border-[#B5B5B5] w-10 h-10 rounded-full flex justify-center items-center bg-white">
+                      <span className="h-5 w-5 rounded-full bg-[#E4E4E4] animate-pulse" />
                     </div>
                   </div>
-                );
-              })
-            )}
+                ))
+              : course.map((value) => {
+                  return (
+                    <div className="flex justify-between items-center w-257.5">
+                      <p className="text-text-form h-7 line-clamp-1 w-30 text-[20px]">
+                        {value.title}
+                      </p>
+
+                      <p className="text-text-describe w-70 h-6 line-clamp-1 text-[16px]">
+                        {value.miniDescribe}
+                      </p>
+
+                      <p className="text-text-form w-35 text-[16px]">
+                        {value.teacherName}
+                      </p>
+
+                      <p dir="rtl" className="text-text-form w-32 text-[16px]">
+                        {convertDate2(value.startTime.split("T")[0])}{" "}
+                      </p>
+
+                      <p className="text-text-form text-[20px]">
+                        {`${value.cost} تومان`}
+                      </p>
+
+                      <div
+                        onClick={() => {
+                          navigate(`/course/${value.courseId}`);
+                        }}
+                        className="border border-[#B5B5B5] w-10 h-10 rounded-full flex justify-center items-center bg-white"
+                      >
+                        <svg
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M21.544 11.045C21.848 11.4713 22 11.6845 22 12C22 12.3155 21.848 12.5287 21.544 12.955C20.1779 14.8706 16.6892 19 12 19C7.31078 19 3.8221 14.8706 2.45604 12.955C2.15201 12.5287 2 12.3155 2 12C2 11.6845 2.15201 11.4713 2.45604 11.045C3.8221 15 12 5C16.6892 5 20.1779 9.12944 21.544 11.045Z"
+                            strokeWidth="1.5"
+                            stroke="#909090"
+                          />
+
+                          <path
+                            d="M15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12Z"
+                            strokeWidth="1.5"
+                            stroke="#909090"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  );
+                })}
           </div>
         </div>
       </div>

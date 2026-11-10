@@ -4,7 +4,11 @@ import Range from "../../../courses/content/courseFilter/range/Range";
 import PanelCard from "../../../../molecule/panelCard/PanelCard";
 import Button from "../../../../atom/button/Button";
 import { useNavigate } from "react-router-dom";
-import { useUserFavoriteCourses } from "../../../courses/content/hooks/Usecourses";
+import {
+  useUserCourse,
+  useUserFavoriteCourses,
+} from "../../../courses/content/hooks/Usecourses";
+import Pagination from "../../../../molecule/Pagination/Pagination";
 const UserFavoriteCourses = () => {
   const navigate = useNavigate();
   const min = 0;
@@ -12,6 +16,7 @@ const UserFavoriteCourses = () => {
   const step = 100000;
   const [minPrice, setminPrice] = useState(0);
   const [maxPrice, setmaxPrice] = useState(10000000);
+  const [text, settext] = useState("");
   const minPercent = ((minPrice - min) / (max - min)) * 100;
   const maxPercent = ((maxPrice - min) / (max - min)) * 100;
   const handleMin = (price) => {
@@ -24,13 +29,33 @@ const UserFavoriteCourses = () => {
   const { data, isLoading } = useUserFavoriteCourses();
   const showSkeleton = isLoading;
   const response = data?.favoriteCourseDto ?? [];
+  const { data: course } = useUserCourse();
+  const courses = course?.courseFilterDtos ?? [];
+  const handleDescribe = (id) => {
+    const response = courses.find((value) => value.courseId == id);
+    return response?.miniDescribe ?? "";
+  };
+  const handleCost = (id) => {
+    const response = courses.find((value) => value.courseId == id);
+    return response?.cost ?? [];
+  };
+  const filtered = response.filter((value) => {
+    const matchText = (value.courseName ?? "")
+      .toLowerCase()
+      .includes(text.trim().toLowerCase());
+    const cost = Number(handleCost(value.courseId)) || 0;
+    const matchPrice = cost >= minPrice && cost <= maxPrice;
+    return matchText && matchPrice;
+  });
+
+  console.log(response);
   return (
-    <div>
+    <div className="flex flex-col gap-9">
       <h1 className="font-bold text-[32px] text-text-form ">علاقه مندی دوره</h1>
 
-      <div className="w-full h-auto  flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
+      <div className="w-full h-174  flex flex-col gap-6 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
         <div className="flex justify-between max-[500px]:flex-col items-center gap-30 max-[500px]:gap-5">
-          <PanelSearch />
+          <PanelSearch onChange={settext} />
           <Range
             min={min}
             max={max}
@@ -65,8 +90,6 @@ const UserFavoriteCourses = () => {
                 </div>
               ))}
             </div>
-
-            
           ) : response.length === 0 ? (
             <div className="flex flex-col justify-center items-center gap-15 relative top-20">
               <p className="text-[32px] font-bold text-text-form ">
@@ -82,16 +105,19 @@ const UserFavoriteCourses = () => {
               </Button>
             </div>
           ) : (
-            <div>
-              {response.map((value) => {
+            <div className="flex flex-col gap-2 justify-center">
+              {filtered.map((value) => {
                 return (
                   <div className="flex justify-between  items-center border">
                     <PanelCard
-                      title={value.courseName}
-                      miniDescribe={value.miniDescribe}
-                      teacherName={value.teacher}
+                      title={value.courseTitle}
+                      miniDescribe={value.course.miniDescribe}
+                      teacherName={
+                        value.course.teacher.fName + value.course.teacher.lName
+                      }
                       text={"شروع یادگیری"}
                       imgUrl={value.image}
+                      price={value.course.cost}
                     />
                     <div className="w-18 flex gap-2 h-10   p-2  justify-center items-center mx-2 border bg-header-background border-neutral-300 rounded-full ">
                       <div>
@@ -101,16 +127,17 @@ const UserFavoriteCourses = () => {
                           viewBox="0 0 24 24"
                           fill="none"
                           xmlns="http://www.w3.org/2000/svg"
+                          className="text-viewCard-icon"
                         >
                           <path
                             d="M21.544 11.045C21.848 11.4713 22 11.6845 22 12C22 12.3155 21.848 12.5287 21.544 12.955C20.1779 14.8706 16.6892 19 12 19C7.31078 19 3.8221 14.8706 2.45604 12.955C2.15201 12.5287 2 12.3155 2 12C2 11.6845 2.15201 11.4713 2.45604 11.045C3.8221 9.12944 7.31078 5 12 5C16.6892 5 20.1779 9.12944 21.544 11.045Z"
                             stroke-width="1.5"
-                            stroke="# "
+                            stroke="#currentColor "
                           />
                           <path
                             d="M15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12Z"
                             stroke-width="1.5"
-                            stroke="#909090"
+                            stroke="currentColor"
                           />
                         </svg>
                       </div>
@@ -146,6 +173,7 @@ const UserFavoriteCourses = () => {
           )}
         </div>
       </div>
+      <Pagination totalPages={1} currentPage={1} />
     </div>
   );
 };

@@ -3,6 +3,7 @@ import course from "../../../../../../public/javaScript.jpg";
 import Button from "../../../../atom/button/Button";
 import { useState } from "react";
 import { useUserPaylist } from "../../../../../core/hooks/useUserPaylist";
+import Pagination from "../../../../molecule/Pagination/Pagination";
 const Payment = () => {
   const [accept, setaccept] = useState(false);
 
@@ -10,13 +11,13 @@ const Payment = () => {
   const response = data ?? [];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-9 ">
       <div>
         <h1 className="text-[32px] text-text-form font-bold  ">
           پرداختی های من
         </h1>
       </div>
-      <div className="w-full bg-header-background  flex flex-col gap-10  p-5 drop-shadow-2xl h-150 rounded-2xl">
+      <div className="w-full h-174 bg-header-background  flex flex-col gap-10  p-5 drop-shadow-2xl  rounded-2xl">
         <div className="w-[295px]">
           <PanelSearch />
         </div>
@@ -83,6 +84,7 @@ const Payment = () => {
           )}
         </div>
       </div>
+      <Pagination totalPages={1} currentPage={1} />
     </div>
   );
 };

@@ -4,10 +4,14 @@ import { useState } from "react";
 import Button from "../../../../atom/button/Button";
 import { useNavigate } from "react-router-dom";
 import PanelCard from "../../../../molecule/panelCard/PanelCard";
-import { useUserCourseReserved } from "../../../courses/content/hooks/Usecourses";
+import {
+  useCourses,
+  useUserCourseReserved,
+} from "../../../courses/content/hooks/Usecourses";
 import toast from "react-hot-toast";
 import { DeleteUserCourseReserved } from "../../../../../core/service/Delete";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import Pagination from "../../../../molecule/Pagination/Pagination";
 const UserReserved = () => {
   const navigate = useNavigate();
   const min = 0;
@@ -15,6 +19,7 @@ const UserReserved = () => {
   const step = 100000;
   const [minPrice, setminPrice] = useState(0);
   const [maxPrice, setmaxPrice] = useState(10000000);
+  const [text, setText] = useState("");
   const minPercent = ((minPrice - min) / (max - min)) * 100;
   const maxPercent = ((maxPrice - min) / (max - min)) * 100;
   const handleMin = (price) => {
@@ -27,7 +32,17 @@ const UserReserved = () => {
   const queryClient = useQueryClient();
 
   const { data, isLoading } = useUserCourseReserved();
+  const { data: course } = useCourses();
+  const courses = course?.courseFilterDtos ?? [];
 
+  const handleDescribe = (id) => {
+    const response = courses.find((value) => value.courseId == id);
+    return response?.miniDescribe ?? "";
+  };
+  const handleCost = (id) => {
+    const response = courses.find((value) => value.courseId == id);
+    return response?.cost ?? [];
+  };
   const showSkeleton = isLoading;
   const response = data ?? [];
 
@@ -50,12 +65,22 @@ const UserReserved = () => {
       },
     );
   };
+
+  const filtered = response.filter((value) => {
+    const matchText = (value.courseName ?? "")
+      .toLowerCase()
+      .includes(text.trim().toLowerCase());
+    const cost = Number(handleCost(value.courseId)) || 0;
+    const matchPrice = cost >= minPrice && cost <= maxPrice;
+    return matchText && matchPrice;
+  });
+
   return (
-    <div className="w-full  flex flex-col gap-6">
+    <div className="w-full  flex border flex-col gap-9">
       <h1 className="font-bold text-[32px] text-text-form ">رزرو های من</h1>
-      <div className="w-full h-auto flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
+      <div className="w-full h-174  flex flex-col gap-5 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-5 ">
         <div className="flex justify-between max-[500px]:flex-col items-center gap-30 max-[500px]:gap-5">
-          <PanelSearch />
+          <PanelSearch onChange={setText} />
           <Range
             min={min}
             max={max}
@@ -77,7 +102,6 @@ const UserReserved = () => {
                   className="flex h-[70px] w-full items-center justify-between"
                 >
                   <div className="flex items-center gap-4">
-
                     <div className="h-[60px] w-[90px] shrink-0 animate-pulse rounded-xl bg-[#E4E4E4]" />
 
                     <div className="flex flex-col gap-3">
@@ -87,12 +111,11 @@ const UserReserved = () => {
                     </div>
                   </div>
 
-          
                   <div className="h-10 w-[72px] shrink-0 animate-pulse rounded-full bg-[#E4E4E4]" />
                 </div>
               ))}
             </div>
-          ) : response.length === 0 ? (
+          ) : filtered.length === 0 ? (
             <div className="flex flex-col justify-center items-center gap-15 relative top-20">
               <p className="text-[32px] font-bold text-text-form ">
                 شما دوره ای ندارید
@@ -108,15 +131,16 @@ const UserReserved = () => {
             </div>
           ) : (
             <div className="flex flex-col gap-4">
-              {response.map((value) => {
+              {filtered.map((value) => {
                 return (
                   <div className="flex justify-between  items-center">
                     <PanelCard
                       title={value.courseName}
-                      miniDescribe={value.miniDescribe}
+                      miniDescribe={handleDescribe(value.courseId)}
                       teacherName={value.teacher}
                       text={"شروع یادگیری"}
                       imgUrl={value.image}
+                      price={handleCost(value.courseId)}
                     />
                     <div className="w-18 flex gap-2 h-10   p-2  justify-center items-center mx-2 border bg-header-background border-neutral-300 rounded-full ">
                       <div>
@@ -171,6 +195,7 @@ const UserReserved = () => {
           )}
         </div>
       </div>
+      <Pagination totalPages={1} currentPage={1} />
     </div>
   );
 };

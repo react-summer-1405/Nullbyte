@@ -9,8 +9,8 @@ const PanelLayout = () => {
   const info = data ?? [];
 
   return (
-    <div className="bg-panel-profile-background min-h-dvh">
-      <div className="flex justify-center gap-5 p-2">
+    <div className="bg-panel-profile-background p-6 min-h-dvh">
+      <div className="flex justify-center gap-6 p-2">
         <div className="w-[350px] relative sideMenu max-[500px]:hidden">
           <SidePanel />
         </div>
