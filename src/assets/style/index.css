@@ -574,6 +574,7 @@ body {
 
   .mySwiper .swiper-pagination {
     bottom: 0 !important;
+
   }
 
   /* .swiper-slide img {
@@ -582,12 +583,16 @@ body {
   height: 100%;
   object-fit: cover;
 } */
-  .swiper-pagination {
-    position: absolute;
-    bottom: 0 !important;
-    right: 38%;
-    width: fit-content !important;
-  }
+.mySwiper .swiper-pagination {
+  position: absolute;
+  bottom: 0 !important;
+
+  left: 50% !important;
+  right: auto !important;
+
+  transform: translateX(-50%);
+  width: max-content !important;
+}
 
   .swiper-pagination-bullet {
     width: 12px;
@@ -769,4 +774,42 @@ html:not(.dark)::view-transition-new(root) {
     vline to var(--r),
     arc to var(--r) 0 of var(--r) cw
   );
+}
+
+
+
+
+
+
+/* دکمه شناور مترجم */
+.gtranslate_wrapper .gt_float_switcher {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* آیکون اختصاصی */
+.gtranslate_wrapper .gt_float_switcher .gt-selected {
+  background-image: url("/LayeredTranslateStyleIcon.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+}
+/* مخفی کردن پرچم */
+.gtranslate_wrapper .gt_float_switcher .gt-selected img {
+  display: none !important;
+}
+
+/* مخفی کردن متن زبان */
+.gtranslate_wrapper .gt_float_switcher .gt-selected .gt-lang-code {
+  display: none !important;
+}
+
+/* مخفی کردن فلش */
+.gtranslate_wrapper .gt_float_switcher .gt-selected .gt_float_switcher-arrow {
+  display: none !important;
 }

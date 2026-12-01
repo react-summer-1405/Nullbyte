@@ -270,7 +270,7 @@ const SidePanel = () => {
           <NavLink
             to={"/twostepverify"}
             className={({ isActive }) =>
-              `w-57 h-14 rounded-full ${isActive ? "bg-primary-default text-white" : ""} justify-start px-5 items-center   `
+              `w-60 h-14 rounded-full ${isActive ? "bg-primary-default text-white" : ""} justify-start px-5 items-center   `
             }
           >
             <Button>
@@ -282,7 +282,7 @@ const SidePanel = () => {
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   className={({ isActive }) =>
-                    `w-57 h-14 rounded-full ${isActive ? "bg-primary-default text-white" : ""} justify-start px-5 items-center   `
+                    `w-60 h-14 rounded-full ${isActive ? "bg-primary-default text-white" : ""} justify-start px-5 items-center   `
                   }
                 >
                   <path
@@ -359,7 +359,7 @@ const SidePanel = () => {
             navigate("/");
           }}
           className={
-            "w-57 h-14 rounded-full border border-[#CCCCCC] text-danger-default justify-start px-5 items-center   "
+            "w-60 h-14 rounded-full border border-[#CCCCCC] text-danger-default justify-start px-5 items-center   "
           }
         >
           <span>

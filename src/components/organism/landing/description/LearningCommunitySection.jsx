@@ -19,10 +19,27 @@ const features = [
 
 export default function LearningCommunitySection() {
   return (
-    <section dir="ltr" className="w-full px-[5%] py-16 lg:py-24">
+    <section  className="w-full px-[5%] py-16 lg:py-24">
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-[30px] lg:grid-cols-2">
-        <div dir="rtl" className="order-2 flex flex-col items-start lg:order-1">
-          <h2 className="mb-5 text-2xl font-bold leading-relaxed text-footer-text md:text-3xl">
+        <div className="group relative  mx-auto w-full max-w-[420px]  lg:mr-auto ">
+          <img
+            src="/description.svg"
+            alt="جامعه یادگیرندگان و برنامه‌نویسان"
+            className="h-[500px] w-full rounded-[28px] transition-all duration-500 ease-in-out group-hover:h-[520px]"
+          />
+
+          <div className="absolute -bottom-[10px] left-[30px] flex h-[145px] w-[145px] min-w-[130px] flex-col items-center justify-center rounded-[26px] bg-[#5ACDE0] text-center text-white max-[500px]:left-0">
+            <span className="mb-2 text-3xl font-bold">+20</span>
+
+            <p className="text-sm font-bold leading-6">
+              سال سابقه آموزش
+              <br />
+              در برنامه‌نویسی
+            </p>
+          </div>
+        </div>
+        <div  className="order-2 flex flex-col items-start lg:order-1 ">
+          <h2 className="mb-5 text-2xl font-bold leading-relaxed text-footer-text md:text-3xl ">
             چرا به یک جامعه‌ی یادگیرندگان
             <br className="hidden md:block" />
             مادام‌العمر نیاز داریم؟
@@ -73,24 +90,8 @@ export default function LearningCommunitySection() {
             </Button>
           </div>
         </div>
-
-        <div className="group relative order-1 mx-auto w-full max-w-[420px] lg:order-2 lg:mr-auto">
-          <img
-            src="/description.svg"
-            alt="جامعه یادگیرندگان و برنامه‌نویسان"
-            className="h-[500px] w-full rounded-[28px] transition-all duration-500 ease-in-out group-hover:h-[520px]"
-          />
-
-          <div className="absolute -bottom-[10px] left-[30px] flex h-[145px] w-[145px] min-w-[130px] flex-col items-center justify-center rounded-[26px] bg-[#5ACDE0] text-center text-white max-[500px]:left-0">
-            <span className="mb-2 text-3xl font-bold">+20</span>
-
-            <p className="text-sm font-bold leading-6">
-              سال سابقه آموزش
-              <br />
-              در برنامه‌نویسی
-            </p>
-          </div>
-        </div>
+        
+        
       </div>
     </section>
   );
