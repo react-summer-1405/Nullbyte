@@ -31,7 +31,7 @@ const Footer = () => {
   };
 
   return (
-    <footer dir="rtl" className="@container mt-[20px] pt-[2vw] pb-4 ">
+    <footer  className="@container mt-[20px] pt-[2vw] pb-4 ">
       <div className="relative flex min-w-[350px] flex-col items-center justify-center rounded-[50px] text-footer-text shadow-card px-10 ">
         <div className="absolute inset-y-0 left-0 z-0 w-[235px] rounded-[40px] rounded-t-none bg-[url('/footer-light-bg-1.png')] bg-left-top bg-no-repeat dark:bg-[url('/footer-dark-bg-1.png')]" />
 
@@ -68,8 +68,8 @@ const Footer = () => {
           </div>
 
           <div className="flex gap-10">
-            <div className="hidden flex-col items-start max-[1000px]:hidden min-[1001px]:flex">
-              <h2 className="mb-3 text-lg font-bold text-footer-text">
+            <div className="hidden flex-col items-start max-[1000px]:hidden min-[1001px]:flex ">
+              <h2 className="mb-3 text-lg font-bold text-footer-text ">
                 لینک‌های مفید
               </h2>
 

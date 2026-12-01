@@ -10,7 +10,7 @@ const HeroSection = () => {
         <div className="flex w-full flex-col items-center text-center">
           <h1 className="text-2xl font-bold leading-9 text-landing-title-text-heading [word-spacing:4px] sm:text-4xl sm:leading-13 sm:[word-spacing:10px] lg:text-5xl lg:leading-18">
             <span>آموزش </span>
-            <span className="inline-block w-fit rounded-[40px] bg-landing-hero-highlight px-2 py-2 text-white lg:px-2">
+            <span className="inline-block w-fit rounded-[40px] bg-landing-hero-highlight px-2 py-2 text-white lg:px-2 mx-5">
               برنامه‌نویسی
             </span>
             <span> آنلاین آسان</span>
