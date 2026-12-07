@@ -10,7 +10,7 @@ const CheckBox = ({ rememberMe, setrememberMe, text, children, className }) => {
           }}
           className="relative "
         >
-          <span className="rounded-md w-5 h-5 border border-neutral-stroke  appearance-auto bg-primary-check " />
+          <span className="inline-block rounded-md w-5 h-5 border border-neutral-stroke  appearance-auto bg-primary-check " />
           {rememberMe && (
             <span className="absolute top-1 right-0.5">
               <img className="w-4 h-3.5" src={Check} />{" "}

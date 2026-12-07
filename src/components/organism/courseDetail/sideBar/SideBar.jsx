@@ -1,4 +1,6 @@
+
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import StarRating from "../../../organism/courseDetail/sideBar/StarRating";
 import Button from "../../../atom/button/Button";
 import useCourseDetails from "../../../../core/hooks/useCourseDetail/useCourseDetails";
@@ -7,12 +9,14 @@ import { useMutation } from "@tanstack/react-query";
 import {
   addCourseToReserved,
   setCourseRating,
-}from "../../../../core/service/Post";
+} from "../../../../core/service/Post";
 import { useQueryClient } from "@tanstack/react-query";
 import Rating from "@mui/material/Rating";
 import toast from "react-hot-toast";
 
 export default function SideBar({ courseId }) {
+  const { t, i18n } = useTranslation("courseDetails");
+
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [selectedRating, setSelectedRating] = useState(0);
@@ -33,60 +37,62 @@ export default function SideBar({ courseId }) {
 
   if (!showSkeleton && (isError || !course)) return null;
 
+  const dateLocale = i18n.language === "fa" ? "fa-IR" : "en-US";
+
   const info = [
-    ["دانشجویان", course?.studentCount ?? 0, "student"],
+    [t("sideBar.students"), course?.studentCount ?? 0, "student"],
     [
-      "وضعیت",
-      course?.courseStatusName || course?.statusName || "نامشخص",
+      t("sideBar.status"),
+      course?.courseStatusName || course?.statusName || t("sideBar.unknown"),
       "detail",
     ],
     [
-      "شروع",
+      t("sideBar.start"),
       course?.startTime
-        ? new Date(course.startTime).toLocaleDateString("fa-IR")
-        : "مشخص نشده",
+        ? new Date(course.startTime).toLocaleDateString(dateLocale)
+        : t("sideBar.notSpecified"),
       "start",
     ],
     [
-      "پایان",
+      t("sideBar.end"),
       course?.endTime
-        ? new Date(course.endTime).toLocaleDateString("fa-IR")
-        : "مشخص نشده",
+        ? new Date(course.endTime).toLocaleDateString(dateLocale)
+        : t("sideBar.notSpecified"),
       "end",
     ],
   ];
 
-const { mutate, isPending } = useMutation({
-  mutationFn: addCourseToReserved,
-});
+  const { mutate, isPending } = useMutation({
+    mutationFn: addCourseToReserved,
+  });
 
-const handleReserved = (id) => {
-  mutate(
-    { courseId: id },
-    {
-      onSuccess: (res) => {
-        const message =
-          typeof res?.data === "string"
-            ? res.data
-            : res?.data?.message || "رزرو دوره با موفقیت انجام شد";
+  const handleReserved = (id) => {
+    mutate(
+      { courseId: id },
+      {
+        onSuccess: (res) => {
+          const message =
+            typeof res?.data === "string"
+              ? res.data
+              : res?.data?.message || t("sideBar.reserveSuccess");
 
-        toast.success(message);
+          toast.success(message);
 
-        queryClient.invalidateQueries({
-          queryKey: ["courseReserved"],
-        });
+          queryClient.invalidateQueries({
+            queryKey: ["courseReserved"],
+          });
 
-        navigate("/userreserved");
+          navigate("/userreserved");
+        },
+
+        onError: (error) => {
+          toast.error(
+            error?.response?.data?.message || t("sideBar.reserveError"),
+          );
+        },
       },
-
-      onError: (error) => {
-        toast.error(
-          error?.response?.data?.message || "رزرو دوره با خطا مواجه شد.",
-        );
-      },
-    },
-  );
-};
+    );
+  };
 
   const {
     mutate: submitRating,
@@ -95,7 +101,7 @@ const handleReserved = (id) => {
     mutationFn: () => setCourseRating(courseId, selectedRating),
 
     onSuccess: () => {
-      toast.success("امتیاز شما با موفقیت ثبت شد.");
+      toast.success(t("sideBar.ratingSuccess"));
       setHasRated(true);
     },
 
@@ -103,23 +109,23 @@ const handleReserved = (id) => {
       const message = error?.response?.data?.message;
 
       if (message === "نظر شما قبلا ثبت شده است") {
-        toast.error("شما قبلاً برای این دوره امتیاز ثبت کرده‌اید.");
+        toast.error(t("sideBar.alreadyRated"));
         setHasRated(true);
         return;
       }
 
-      toast.error(message || "ثبت امتیاز با خطا مواجه شد.");
+      toast.error(message || t("sideBar.ratingError"));
     },
   });
 
   const handleSubmitRating = () => {
     if (selectedRating === 0) {
-      toast.error("لطفاً ابتدا امتیاز خود را انتخاب کنید.");
+      toast.error(t("sideBar.selectRating"));
       return;
     }
 
     if (hasRated || course?.currentUserSetRate) {
-      toast.error("شما قبلاً برای این دوره امتیاز ثبت کرده‌اید.");
+      toast.error(t("sideBar.alreadyRated"));
       return;
     }
 
@@ -169,7 +175,9 @@ const handleReserved = (id) => {
             {showSkeleton ? (
               <span className="h-4 w-16 animate-pulse rounded-md bg-[#E4E4E4]" />
             ) : (
-              <p className="text-[14px] min-[2200px]:text-[20px]  text-text">{value}</p>
+              <p className="text-[14px] min-[2200px]:text-[20px] text-text">
+                {value}
+              </p>
             )}
           </div>
         ))}
@@ -178,14 +186,14 @@ const handleReserved = (id) => {
           <Button
             onClick={() => handleReserved(courseId)}
             theme="light_default_primary"
-            className="!mx-0 !mb-0 !mt-0 w-[136px] min-[2000px]:w-[170px]  rounded-4xl p-[12px] text-[16px] min-[2200px]:text-[20px] font-semibold hover:bg-primary-hover"
+            className="!mx-0 !mb-0 !mt-0 w-[136px] min-[2000px]:w-[170px] rounded-4xl p-[12px] text-[16px] min-[2200px]:text-[20px] font-semibold hover:bg-primary-hover"
           >
             {showSkeleton ? (
               <span className="block h-4 w-20 animate-pulse rounded-md bg-[#E4E4E4]" />
             ) : isPending ? (
-              "درحال رزرو"
+              t("sideBar.reserving")
             ) : (
-              "شروع یادگیری"
+              t("sideBar.startLearning")
             )}
           </Button>
 
@@ -194,11 +202,13 @@ const handleReserved = (id) => {
               <span className="h-5 w-20 animate-pulse rounded-md bg-[#E4E4E4]" />
             ) : (
               <>
-                <p className="text-[22px] min-[2200px]:text-[33px]  font-bold text-form-price">
+                <p className="text-[22px] min-[2200px]:text-[33px] font-bold text-form-price">
                   {course.cost?.toLocaleString()}
                 </p>
 
-                <p className="text-[20px] min-[2200px]:text-[33px]  font-semibold text-text">تومان</p>
+                <p className="text-[20px] min-[2200px]:text-[33px] font-semibold text-text">
+                  {t("sideBar.currency")}
+                </p>
               </>
             )}
           </div>
@@ -215,7 +225,7 @@ const handleReserved = (id) => {
           ) : (
             <img
               src="/images/Profile(1).png"
-              alt="تصویر مدرس"
+              alt={t("sideBar.teacherImage")}
               className="h-[64px] w-[64px] rounded-full object-cover"
             />
           )}
@@ -228,11 +238,11 @@ const handleReserved = (id) => {
               </>
             ) : (
               <>
-                <p className="text-[20px] min-[2200px]:text-[30px]  font-bold text-text">
-                  {course.teacherName || "مدرس دوره"}
+                <p className="text-[20px] min-[2200px]:text-[30px] font-bold text-text">
+                  {course.teacherName || t("sideBar.courseTeacher")}
                 </p>
 
-                <p className="text-[16px] min-[2200px]:text-[20px]  font-bold text-form-text-caption">
+                <p className="text-[16px] min-[2200px]:text-[20px] font-bold text-form-text-caption">
                   @teacher
                 </p>
               </>
@@ -245,7 +255,9 @@ const handleReserved = (id) => {
         {showSkeleton ? (
           <span className="h-5 w-40 animate-pulse rounded-md bg-[#E4E4E4]" />
         ) : (
-          <p className="text-lg min-[2200px]:text-[26px]  font-bold text-text">رضایت کاربران از دوره</p>
+          <p className="text-lg min-[2200px]:text-[26px] font-bold text-text">
+            {t("sideBar.userSatisfaction")}
+          </p>
         )}
 
         <div className="flex w-full items-center justify-between gap-2">
@@ -254,15 +266,17 @@ const handleReserved = (id) => {
           {showSkeleton ? (
             <span className="h-4 w-16 animate-pulse rounded-md bg-[#E4E4E4]" />
           ) : (
-            <p className="text-[16px] min-[2200px]:text-[20px]  text-form-text-caption">
-              {Number(rating.toFixed(1))} امتیاز
+            <p className="text-[16px] min-[2200px]:text-[20px] text-form-text-caption">
+              {Number(rating.toFixed(1))} {t("sideBar.points")}
             </p>
           )}
         </div>
       </div>
 
       <div className="flex h-auto w-full flex-col gap-4 rounded-[20px] bg-form-background p-5 shadow-card">
-        <p className="text-lg font-bold text-text">امتیاز شما به این دوره</p>
+        <p className="text-lg font-bold text-text">
+          {t("sideBar.yourRating")}
+        </p>
 
         <div className="flex flex-row justify-center items-center gap-10">
           <div dir="ltr">
@@ -270,19 +284,21 @@ const handleReserved = (id) => {
               value={selectedRating}
               precision={0.1}
               size="large"
-              onChange={(event, newValue) => setSelectedRating(newValue ?? 0)}
+              onChange={(event, newValue) =>
+                setSelectedRating(newValue ?? 0)
+              }
               readOnly={Boolean(hasRated || course?.currentUserSetRate)}
               sx={{
                 fontSize: 30,
-                "& .MuiRating-iconFilled": { color: "#FACC15" },  
-                "& .MuiRating-iconEmpty": { color: "#D1D5DB" },  
-                "& .MuiRating-iconHover": { color: "#FACC15" },   
+                "& .MuiRating-iconFilled": { color: "#FACC15" },
+                "& .MuiRating-iconEmpty": { color: "#D1D5DB" },
+                "& .MuiRating-iconHover": { color: "#FACC15" },
               }}
             />
           </div>
 
           <p className="text-[18px] min-[2200px]:text-[20px] font-bold text-form-text-caption">
-            {Number(selectedRating.toFixed(2))} از 5
+            {Number(selectedRating.toFixed(2))} {t("sideBar.outOfFive")}
           </p>
         </div>
 
@@ -294,13 +310,13 @@ const handleReserved = (id) => {
             course?.currentUserSetRate
           }
           theme="light_default_primary"
-          className="!mx-0 !mb-0 !mt-0 w-full rounded-4xl  p-[12px] text-[16px] min-[2200px]:text-[20px]  font-semibold hover:bg-primary-hover"
+          className="!mx-0 !mb-0 !mt-0 w-full rounded-4xl p-[12px] text-[16px] min-[2200px]:text-[20px] font-semibold hover:bg-primary-hover"
         >
           {isRatingPending
-            ? "در حال ثبت..."
+            ? t("sideBar.submittingRating")
             : hasRated || course?.currentUserSetRate
-              ? "امتیاز شما ثبت شده"
-              : "ثبت امتیاز"}
+              ? t("sideBar.ratingSubmitted")
+              : t("sideBar.submitRating")}
         </Button>
       </div>
 

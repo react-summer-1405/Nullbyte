@@ -1,0 +1,32 @@
+
+{
+  "searchPlaceholder": "Search courses",
+  "teachers": {
+    "title": "Instructors",
+    "searchPlaceholder": "Search instructors"
+  },
+  "price": {
+  "title": "Price",
+  "all": "All",
+  "from": "From",
+  "to": "To",
+  "currency": "Toman"
+  },
+  "courseLevel": {
+  "title": "Course Level",
+  "searchPlaceholder": "Search course level",
+  "showLess": "Show less",
+  "showMore": "Show more"
+},
+"category": {
+  "title": "Category",
+  "searchPlaceholder": "Search technologies",
+  "showLess": "Show less",
+  "showMore": "Show more"
+},
+"courseHolding": {
+  "title": "Course Format",
+  "searchPlaceholder": "Search course format"
+}
+}
+

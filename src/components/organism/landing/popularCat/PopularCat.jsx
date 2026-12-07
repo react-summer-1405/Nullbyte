@@ -1,10 +1,15 @@
+
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+
 import CategoryButton from "../../../molecule/popularButton/PopularButton";
 import SectionHeader from "../SectionHeader";
 import useTechnologies from "../../../../core/hooks/useTechnologies";
 import PopularCategoriesSkeleton from "./PopularCategoriesSkeleton";
 
 export default function PopularCategories() {
+  const { t } = useTranslation("popularCategories");
+
   const { data, isPending, isError, error } = useTechnologies();
 
   const technologies = Array.isArray(data) ? data : [];
@@ -35,8 +40,8 @@ export default function PopularCategories() {
     >
       <div className="mx-auto mb-20 w-full max-w-141 px-0">
         <SectionHeader
-          title="محبوب ترین دسته بندی ها"
-          description="محبوب ترین دوره های آموزشی نویسندگان متخصص ما را بررسی کنید."
+          title={t("title")}
+          description={t("description")}
           img={true}
         />
       </div>

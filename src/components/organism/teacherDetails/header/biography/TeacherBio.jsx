@@ -1,12 +1,16 @@
 
+import { useTranslation } from "react-i18next";
+
 const TeacherBio = ({ showSkeleton }) => {
+  const { t } = useTranslation("teacherDetails");
+
   return (
     <div className="flex flex-col gap-4">
       {showSkeleton ? (
         <span className="h-8 w-36 rounded-md bg-[#E4E4E4] animate-pulse" />
       ) : (
         <h1 className="text-[32px] font-bold text-text-header">
-          بیوگرافی
+          {t("teacherBio.title")}
         </h1>
       )}
 
@@ -30,21 +34,9 @@ const TeacherBio = ({ showSkeleton }) => {
           </>
         ) : (
           <>
-            <p>
-              من توسعه دهنده فرانت و دولور قالب برای راستچین هستم. من اشتیاق جدی به
-              جلوه‌های رابط کاربری، انیمیشن‌ها و ایجاد تجربه‌های کاربری بصری و پویا
-              دارم.
-            </p>
+            <p>{t("teacherBio.paragraph1")}</p>
 
-            <p>
-              من توسعه دهنده فرانت و دولور قالب برای راستچین هستم. من اشتیاق جدی به
-              جلوه‌های رابط کاربری، انیمیشن‌ها و ایجاد تجربه‌های کاربری بصری و پویا
-              دارم.من توسعه دهنده فرانت و دولور قالب برای راستچین هستم. من اشتیاق
-              جدی به جلوه‌های رابط کاربری، انیمیشن‌ها و ایجاد تجربه‌های کاربری بصری
-              و پویا دارم.من توسعه دهنده فرانت و دولور قالب برای راستچین هستم. من
-              اشتیاق جدی به جلوه‌های رابط کاربری، انیمیشن‌ها و ایجاد تجربه‌های
-              کاربری بصری و پویا دارم.
-            </p>
+            <p>{t("teacherBio.paragraph2")}</p>
           </>
         )}
       </div>

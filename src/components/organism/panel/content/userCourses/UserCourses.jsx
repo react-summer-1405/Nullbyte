@@ -1,77 +1,87 @@
+
 import Button from "../../../../atom/button/Button";
 import PanelSearch from "../../../../molecule/panelSearch/PanelSearch";
 import { useNavigate } from "react-router-dom";
 import { useUserCourse } from "../../../courses/content/hooks/Usecourses";
 import PanelCard from "../../../../molecule/panelCard/PanelCard";
+import { useTranslation } from "react-i18next";
 
 const UserCourses = () => {
+  const { t, i18n } = useTranslation("panelContent");
+  const direction = i18n.dir(i18n.language);
+
   const navigate = useNavigate();
 
-const { data, isLoading, isError } = useUserCourse({
-  RowsOfPage: 5,
-});
+  const { data, isLoading, isError } = useUserCourse({
+    RowsOfPage: 5,
+  });
 
-const showSkeleton = isLoading;
+  const showSkeleton = isLoading;
 
   const response = data?.listOfMyCourses ?? [];
 
   return (
-    <div className="w-full flex flex-col gap-8 ">
+    <div className="w-full flex flex-col gap-8" dir={direction}>
       <div>
-        <h1 className="text-[32px] text-text-form font-bold  ">دوره های من</h1>
+        <h1 className="text-[32px] text-text-form font-bold">
+          {t("content.userCourses.title")}
+        </h1>
       </div>
-      <div className="w-full h-full relative flex flex-col gap-7 p-5 bg-header-background drop-shadow-2xl rounded-2xl ">
+
+      <div className="w-full h-full relative flex flex-col gap-7 p-5 bg-header-background drop-shadow-2xl rounded-2xl">
         <div>
           <PanelSearch />
         </div>
-       
-{showSkeleton ? (
-  <div className="flex flex-col gap-4">
-    {Array.from({ length: 5 }).map((_, index) => (
-      <div
-        key={index}
-        className="flex h-[70px] w-[1030px] items-center justify-between"
-      >
-        <div className="flex items-center gap-4">
-          <div className="h-[60px] w-[90px] animate-pulse rounded-xl bg-[#E4E4E4]" />
 
-          <div className="flex flex-col gap-3">
-            <div className="h-4 w-[190px] animate-pulse rounded-md bg-[#E4E4E4]" />
-            <div className="h-3 w-[260px] animate-pulse rounded-md bg-[#E4E4E4]" />
-            <div className="h-3 w-[120px] animate-pulse rounded-md bg-[#E4E4E4]" />
+        {showSkeleton ? (
+          <div className="flex flex-col gap-4">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <div
+                key={index}
+                className="flex h-[70px] w-[1030px] items-center justify-between"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="h-[60px] w-[90px] animate-pulse rounded-xl bg-[#E4E4E4]" />
+
+                  <div className="flex flex-col gap-3">
+                    <div className="h-4 w-[190px] animate-pulse rounded-md bg-[#E4E4E4]" />
+                    <div className="h-3 w-[260px] animate-pulse rounded-md bg-[#E4E4E4]" />
+                    <div className="h-3 w-[120px] animate-pulse rounded-md bg-[#E4E4E4]" />
+                  </div>
+                </div>
+
+                <div className="h-10 w-10 animate-pulse rounded-xl bg-[#E4E4E4]" />
+              </div>
+            ))}
           </div>
-        </div>
-
-        <div className="h-10 w-10 animate-pulse rounded-xl bg-[#E4E4E4]" />
-      </div>
-    ))}
-  </div>
-) : response.length === 0 ? (
+        ) : response.length === 0 ? (
           <div className="flex flex-col justify-center items-center gap-15 relative top-20">
-            <p className="text-[32px] font-bold text-text-form ">
-              شما دوره ای ندارید
+            <p className="text-[32px] font-bold text-text-form">
+              {t("content.userCourses.empty")}
             </p>
+
             <Button
               onClick={() => navigate("/courses")}
               className={
-                "text-[20px] text-white bg-primary-default rounded-full  "
+                "text-[20px] text-white bg-primary-default rounded-full"
               }
             >
-              <p>مشاهده لیست دوره ها</p>
+              <p>{t("content.userCourses.viewCourses")}</p>
             </Button>
           </div>
         ) : (
           <div className="relative">
             {response.map((value) => {
               return (
-                <div className="w-[1030px]  justify-between items-center  flex h-[70px]  ">
+                <div className="w-[1030px] justify-between items-center flex h-[70px]">
                   <PanelCard
                     title={value.title}
                     miniDescribe={value.miniDescribe}
                     teacherName={value.teacherName}
-                    text={"مشاهده"}
+                    text={t("content.userCourses.view")}
                     imgUrl={value.imgUrl}
                   />
+
                   <div>
                     <svg
                       width="40"
@@ -95,9 +105,10 @@ const showSkeleton = isLoading;
                 </div>
               );
             })}
+
             <div
               dir="ltr"
-              className="max-w-80.5 flex  justify-between items-center h-12 bg-header-background  drop-shadow-4xl absolute top-129  rounded-2xl right-110  "
+              className="max-w-80.5 flex justify-between items-center h-12 bg-header-background drop-shadow-4xl absolute top-129 rounded-2xl right-110"
             >
               <div>
                 <svg
@@ -113,9 +124,11 @@ const showSkeleton = isLoading;
                   />
                 </svg>
               </div>
-              <div className="border mx-5 rounded-lg text-white text-center leading-12 text-[16px] font-bold w-11 h-12 bg-primary-default ">
+
+              <div className="border mx-5 rounded-lg text-white text-center leading-12 text-[16px] font-bold w-11 h-12 bg-primary-default">
                 1
               </div>
+
               <div>
                 <svg
                   width="24"

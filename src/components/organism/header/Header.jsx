@@ -1,13 +1,22 @@
+
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
 import Button from "../../atom/button/Button.jsx";
 import useProfile from "../../../core/hooks/useProfile";
 
 const Header = () => {
+  const { t, i18n } = useTranslation("header");
+
+  const direction = i18n.language === "fa" ? "rtl" : "ltr";
+
   const { data: profileData } = useProfile();
   const location = useLocation();
 
-  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    !!localStorage.getItem("token"),
+  );
 
   useEffect(() => {
     const handleAuthChange = () => {
@@ -38,11 +47,11 @@ const Header = () => {
   });
 
   const navItems = [
-    { label: "خانه", to: "/" },
-    { label: "دوره‌ها", to: "/courses" },
-    { label: "اساتید", to: "/teacherslist" },
-    { label: "اخبار و مقالات", to: "/newsList" },
-    { label: "ارتباط با ما", to: "/contractus" },
+    { key: "home", to: "/" },
+    { key: "courses", to: "/courses" },
+    { key: "teachers", to: "/teacherslist" },
+    { key: "news", to: "/newsList" },
+    { key: "contact", to: "/contractus" },
   ];
 
   const activeItem = navItems.findIndex((item) => {
@@ -70,7 +79,6 @@ const Header = () => {
     );
   });
 
-
   const updateIndicator = (index) => {
     const active = itemRefs.current[index];
     const nav = navRef.current;
@@ -86,7 +94,6 @@ const Header = () => {
       });
     }
   };
-
 
   useEffect(() => {
     if (activeItem === -1) {
@@ -120,7 +127,7 @@ const Header = () => {
       observer.disconnect();
       window.removeEventListener("resize", handleResize);
     };
-  }, [activeItem, location.pathname]);
+  }, [activeItem, location.pathname, direction]);
 
   const toggleTheme = () => {
     const root = document.documentElement;
@@ -154,29 +161,55 @@ const Header = () => {
     });
   };
 
+  const mobileNavItems = [
+    {
+      key: "home",
+      to: "/",
+    },
+    {
+      key: "courses",
+      to: "/courses",
+    },
+    {
+      key: "teachers",
+      to: "/teacherslist",
+    },
+    {
+      key: "news",
+      to: "/newsList",
+    },
+    {
+      key: "contact",
+      to: "/contractus",
+    },
+  ];
+
   return (
-    <div className="@container relative px-[3vw] pt-[2vw]">
+    <div
+      dir={direction}
+      className="@container relative px-[3vw] pt-[2vw]"
+    >
       <header
-        dir="rtl"
+        dir={direction}
         style={{ backgroundColor: "var(--header-background)" }}
-        className="z-50 flex h-[80px]   min-[1800px]:h-[120px] w-auto justify-between rounded-2xl shadow-card sm:px-4 lg:px-8"
+        className="z-50 flex h-[80px] min-[1800px]:h-[120px] w-auto justify-between rounded-2xl shadow-card sm:px-4 lg:px-8"
       >
         <div className="mx-auto flex w-full items-center justify-between">
           <img
             src="/headerLogo.png"
-            alt="لوگو"
-            className="m-1 hidden h-[40px] w-[200px] min-[1800px]:w-[300px] min-[1800px]:h-[60px]  sm:block"
+            alt={t("logoAlt")}
+            className="m-1 hidden h-[40px] w-[200px] min-[1800px]:w-[300px] min-[1800px]:h-[60px] sm:block"
           />
 
           <img
             src="/Logo.png"
-            alt="لوگوی موبایل"
+            alt={t("mobileLogoAlt")}
             className="m-5 block h-[40px] w-[42px] sm:hidden"
           />
 
           <nav
             ref={navRef}
-            dir="rtl"
+            dir={direction}
             onMouseLeave={() => {
               if (activeItem !== -1) {
                 updateIndicator(activeItem);
@@ -191,14 +224,14 @@ const Header = () => {
           >
             {navItems.map((item, index) => (
               <Link
-                key={item.label}
+                key={item.key}
                 ref={(el) => (itemRefs.current[index] = el)}
                 to={item.to}
                 onMouseEnter={() => updateIndicator(index)}
                 onFocus={() => updateIndicator(index)}
                 className="relative whitespace-nowrap py-2 text-[14px] min-[1800px]:text-[20px] font-bold leading-normal text-header-text"
               >
-                {item.label}
+                {t(`nav.${item.key}`)}
               </Link>
             ))}
 
@@ -217,19 +250,21 @@ const Header = () => {
               ref={themeButtonRef}
               type="button"
               onClick={toggleTheme}
-              aria-label={isDark ? "فعال کردن تم روشن" : "فعال کردن تم تاریک"}
-              className="hidden h-8 w-8 min-[1800px]:w-12 min-[1800px]:h-12  items-center justify-center rounded-full transition-colors hover:opacity-70 @[900px]:flex"
+              aria-label={
+                isDark ? t("enableLightTheme") : t("enableDarkTheme")
+              }
+              className="hidden h-8 w-8 min-[1800px]:w-12 min-[1800px]:h-12 items-center justify-center rounded-full transition-colors hover:opacity-70 @[900px]:flex"
             >
               {isDark ? (
                 <img
                   src="/dark-icon.svg"
-                  alt="تغییر تم"
+                  alt={t("changeTheme")}
                   className="h-full w-full"
                 />
               ) : (
                 <img
                   src="/light-icon.svg"
-                  alt="تغییر تم"
+                  alt={t("changeTheme")}
                   className="h-full w-full"
                 />
               )}
@@ -239,8 +274,8 @@ const Header = () => {
               <div className="flex items-center gap-3">
                 <button
                   type="button"
-                  aria-label="اعلانات"
-                  className="flex h-8 w-8  min-[1800px]:w-12 min-[1800px]:h-12 items-center justify-center rounded-full transition-colors hover:opacity-70"
+                  aria-label={t("notifications")}
+                  className="flex h-8 w-8 min-[1800px]:w-12 min-[1800px]:h-12 items-center justify-center rounded-full transition-colors hover:opacity-70"
                 >
                   {isDark ? (
                     <img
@@ -263,8 +298,8 @@ const Header = () => {
                       profileData?.currentPictureAddress ||
                       "/images/Profile(1).png"
                     }
-                    alt="پروفایل کاربر"
-                    className="h-12 w-12  min-[1800px]:w-16 min-[1800px]:h-16 rounded-full object-cover max-[800px]:h-9 max-[800px]:w-9"
+                    alt={t("userProfile")}
+                    className="h-12 w-12 min-[1800px]:w-16 min-[1800px]:h-16 rounded-full object-cover max-[800px]:h-9 max-[800px]:w-9"
                   />
                 </Link>
               </div>
@@ -274,7 +309,7 @@ const Header = () => {
                   theme="light_default_primary"
                   className="whitespace-nowrap rounded-2xl px-5 py-3 text-sm font-bold hover:bg-primary-hover"
                 >
-                  ورود یا ثبت‌ نام
+                  {t("login")}
                 </Button>
               </Link>
             )}
@@ -282,7 +317,7 @@ const Header = () => {
             <button
               onClick={() => setIsMenuOpen((prev) => !prev)}
               type="button"
-              aria-label="منو"
+              aria-label={t("menu")}
               className="flex h-8 w-8 shrink-0 items-center justify-center @[900px]:hidden"
             >
               <img
@@ -303,6 +338,7 @@ const Header = () => {
       )}
 
       <div
+        dir={direction}
         onTouchStart={(e) => {
           window.touchStartY = e.touches[0].clientY;
         }}
@@ -323,37 +359,22 @@ const Header = () => {
           <div className="h-[6px] w-[50px] rounded-[50px] bg-rectangle-border" />
         </div>
 
-        {[
-          { title: "خانه", description: "صفحه اصلی", to: "/" },
-          { title: "دوره‌ها", description: "دوره‌های ما", to: "/courses" },
-          {
-            title: "اساتید",
-            description: "اساتید برتر ما",
-            to: "/teacherslist",
-          },
-          {
-            title: "اخبار و مقالات",
-            description: "اخبار و مقالات",
-            to: "/newsList",
-          },
-          {
-            title: "ارتباط با ما",
-            description: "با ما در ارتباط باشید",
-            to: "/contractus",
-          },
-        ].map((item) => (
+        {mobileNavItems.map((item) => (
           <Link
-            key={item.title}
+            key={item.key}
             onClick={() => setIsMenuOpen(false)}
             to={item.to}
           >
-            <div className="flex items-center justify-between" dir="rtl">
+            <div
+              className="flex items-center justify-between"
+              dir={direction}
+            >
               <div className="text-[20px] font-normal text-header-menu-text">
-                {item.title}
+                {t(`mobileNav.${item.key}.title`)}
               </div>
 
               <div className="text-[16px] font-normal text-header-menu-text-secondary">
-                {item.description}
+                {t(`mobileNav.${item.key}.description`)}
               </div>
             </div>
           </Link>
@@ -364,7 +385,7 @@ const Header = () => {
         <div className="flex items-center justify-center gap-3">
           <img
             src="/headerLogo.png"
-            alt="لوگو"
+            alt={t("logoAlt")}
             className="h-[40px] w-[198px]"
           />
         </div>

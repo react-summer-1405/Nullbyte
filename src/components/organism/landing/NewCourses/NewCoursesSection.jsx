@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import useCourses from "../../../../core/hooks/useCourses";
 import ItemCardSkeleton from "../../../molecule/courseCards/ItemCardSkeleton";
@@ -17,28 +18,28 @@ import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 export default function NewCoursesSection() {
+  const { t } = useTranslation("newCoursesSection");
+
   const { data, isPending, isError } = useCourses();
-
-  const courses = data?.courseFilterDtos ?? [];
-
 
   const [sliderKey, setSliderKey] = useState(0);
 
+  const courses = data?.courseFilterDtos ?? [];
 
   useEffect(() => {
-    const handleLanguageChange = () => {
+    const refreshSlider = () => {
       setSliderKey((prev) => prev + 1);
     };
 
     window.addEventListener(
-      "gtranslate-language-changed",
-      handleLanguageChange
+      "refresh-courses-slider",
+      refreshSlider
     );
 
     return () => {
       window.removeEventListener(
-        "gtranslate-language-changed",
-        handleLanguageChange
+        "refresh-courses-slider",
+        refreshSlider
       );
     };
   }, []);
@@ -48,18 +49,17 @@ export default function NewCoursesSection() {
       <div className="flex w-full flex-col items-center gap-4">
         <div className="h-[103px] w-full max-w-141">
           <SectionHeader
-            title="جدیدترین دوره های آنلاین"
-            description="محبوب ترین دوره های آموزشی نویسندگان متخصص ما را بررسی کنید."
+            title={t("title")}
+            description={t("description")}
           />
         </div>
-
 
         <div className="block h-auto w-full max-w-271.5 max-[600px]:hidden">
           {isPending || isError ? (
             <SliderCardSkeleton />
           ) : (
             <Swiper
-              key={`${courses.length}-${sliderKey}`}
+              key={sliderKey}
               modules={[Autoplay, Pagination]}
               slidesPerView={1}
               spaceBetween={20}
@@ -100,7 +100,6 @@ export default function NewCoursesSection() {
             </Swiper>
           )}
         </div>
-
 
         <div className="mt-12 p-5 hidden w-[95%] grid-cols-1 justify-items-center gap-8 gap-y-14 max-[600px]:grid lg:grid-cols-3 sm:grid-cols-1">
           {isPending || isError

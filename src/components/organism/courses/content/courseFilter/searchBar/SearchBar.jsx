@@ -1,15 +1,19 @@
+
 import { Form, Formik } from "formik";
 import InputAtom from "../../../../../atom/codeInput/InputAtom";
+import { useTranslation } from "react-i18next";
 
 const SearchBar = ({ setText, text }) => {
+  const { t } = useTranslation("courseFilters");
+
   return (
     <div className=" ">
       <Formik>
         <Form>
           <InputAtom
-            placeholder={text}
+            placeholder={t("searchPlaceholder")}
             className={
-              "w-74 rounded-xl h-10 outline-none placeholder-form-text-timer "
+              "w-74 px-2 rounded-xl h-10 outline-none placeholder-form-text-timer "
             }
             onChange={(text) => {
               setText(text.target.value);

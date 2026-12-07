@@ -1,3 +1,4 @@
+
 import { Form, Formik, ErrorMessage } from "formik";
 import InputAtom from "../../../../atom/codeInput/InputAtom";
 import * as Yup from "yup";
@@ -7,14 +8,27 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { twoStepVerify } from "../../../../../core/service/Post";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
+
 const TwoStepVertification = () => {
+  const { t, i18n } = useTranslation("panelContent");
+  const direction = i18n.dir(i18n.language);
+
   const [twoStepAuth, settwoStepAuth] = useState(false);
+
   const validation = Yup.object({
-    recoveryEmail: Yup.string().email().required("بخش مورد نظر را تکمیل کنید"),
-    telegramUsername: Yup.string().required("بخش مورد نظر را تکمیل کنید"),
+    recoveryEmail: Yup.string()
+      .email(t("content.twoStepVerification.validation.email"))
+      .required(t("content.twoStepVerification.validation.required")),
+    telegramUsername: Yup.string().required(
+      t("content.twoStepVerification.validation.required")
+    ),
   });
 
-  const { mutate, isPending } = useMutation({ mutationFn: twoStepVerify });
+  const { mutate, isPending } = useMutation({
+    mutationFn: twoStepVerify,
+  });
+
   const handleDataSubmit = (values) => {
     mutate(
       { ...values, twoStepAuth },
@@ -28,14 +42,16 @@ const TwoStepVertification = () => {
         },
         onError: (error) => {
           toast.error(
-            error?.response?.data?.message || "خطایی رخ داده دوباره تلاش کنید",
+            error?.response?.data?.message ||
+              t("content.twoStepVerification.error")
           );
         },
-      },
+      }
     );
   };
+
   return (
-    <div>
+    <div dir={direction}>
       <Formik
         validationSchema={validation}
         initialValues={{ recoveryEmail: "", telegramUsername: "" }}
@@ -44,37 +60,42 @@ const TwoStepVertification = () => {
         }}
       >
         <Form>
-          <div className="flex flex-col  p-4  max-[700px]:p-2 gap-5 justify-center items-start mb-10">
-            <div className="flex max-[700px]:flex-col   gap-15">
-              <div className="w-110 max-[700px]:w-90 flex flex-col gap-3  ">
-                <label className="text-text-form  text-[16px] ">
-                  ایمیل جایگزین
+          <div className="flex flex-col p-4 max-[700px]:p-2 gap-5 justify-center items-start mb-10">
+            <div className="flex max-[700px]:flex-col gap-15">
+              <div className="w-110 max-[700px]:w-90 flex flex-col gap-3">
+                <label className="text-text-form text-[16px]">
+                  {t("content.twoStepVerification.recoveryEmail")}
                 </label>
+
                 <InputAtom
                   name={"recoveryEmail"}
-                  placeholder={"ایمیل جایگزین را وارد کتید"}
+                  placeholder={t("content.twoStepVerification.recoveryEmailPlaceholder")}
                   className={
-                    " outline-none rounded-xl text-text-form p-3 placeholder:text-text-caption h-12"
+                    "outline-none rounded-xl text-text-form p-3 placeholder:text-text-caption h-12"
                   }
-                ></InputAtom>
+                />
+
                 <ErrorMessage
                   component={"div"}
                   className="text-danger-neutral p-1"
                   name="recoveryEmail"
                 />
               </div>
+
               <div>
-                <div className="w-110 max-[700px]:w-90 flex flex-col gap-3  ">
-                  <label className="text-text-form  text-[16px] ">
-                    نام کاربری تلگرام
+                <div className="w-110 max-[700px]:w-90 flex flex-col gap-3">
+                  <label className="text-text-form text-[16px]">
+                    {t("content.twoStepVerification.telegramUsername")}
                   </label>
+
                   <InputAtom
                     name={"telegramUsername"}
-                    placeholder={"نام کاربری تلگرام را وارد کنید"}
+                    placeholder={t("content.twoStepVerification.telegramPlaceholder")}
                     className={
-                      " outline-none rounded-xl text-text-form p-3 placeholder:text-text-caption h-12"
+                      "outline-none rounded-xl text-text-form p-3 placeholder:text-text-caption h-12"
                     }
-                  ></InputAtom>
+                  />
+
                   <ErrorMessage
                     component={"div"}
                     className="text-danger-neutral p-1"
@@ -83,21 +104,23 @@ const TwoStepVertification = () => {
                 </div>
               </div>
             </div>
+
             <CheckBox
               setrememberMe={settwoStepAuth}
               rememberMe={twoStepAuth}
-              className={"text-text-form relative p-0 "}
-              text={"مایل به ورود دو مرحله ای هستم"}
+              className={"text-text-form relative p-0"}
+              text={t("content.twoStepVerification.enable")}
             />
+
             <Button
               theme={"light_default_primary"}
               type={"submit"}
               disabled={isPending}
               className={
-                "bg-primary-default w-50   disabled:cursor-not-allowed  text-white rounded-2xl"
+                "bg-primary-default w-50 disabled:cursor-not-allowed text-white rounded-2xl"
               }
             >
-              ذخیره تغییرات امنیتی
+              {t("content.twoStepVerification.submit")}
             </Button>
           </div>
         </Form>

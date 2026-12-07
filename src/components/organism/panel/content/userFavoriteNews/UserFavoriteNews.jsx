@@ -7,10 +7,14 @@ import { useUserFavoriteNews } from "../../../courses/content/hooks/Usecourses";
 import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteNewsFavorite } from "../../../../../core/service/Post";
+import { useTranslation } from "react-i18next";
 
 const UserFavoriteNews = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+
+  const { t, i18n } = useTranslation("panelContent");
+  const direction = i18n.dir(i18n.language);
 
   const [message, setMessage] = useState("");
 
@@ -37,7 +41,7 @@ const UserFavoriteNews = () => {
         queryKey: ["favoriteNews"],
       });
 
-      setMessage("✅ مقاله با موفقیت از فیوریت حذف شد.");
+      setMessage(t("content.favoriteNews.success"));
     },
 
     onError: (error) => {
@@ -47,14 +51,14 @@ const UserFavoriteNews = () => {
         data: error.response?.data,
       });
 
-      setMessage("حذف مقاله از فیوریت با خطا مواجه شد. ❌");
+      setMessage(t("content.favoriteNews.error"));
     },
   });
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6" dir={direction}>
       <h1 className="font-bold text-[32px] max-[600px]:text-[25px] text-text-form my-5">
-        علاقه مندی مقالات
+        {t("content.favoriteNews.title")}
       </h1>
 
       <div className="w-full h-auto flex flex-col gap-10 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-2">
@@ -87,14 +91,14 @@ const UserFavoriteNews = () => {
           ) : response.length === 0 ? (
             <div className="flex flex-col justify-center items-center gap-15 relative top-20">
               <p className="text-[32px] font-bold text-text-form">
-                مقاله ای یافت نشد
+                {t("content.favoriteNews.empty")}
               </p>
 
               <Button
                 onClick={() => navigate("/news")}
                 className="text-[20px] text-white bg-primary-default rounded-full"
               >
-                <p>مشاهده لیست مقالات</p>
+                <p>{t("content.favoriteNews.viewNews")}</p>
               </Button>
             </div>
           ) : (
@@ -157,7 +161,7 @@ const UserFavoriteNews = () => {
                             return;
                           }
 
-                          setMessage("در حال ارسال ...");
+                          setMessage(t("content.favoriteNews.loading"));
 
                           deleteFavoriteMutation.mutate(value.id);
                         }}

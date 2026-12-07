@@ -1,3 +1,6 @@
+
+import { useTranslation } from "react-i18next";
+
 const Range = ({
   minPercent,
   maxPercent,
@@ -9,6 +12,8 @@ const Range = ({
   handleMin,
   handleMax,
 }) => {
+  const { t } = useTranslation("courseFilters");
+
   return (
     <div>
       <div className="relative   w-72 mt-6 h-2 ">
@@ -44,8 +49,12 @@ const Range = ({
       </div>
 
       <div className="mt-4 flex text-range-thumb justify-between px-4 text-sm">
-        <p>از {minPrice} تومان</p>
-        <p>تا {maxPrice} تومان</p>
+        <p>
+          {t("price.from")} {minPrice} {t("price.currency")}
+        </p>
+        <p>
+          {t("price.to")} {maxPrice} {t("price.currency")}
+        </p>
       </div>
     </div>
   );
