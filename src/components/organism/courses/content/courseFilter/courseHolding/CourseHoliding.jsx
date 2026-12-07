@@ -1,3 +1,4 @@
+
 import FilterHeader from "../../../../../molecule/filterHeaderSection/FilterHeader";
 import { useState } from "react";
 import { useCourseType } from "../../hooks/Usecourses";
@@ -5,8 +6,11 @@ import CheckBox from "../../../../../atom/codeInput/CheckBox";
 import { useDispatch } from "react-redux";
 import { setRowsOfPage } from "../../../../../store/courses/CoursesStateManagment";
 import SearchBar from "../searchBar/SearchBar";
+import { useTranslation } from "react-i18next";
 
 const CourseHoliding = () => {
+  const { t } = useTranslation("courseFilters");
+
   const [open, setopen] = useState(true);
   const [filter, setfilter] = useState([]);
 
@@ -42,8 +46,8 @@ const CourseHoliding = () => {
           setopen((prev) => !prev);
         }}
       >
-        <FilterHeader open={open} text={"نحوه برگزاری"} />
-        <SearchBar text={"جستجو نحوه برگزاری"} />
+        <FilterHeader open={open} text={t("courseHolding.title")} />
+        <SearchBar text={t("courseHolding.searchPlaceholder")} />
       </div>
 
       <div>

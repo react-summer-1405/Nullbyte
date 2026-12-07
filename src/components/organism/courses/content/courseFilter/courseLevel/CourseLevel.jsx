@@ -1,3 +1,4 @@
+
 import { useDispatch } from "react-redux";
 import CheckBox from "../../../../../atom/codeInput/CheckBox";
 import FilterHeader from "../../../../../molecule/filterHeaderSection/FilterHeader";
@@ -8,8 +9,15 @@ import Button from "../../../../../atom/button/Button";
 import { Form, Formik } from "formik";
 import InputAtom from "../../../../../atom/codeInput/InputAtom";
 import SearchBar from "../searchBar/SearchBar";
-
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 const CourseLevel = () => {
+
+  const { t } = useTranslation("courseFilters");
+  
+console.log("Language:", i18n.language);
+console.log("Course level:", t("courseLevel.title"));
+
   const [open, setopen] = useState(true);
   const { data, isLoading, isFetching } = useCourseLevel();
   const [checkedLevel, setcheckedLevel] = useState([]);
@@ -37,7 +45,7 @@ const CourseLevel = () => {
 
   return (
     <div
-      className={`w-74 ${open ? "max-h-0" : "max-h-10"} ${
+      className={`w-74  ${open ? "max-h-0" : "max-h-10"} ${
         open2 ? "max-h-300 scrollbar-none" : ""
       } scrollbar-none duration-500 overflow-y-hidden cursor-pointer border-b border-[#CCCCCC]`}
     >
@@ -54,8 +62,8 @@ const CourseLevel = () => {
           }
         }}
       >
-        <FilterHeader open={open} text={"سطح دوره"} />
-        <SearchBar text={"جستجو سطح دوره"} />
+        <FilterHeader open={open} text={t("courseLevel.title")} />
+        <SearchBar text={t("courseLevel.searchPlaceholder")} />
       </div>
 
       <div className={`${open2 ? "max-h-400" : ""} max-h-35 overflow-hidden`}>
@@ -91,7 +99,9 @@ const CourseLevel = () => {
         className={"cursor-pointer"}
       >
         <p className="text-primary-default">
-          {open2 ? "نمایش کمتر" : "نمایش بیشتر"}
+          {open2
+            ? t("courseLevel.showLess")
+            : t("courseLevel.showMore")}
         </p>
       </Button>
     </div>

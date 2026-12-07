@@ -1,10 +1,15 @@
+
 import { Form, Formik } from "formik";
 import InputAtom from "../../../../../atom/codeInput/InputAtom";
 import FilterHeader from "../../../../../molecule/filterHeaderSection/FilterHeader";
 import CheckBox from "../../../../../atom/codeInput/CheckBox";
 import { useState } from "react";
 import { useTeachers } from "../../hooks/Usecourses";
+import { useTranslation } from "react-i18next";
+
 const TeachersFilter = () => {
+  const { t } = useTranslation("courseFilters");
+
   const [open, setopen] = useState(true);
   const [text, settext] = useState("");
   const { data } = useTeachers();
@@ -13,22 +18,24 @@ const TeachersFilter = () => {
   const handleSearch = (value) => {
     settext(value.target.value);
   };
+
   const filterTeacher = teachers.filter((teacher) =>
     (teacher.fullName ?? "").includes(text),
   );
+
   return (
     <div
       className={`w-full ${open ? "max-h-35 overflow-y-auto" : ""} scrollbar-none duration-500 max-h-10 overflow-hidden cursor-pointer  border-b border-[#CCCCCC] pb-4`}
     >
       <div onClick={() => setopen((prev) => !prev)}>
-        <FilterHeader open={open} text={"اساتید"} />
+        <FilterHeader open={open} text={t("teachers.title")} />
       </div>
       <div className="my-1">
         <Formik>
           <Form>
             <InputAtom
               onChange={handleSearch}
-              placeholder={"جستجو استاد"}
+              placeholder={t("teachers.searchPlaceholder")}
               className={
                 "w-73 h-10 outline-none rounded-xl placeholder-form-text-timer"
               }

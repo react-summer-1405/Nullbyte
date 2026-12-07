@@ -1,9 +1,14 @@
+
 import { useState } from "react";
 import Button from "../../../../../../atom/button/Button";
 import { useDispatch } from "react-redux";
 import { setRowsOfPage } from "../../../../../../store/courses/CoursesStateManagment";
 import SortingHeader from "../../../../../../molecule/sorting header/SortingHeader";
+import { useTranslation } from "react-i18next";
+
 const Trend = () => {
+  const { t } = useTranslation("trend");
+
   const [sortBy, setSortBy] = useState("popular");
 
   const dispatch = useDispatch();
@@ -102,8 +107,8 @@ const Trend = () => {
       <SortingHeader
         onSortChange={setSortBy}
         sortBy={sortBy}
-        label1={"ارزان ترین"}
-        label2={"گران ترین"}
+        label1={t("cheapest")}
+        label2={t("mostExpensive")}
       />
     </div>
   );

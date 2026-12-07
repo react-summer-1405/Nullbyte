@@ -1,5 +1,8 @@
+
 import { useState } from "react";
 import { useQueries } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+
 import { getNewsComments } from "../../../../core/service/Get";
 import Button from "../../../atom/button/Button";
 
@@ -23,6 +26,8 @@ const selectedComments = [
 ];
 
 function CommentsSection() {
+  const { t } = useTranslation("commentsSection");
+
   const [activeIndex, setActiveIndex] = useState(0);
 
   const commentsQueries = useQueries({
@@ -63,26 +68,25 @@ function CommentsSection() {
   return (
     <section className="my-16 block w-full overflow-hidden bg-landing-comment-background py-10 text-[#292929] max-[450px]:hidden">
       <div className="flex min-h-[400px] w-full flex-col items-center justify-center gap-10 lg:flex-row lg:gap-0">
-        <div className="flex w-full flex-col justify-start gap-[25px] px-6 sm:w-[300px] sm:px-0 mx-10 ">
+        <div className="flex w-full flex-col justify-start gap-[25px] px-6 sm:w-[300px] sm:px-0 mx-10">
           <div className="h-[60px] w-full">
             <Button
               theme="light_default_link"
               className="!m-0 text-[16px] font-bold"
             >
-              نظرات دانشجویان
+              {t("label")}
             </Button>
           </div>
 
           <div className="w-full">
             <h2 className="text-[22px] font-bold text-text-h1">
-             تجربه دانشجویان از اخبار و مطالب
-
+              {t("title")}
             </h2>
           </div>
 
           <div className="w-full">
             <p className="text-[11px] font-bold text-form-text-caption">
-              لنظرات کاربران درباره مطالب منتشرشده در سایت
+              {t("description")}
             </p>
           </div>
 
@@ -90,7 +94,6 @@ function CommentsSection() {
             <p className="text-[22px] font-bold text-text-h1">4.8</p>
 
             <div>
-
               <div
                 dir="ltr"
                 className="mb-[15px] flex items-center -space-x-4"
@@ -99,7 +102,7 @@ function CommentsSection() {
                   <img
                     key={item}
                     src="/profile.jpg"
-                    alt="دانشجو"
+                    alt={t("student")}
                     className="h-[40px] w-[40px] rounded-full border-2 border-white object-cover"
                   />
                 ))}
@@ -108,9 +111,10 @@ function CommentsSection() {
                   +15
                 </div>
               </div>
-              </div>
-</div>
-</div>
+            </div>
+          </div>
+        </div>
+
         <div className="relative h-[400px] w-full overflow-hidden sm:max-w-[700px]">
           <div
             dir="ltr"
@@ -151,17 +155,17 @@ function CommentsSection() {
                 <div className="flex items-center justify-start gap-[10px]">
                   <img
                     src={comment.pictureAddress || "/profile.jpg"}
-                    alt={comment.author || "کاربر"}
+                    alt={comment.author || t("user")}
                     className="h-[50px] w-[50px] rounded-full object-cover"
                   />
 
                   <div className="flex h-[40px] flex-col justify-between">
                     <p className="text-[12px] font-bold text-text-h1">
-                      {comment.author || "کاربر"}
+                      {comment.author || t("user")}
                     </p>
 
                     <p className="text-[12px] font-bold text-form-text-caption">
-                      نظر ثبت‌ شده
+                      {t("submittedComment")}
                     </p>
                   </div>
                 </div>

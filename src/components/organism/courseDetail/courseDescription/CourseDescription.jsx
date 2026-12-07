@@ -1,13 +1,16 @@
+
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Button from "../../../atom/button/Button";
 import useCourseDetails from "../../../../core/hooks/useCourseDetail/useCourseDetails";
 
 export default function CourseDescription() {
+  const { t } = useTranslation("courseDetails");
   const { courseId } = useParams();
 
   const { data, isLoading, isError } = useCourseDetails(courseId);
-  const showSkeleton = isLoading ;
+  const showSkeleton = isLoading;
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [showButton, setShowButton] = useState(false);
@@ -70,7 +73,7 @@ export default function CourseDescription() {
           <span className="mr-10 h-8 w-36 rounded-lg bg-[#E4E4E4] animate-pulse" />
         ) : (
           <p className="mr-10 min-[640px]:text-[24px] min-[1024px]:text-[32px] font-bold text-text">
-            توضیحات
+            {t("courseDescription.title")}
           </p>
         )}
 
@@ -136,7 +139,7 @@ export default function CourseDescription() {
                   })
                 ) : (
                   <p className="text-[21px] font-normal leading-9 text-form-text-caption">
-                    توضیحاتی برای این دوره ثبت نشده است.
+                    {t("courseDescription.noDescription")}
                   </p>
                 )}
               </div>
@@ -167,7 +170,9 @@ export default function CourseDescription() {
                   theme="light_default_bordered"
                   className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center !mx-0 mt-16 rounded-4xl border-[1.5px] text-base font-semibold max-[500px]:text-[11px] lg:mt-10"
                 >
-                  {isExpanded ? "نمایش کمتر" : "نمایش بیشتر"}
+                  {isExpanded
+                    ? t("courseDescription.showLess")
+                    : t("courseDescription.showMore")}
 
                   <img
                     src="/CourseDetail/left-icon.png"

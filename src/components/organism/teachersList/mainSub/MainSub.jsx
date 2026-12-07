@@ -1,13 +1,17 @@
+
+import { useTranslation } from "react-i18next";
 import HeroTeacher from "../../../../../public/images/teacher hero.png";
 
 const MainSub = () => {
+  const { t } = useTranslation("teachersMainSub");
+
   return (
     <div className="flex flex-row-reverse max-sm:flex-col max-sm:gap-8 gap-5 justify-center items-center">
       <div className="relative">
         <img
           className="max-sm:w-87 max-sm:h-75"
           src={HeroTeacher}
-          alt="مدرسان ما"
+          alt={t("imageAlt")}
         />
       </div>
 
@@ -15,7 +19,7 @@ const MainSub = () => {
         <div>
           <div className="relative">
             <p className="text-[32px] max-sm:text-[24px] font-bold text-text-form">
-              مدرسان و رهبران ما
+              {t("title")}
             </p>
           </div>
 
@@ -40,9 +44,7 @@ const MainSub = () => {
 
         <div className="relative">
           <p className="max-sm:w-[288px] max-sm:h-36 text-[16px] text-text-neutral w-141 h-24 dark:text-white">
-            کلاس های مسترلایف توسط رهبران صنعت آموزش داده می شود که هیجان زده
-            هستند ابزارها، تکنیک ها و سفرهای حرفه ای خود را با شما به اشتراک
-            بگذارند.
+            {t("description")}
           </p>
         </div>
       </div>

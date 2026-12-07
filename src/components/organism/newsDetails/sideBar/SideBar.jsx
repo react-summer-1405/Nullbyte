@@ -1,4 +1,6 @@
+
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import StarRating from "../../../organism/newsDetails/sideBar/StarRating";
 import useNewsDetails from "../../../../core/hooks/useNewsDetail/useNewsDetails";
 import Button from "../../../atom/button/Button";
@@ -8,6 +10,8 @@ import Rating from "@mui/material/Rating";
 import toast from "react-hot-toast";
 
 export default function SideBar({ newsId }) {
+  const { t } = useTranslation("newsDetails");
+
   const [selectedRating, setSelectedRating] = useState(0);
   const [hasRated, setHasRated] = useState(false);
 
@@ -24,7 +28,7 @@ export default function SideBar({ newsId }) {
     setHasRated(Boolean(news?.currentUserSetRate));
   }, [news?.currentUserRateNumber, news?.currentUserSetRate]);
 
-  const showSkeleton = isLoading ;
+  const showSkeleton = isLoading;
 
   const {
     mutate: submitRating,
@@ -33,7 +37,7 @@ export default function SideBar({ newsId }) {
     mutationFn: () => setNewsRating(newsId, selectedRating),
 
     onSuccess: () => {
-      toast.success("امتیاز شما با موفقیت ثبت شد.");
+      toast.success(t("sideBar.ratingSuccess"));
       setHasRated(true);
     },
 
@@ -41,23 +45,23 @@ export default function SideBar({ newsId }) {
       const message = error?.response?.data?.message;
 
       if (message === "نظر شما قبلا ثبت شده است") {
-        toast.error("شما قبلاً برای این خبر امتیاز ثبت کرده‌اید.");
+        toast.error(t("sideBar.alreadyRated"));
         setHasRated(true);
         return;
       }
 
-      toast.error(message || "ثبت امتیاز با خطا مواجه شد.");
+      toast.error(message || t("sideBar.ratingError"));
     },
   });
 
   const handleSubmitRating = () => {
     if (selectedRating === 0) {
-      toast.error("لطفاً ابتدا امتیاز خود را انتخاب کنید.");
+      toast.error(t("sideBar.selectRating"));
       return;
     }
 
     if (hasRated || news?.currentUserSetRate) {
-      toast.error("شما قبلاً برای این خبر امتیاز ثبت کرده‌اید.");
+      toast.error(t("sideBar.alreadyRated"));
       return;
     }
 
@@ -67,12 +71,12 @@ export default function SideBar({ newsId }) {
   if (!showSkeleton && (isError || !news)) return null;
 
   const info = [
-    ["بازدید", news?.currentView ?? 0, "view"],
+    ["views", news?.currentView ?? 0, "view"],
     [
-      "تاریخ انتشار",
+      "publishDate",
       news?.insertDate
         ? new Date(news.insertDate).toLocaleDateString("fa-IR")
-        : "مشخص نشده",
+        : t("sideBar.notSpecified"),
       "date",
     ],
   ];
@@ -98,13 +102,13 @@ export default function SideBar({ newsId }) {
             <div className="flex items-center gap-2">
               <img
                 src={`/NewsDetail/sidebar-${icon}.png`}
-                alt={title}
+                alt={t(`sideBar.${title}`)}
                 className="h-[30px] w-[30px] dark:hidden"
               />
 
               <img
                 src={`/NewsDetail/sidebar-${icon}-dark.png`}
-                alt={title}
+                alt={t(`sideBar.${title}`)}
                 className="hidden h-[30px] w-[30px] dark:block"
               />
 
@@ -112,7 +116,7 @@ export default function SideBar({ newsId }) {
                 <span className="h-4 w-20 rounded-md bg-[#E4E4E4] animate-pulse" />
               ) : (
                 <p className="text-[14px] min-[2200px]:text-[20px] font-bold text-form-text-caption">
-                  {title}
+                  {t(`sideBar.${title}`)}
                 </p>
               )}
             </div>
@@ -134,7 +138,7 @@ export default function SideBar({ newsId }) {
         ) : (
           <img
             src={news.addUserProfileImage || "/profile.jpg"}
-            alt="تصویر نویسنده"
+            alt={t("sideBar.authorImage")}
             onError={(e) => {
               e.target.onerror = null;
               e.target.src = "/profile.jpg";
@@ -152,11 +156,11 @@ export default function SideBar({ newsId }) {
           ) : (
             <>
               <p className="text-[20px] font-bold text-text">
-                {news.addUserFullName || "نویسنده خبر"}
+                {news.addUserFullName || t("sideBar.newsAuthor")}
               </p>
 
               <p className="text-[16px] min-[2200px]:text-[20px] font-bold text-form-text-caption">
-                نویسنده خبر
+                {t("sideBar.newsAuthor")}
               </p>
             </>
           )}
@@ -168,7 +172,7 @@ export default function SideBar({ newsId }) {
           <span className="h-5 w-40 rounded-md bg-[#E4E4E4] animate-pulse" />
         ) : (
           <p className="text-lg min-[2200px]:text-[20px] font-bold text-text">
-            امتیاز کاربران به خبر
+            {t("sideBar.usersRating")}
           </p>
         )}
 
@@ -179,16 +183,15 @@ export default function SideBar({ newsId }) {
             <span className="h-4 w-16 rounded-md bg-[#E4E4E4] animate-pulse" />
           ) : (
             <p className="text-[16px] min-[2200px]:text-[20px] text-form-text-caption">
-              {Number(rating.toFixed(1))} امتیاز
+              {Number(rating.toFixed(1))} {t("sideBar.points")}
             </p>
           )}
         </div>
       </div>
 
-
       <div className="flex h-auto w-full flex-col gap-4 rounded-[20px] bg-form-background p-5 shadow-card">
         <p className="text-lg font-bold text-text">
-          امتیاز شما به این خبر
+          {t("sideBar.yourRating")}
         </p>
 
         <div className="flex flex-row justify-center items-center gap-10">
@@ -217,7 +220,7 @@ export default function SideBar({ newsId }) {
           </div>
 
           <p className="text-[18px] min-[2200px]:text-[20px] font-bold text-form-text-caption">
-            {Number(selectedRating.toFixed(2))} از 5
+            {Number(selectedRating.toFixed(2))} {t("sideBar.outOf5")}
           </p>
         </div>
 
@@ -232,10 +235,10 @@ export default function SideBar({ newsId }) {
           className="!mx-0 !mb-0 !mt-0 w-full rounded-4xl p-[12px] text-[16px] min-[2200px]:text-[20px] font-semibold hover:bg-primary-hover"
         >
           {isRatingPending
-            ? "در حال ثبت..."
+            ? t("sideBar.submitting")
             : hasRated || news?.currentUserSetRate
-              ? "امتیاز شما ثبت شده"
-              : "ثبت امتیاز"}
+              ? t("sideBar.ratingSubmitted")
+              : t("sideBar.submitRating")}
         </Button>
       </div>
 

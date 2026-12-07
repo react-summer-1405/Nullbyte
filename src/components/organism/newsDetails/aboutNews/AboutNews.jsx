@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
 import useNewsDetails from "../../../../core/hooks/useNewsDetail/useNewsDetails";
 
@@ -11,6 +13,8 @@ import {
 } from "../../../../core/service/Post";
 
 export default function AboutNews({ newsId }) {
+  const { t } = useTranslation("newsDetails");
+
   const [cardImage, setCardImage] = useState("/python-img.jpg");
   const [loadingAction, setLoadingAction] = useState(false);
   const [message, setMessage] = useState("");
@@ -26,11 +30,13 @@ export default function AboutNews({ newsId }) {
   const showSkeleton = isLoading;
 
   const news = newsResponse?.detailsNewsDto;
+
   console.log("Favorite information:", {
     newsId: news?.id,
     currentUserFavoriteId: news?.currentUserFavoriteId,
     isCurrentUserFavorite: news?.isCurrentUserFavorite,
   });
+
   const image = news?.currentImageAddress;
 
   const isLiked = news?.currentUserIsLike === true;
@@ -75,20 +81,22 @@ export default function AboutNews({ newsId }) {
   }, [message]);
 
   const handleLike = async () => {
-    setMessage("در حال ارسال  ...");
     if (loadingAction) return;
+
+    setMessage(t("loading"));
+
     try {
       setLoadingAction(true);
 
       await addNewsLike(newsId);
 
-      setMessage("✅ لایک با موفقیت ثبت شد.");
+      setMessage(`✅ ${t("likeSuccess")}`);
 
       await queryClient.invalidateQueries({
         queryKey: ["newsDetails", newsId],
       });
     } catch (error) {
-      setMessage("ثبت لایک با خطا مواجه شد. ❌");
+      setMessage(`${t("likeError")} ❌`);
       console.log("خطا در ثبت لایک:", error);
     } finally {
       setLoadingAction(false);
@@ -96,42 +104,42 @@ export default function AboutNews({ newsId }) {
   };
 
   const handleDislike = async () => {
-    setMessage("در حال ارسال  ...");
     if (loadingAction) return;
+
+    setMessage(t("loading"));
 
     try {
       setLoadingAction(true);
 
       await addNewsDissLike(newsId);
 
-      setMessage("✅ دیسلایک با موفقیت ثبت شد.");
+      setMessage(`✅ ${t("dislikeSuccess")}`);
 
       await queryClient.invalidateQueries({
         queryKey: ["newsDetails", newsId],
       });
     } catch (error) {
-      setMessage("ثبت دیسلایک با خطا مواجه شد. ❌");
+      setMessage(`${t("dislikeError")} ❌`);
       console.log("خطا در ثبت دیسلایک:", error);
     } finally {
       setLoadingAction(false);
     }
   };
 
-
-
   const handleFavorite = async () => {
-    setMessage("در حال ارسال  ...");
     if (loadingAction) return;
+
+    setMessage(t("loading"));
 
     try {
       setLoadingAction(true);
 
       if (isFavorite) {
         await deleteNewsFavorite(news.currentUserFavoriteId);
-        setMessage("✅ خبر از فیوریت حذف شد.");
+        setMessage(`✅ ${t("favoriteRemoved")}`);
       } else {
         await addNewsFavorite(newsId);
-        setMessage("✅ خبر به فیوریت اضافه شد.");
+        setMessage(`✅ ${t("favoriteAdded")}`);
       }
 
       await queryClient.invalidateQueries({
@@ -143,24 +151,28 @@ export default function AboutNews({ newsId }) {
         status: error.response?.status,
         data: error.response?.data,
       });
+
       console.log("Favorite server response:", error.response?.data);
-      setMessage("عملیات فیوریت با خطا مواجه شد. ❌");
+
+      setMessage(`${t("favoriteError")} ❌`);
     } finally {
       setLoadingAction(false);
     }
   };
+
   if (!showSkeleton && (isError || !news)) {
-    return <p>دریافت اطلاعات خبر با خطا مواجه شد.</p>;
+    return <p>{t("loadError")}</p>;
   }
 
   return (
     <section className="relative w-full h-full ml-0">
       <div className="relative w-full overflow-hidden rounded-2xl">
         <img
-          className={`about-course__img ${showSkeleton ? "invisible" : ""
-            } max-[400px]:h-[350px]`}
+          className={`about-course__img ${
+            showSkeleton ? "invisible" : ""
+          } max-[400px]:h-[350px]`}
           src={cardImage}
-          alt={news?.title || "تصویر خبر"}
+          alt={news?.title || t("imageAlt")}
         />
 
         {showSkeleton && (
@@ -172,7 +184,11 @@ export default function AboutNews({ newsId }) {
           onClick={handleFavorite}
           disabled={loadingAction || showSkeleton}
           className="absolute top-4 right-4 z-20"
-          title={isFavorite ? "حذف از فیوریت" : "افزودن به فیوریت"}
+          title={
+            isFavorite
+              ? t("removeFromFavorite")
+              : t("addToFavorite")
+          }
         >
           <img
             src={
@@ -181,11 +197,15 @@ export default function AboutNews({ newsId }) {
                 : "/NewsDetail/favorite.png"
             }
             className="h-[40px] w-[40px] cursor-pointer"
-            alt={isFavorite ? "حذف از فیوریت" : "افزودن به فیوریت"}
+            alt={
+              isFavorite
+                ? t("removeFromFavorite")
+                : t("addToFavorite")
+            }
           />
         </button>
-        <div className="absolute bottom-0 left-0 z-10 flex h-[53px] w-[175px] items-center gap-3">
 
+        <div className="absolute bottom-0 left-0 z-10 flex h-[53px] w-[175px] items-center gap-3">
           <div className="flex items-center justify-center gap-3">
             <button
               type="button"
@@ -199,7 +219,7 @@ export default function AboutNews({ newsId }) {
                     : "/CourseDetail/like.png"
                 }
                 className="h-[40px] w-[40px] dark:hidden cursor-pointer"
-                alt="لایک"
+                alt={t("like")}
               />
 
               <img
@@ -209,7 +229,7 @@ export default function AboutNews({ newsId }) {
                     : "/CourseDetail/like-dark.png"
                 }
                 className="hidden h-[40px] w-[40px] dark:block cursor-pointer"
-                alt="لایک"
+                alt={t("like")}
               />
             </button>
 
@@ -221,7 +241,6 @@ export default function AboutNews({ newsId }) {
               </p>
             )}
           </div>
-
 
           <div className="flex items-center justify-center gap-3">
             <button
@@ -236,7 +255,7 @@ export default function AboutNews({ newsId }) {
                     : "/CourseDetail/dislike.png"
                 }
                 className="h-[40px] w-[40px] dark:hidden cursor-pointer"
-                alt="دیسلایک"
+                alt={t("dislike")}
               />
 
               <img
@@ -246,7 +265,7 @@ export default function AboutNews({ newsId }) {
                     : "/CourseDetail/dislike-dark.png"
                 }
                 className="hidden h-[40px] w-[40px] dark:block cursor-pointer"
-                alt="دیسلایک"
+                alt={t("dislike")}
               />
             </button>
 
@@ -258,8 +277,6 @@ export default function AboutNews({ newsId }) {
               </p>
             )}
           </div>
-
-
         </div>
       </div>
 

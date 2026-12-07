@@ -8,8 +8,12 @@ import { useNavigate } from "react-router-dom";
 import { useUserFavoriteCourses } from "../../../courses/content/hooks/Usecourses";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteCourseFavorite } from "../../../../../core/service/Post";
+import { useTranslation } from "react-i18next";
 
 const UserFavoriteCourses = () => {
+  const { t, i18n } = useTranslation("panelContent");
+  const direction = i18n.dir(i18n.language);
+
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -33,7 +37,7 @@ const UserFavoriteCourses = () => {
         queryKey: ["favoriteCourses"],
       });
 
-      setMessage("✅ دوره با موفقیت از فیوریت حذف شد.");
+      setMessage(t("content.favoriteCourses.success"));
     },
 
     onError: (error) => {
@@ -43,7 +47,7 @@ const UserFavoriteCourses = () => {
         data: error.response?.data,
       });
 
-      setMessage("حذف دوره از فیوریت با خطا مواجه شد. ❌");
+      setMessage(t("content.favoriteCourses.error"));
     },
   });
 
@@ -71,9 +75,9 @@ const UserFavoriteCourses = () => {
   const response = data?.favoriteCourseDto ?? [];
 
   return (
-    <div>
+    <div dir={direction}>
       <h1 className="font-bold text-[32px] max-[600px]:text-[25px] text-text-form my-5">
-        علاقه مندی دوره
+        {t("content.favoriteCourses.title")}
       </h1>
 
       <div className="w-full h-auto flex flex-col gap-10 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-2">
@@ -118,14 +122,14 @@ const UserFavoriteCourses = () => {
           ) : response.length === 0 ? (
             <div className="flex flex-col justify-center items-center gap-15 relative top-20">
               <p className="text-[32px] font-bold text-text-form">
-                شما دوره ای ندارید
+                {t("content.favoriteCourses.empty")}
               </p>
 
               <Button
                 onClick={() => navigate("/courses")}
                 className="text-[20px] text-white bg-primary-default rounded-full"
               >
-                <p>مشاهده لیست دوره ها</p>
+                <p>{t("content.favoriteCourses.viewCourses")}</p>
               </Button>
             </div>
           ) : (
@@ -140,7 +144,7 @@ const UserFavoriteCourses = () => {
                       title={value.courseTitle}
                       miniDescribe={value.course?.describe}
                       teacherName={value.teacheName}
-                      text="شروع یادگیری"
+                      text={t("content.favoriteCourses.startLearning")}
                       imgUrl={value.imageAddress}
                     />
 
@@ -186,7 +190,7 @@ const UserFavoriteCourses = () => {
                             return;
                           }
 
-                          setMessage("در حال ارسال ...");
+                          setMessage(t("content.favoriteCourses.loading"));
 
                           deleteFavoriteMutation.mutate(favoriteId);
                         }}

@@ -1,0 +1,139 @@
+{
+  "content": {
+    "greeting": "سلام",
+    "newUser": "کاربر جدید",
+    "stats": {
+      "myCourses": "دوره‌های من",
+      "reserved": "رزرو شده",
+      "watchTime": "زمان تماشای دوره‌ها"
+    },
+    "latestNews": "جدیدترین اخبار و مقالات",
+    "profileCompletion": "درصد تکمیل پروفایل",
+    "price": "قیمت",
+    "currency": "تومان",
+    "payment": {
+      "title": "پرداختی‌های من",
+      "notFound": "موردی یافت نشد",
+      "courseName": "نام دوره",
+      "approved": "تأیید شده",
+      "notApproved": "تأیید نشده",
+      "pay": "پرداخت"
+    },
+    "userCourses": {
+      "title": "دوره‌های من",
+      "empty": "شما دوره‌ای ندارید",
+      "viewCourses": "مشاهده لیست دوره‌ها",
+      "view": "مشاهده"
+    },
+    "favoriteCourses": {
+      "title": "علاقه‌مندی دوره‌ها",
+      "empty": "شما دوره‌ای ندارید",
+      "viewCourses": "مشاهده لیست دوره‌ها",
+      "startLearning": "شروع یادگیری",
+      "success": "دوره با موفقیت از علاقه‌مندی‌ها حذف شد. ✅",
+      "error": "حذف دوره از علاقه‌مندی‌ها با خطا مواجه شد. ❌",
+      "loading": "در حال ارسال..."
+    },
+    "favoriteNews": {
+  "title": "مقالات مورد علاقه",
+  "empty": "مقاله‌ای یافت نشد",
+  "viewNews": "مشاهده لیست مقالات",
+  "success": "مقاله با موفقیت از علاقه‌مندی‌ها حذف شد. ✅",
+  "error": "حذف مقاله از علاقه‌مندی‌ها با خطا مواجه شد. ❌",
+  "loading": "در حال ارسال..."
+},
+"profile": {
+  "tabs": {
+    "personalInfo": "اطلاعات شخصی",
+    "profileImage": "عکس پروفایل",
+    "address": "آدرس سکونت",
+    "links": "لینک‌ها"
+  },
+  "imageAlt": "تصویر پروفایل",
+  "userName": "نام کاربر",
+  "student": "دانشجو",
+  "notRegistered": "ثبت نشده",
+  "aboutMe": "درباره من",
+  "noDescription": "هنوز توضیحاتی ثبت نشده است.",
+  "fields": {
+    "firstName": "نام",
+    "lastName": "نام خانوادگی",
+    "phoneNumber": "شماره همراه",
+    "nationalCode": "کد ملی",
+    "email": "ایمیل",
+    "birthDay": "تاریخ تولد",
+    "homeAddress": "آدرس سکونت",
+    "gender": "جنسیت",
+    "residenceAddress": "آدرس محل سکونت",
+    "linkedin": "لینک لینکدین",
+    "telegram": "لینک تلگرام"
+  },
+  "placeholders": {
+    "firstName": "نام خود را وارد کنید",
+    "lastName": "نام خانوادگی خود را وارد کنید",
+    "aboutMe": "یک متن درباره خود وارد کنید",
+    "phoneNumber": "شماره همراه خود را وارد کنید",
+    "nationalCode": "کد ملی خود را وارد کنید",
+    "email": "ایمیل خود را وارد کنید",
+    "homeAddress": "آدرس سکونت خود را وارد کنید",
+    "mapAddress": "موقعیت خود را روی نقشه انتخاب کنید",
+    "linkedin": "لینک لینکدین",
+    "telegram": "لینک تلگرام"
+  },
+  "gender": {
+    "female": "زن",
+    "male": "مرد"
+  },
+  "selectImage": "تصویر موردنظر خود را انتخاب کنید",
+  "addImage": "اضافه کردن عکس",
+  "deleteImage": "حذف تصویر",
+  "selectingImage": "در حال انتخاب تصویر...",
+  "uploadingImage": "در حال آپلود تصویر...",
+  "uploadError": "آپلود تصویر با خطا مواجه شد.",
+  "selectError": "انتخاب تصویر با خطا مواجه شد.",
+  "selectSuccess": "تصویر پروفایل با موفقیت تغییر کرد.",
+  "selectedAddress": "آدرس انتخاب‌شده",
+  "submitting": "در حال ثبت...",
+  "submit": "اعمال تغییرات",
+  "completionTitle": "پروفایل تکمیل شده",
+  "loading": "در حال دریافت اطلاعات قبلی...",
+  "loadError": "دریافت اطلاعات قبلی ممکن نشد."
+},
+"userReserved": {
+  "title": "رزروهای من",
+  "empty": "شما دوره‌ای ندارید",
+  "viewCourses": "مشاهده لیست دوره‌ها",
+  "startLearning": "شروع یادگیری",
+  "success": "دوره مورد نظر با موفقیت حذف شد."
+},
+"changePassword": {
+  "oldPassword": "رمز عبور فعلی",
+  "oldPasswordPlaceholder": "رمزعبور فعلی را وارد کنید",
+  "newPassword": "رمز عبور جدید",
+  "newPasswordPlaceholder": "رمز عبور جدید خود را وارد کنید",
+  "repeatPassword": "تکرار رمز عبور جدید",
+  "repeatPasswordPlaceholder": "رمز عبور جدید خود را وارد کنید",
+  "submit": "تغییر رمز عبور",
+  "pleaseWait": "لطفا منتظر بمانید...",
+  "validation": {
+    "required": "بخش مورد نظر را تکمیل کنید",
+    "min": "رمز باید حداقل ۸ کاراکتر باشد",
+    "english": "کاراکتر را انگلیسی وارد کنید",
+    "match": "رمز عبور باید با تکرار رمز عبور یکسان باشد"
+  }
+},
+"twoStepVerification": {
+  "recoveryEmail": "ایمیل جایگزین",
+  "recoveryEmailPlaceholder": "ایمیل جایگزین را وارد کنید",
+  "telegramUsername": "نام کاربری تلگرام",
+  "telegramPlaceholder": "نام کاربری تلگرام را وارد کنید",
+  "enable": "مایل به ورود دو مرحله‌ای هستم",
+  "submit": "ذخیره تغییرات امنیتی",
+  "error": "خطایی رخ داده، دوباره تلاش کنید",
+  "validation": {
+    "required": "بخش مورد نظر را تکمیل کنید",
+    "email": "ایمیل واردشده معتبر نیست"
+  }
+}
+  }
+}

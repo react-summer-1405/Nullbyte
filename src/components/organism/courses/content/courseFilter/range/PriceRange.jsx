@@ -1,11 +1,15 @@
+
 import { useState, useEffect } from "react";
 import FilterHeader from "../../../../../molecule/filterHeaderSection/FilterHeader";
 import CheckBox from "../../../../../atom/codeInput/CheckBox";
 import { useDispatch } from "react-redux";
 import { setRowsOfPage } from "../../../../../store/courses/CoursesStateManagment";
 import Range from "./Range";
+import { useTranslation } from "react-i18next";
 
 const PriceRange = ({ className }) => {
+  const { t } = useTranslation("courseFilters");
+
   const min = 0;
   const max = 10000000;
   const step = 100000;
@@ -17,7 +21,7 @@ const PriceRange = ({ className }) => {
   const [showSkeleton, setShowSkeleton] = useState(true);
 
   const dispatch = useDispatch();
-  const PriceOption = ["همه"];
+  const PriceOption = [t("price.all")];
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -65,10 +69,10 @@ const PriceRange = ({ className }) => {
       } cursor-pointer border-b overflow-x-hidden scrollbar-none duration-500 border-[#CCCCCC] pb-4`}
     >
       <div onClick={() => setopen((prev) => !prev)}>
-        <FilterHeader open={open} text={"قیمت"} />
+        <FilterHeader open={open} text={t("price.title")} />
       </div>
 
-      {/* Price Slider */}
+
       <div className="relative mt-6">
         {showSkeleton ? (
           <div className="h-2 w-72 rounded-full bg-[#E4E4E4] animate-pulse" />
@@ -87,7 +91,7 @@ const PriceRange = ({ className }) => {
         )}
       </div>
 
-      {/* Min / Max Prices Skeleton */}
+
       {showSkeleton && (
         <div className="mt-4 flex justify-between px-4">
           <div className="h-4 w-24 rounded-md bg-[#E4E4E4] animate-pulse" />
@@ -95,7 +99,7 @@ const PriceRange = ({ className }) => {
         </div>
       )}
 
-      {/* Price Options */}
+
       <div className="w-80">
         {showSkeleton ? (
           <div className="flex flex-col gap-4 py-3 animate-pulse">

@@ -1,9 +1,14 @@
+
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const MobilePanelNav = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
+
+  const { t, i18n } = useTranslation("sidePanel");
+  const direction = i18n.dir(i18n.language);
 
   const closeMenu = () => {
     setIsMenuOpen(false);
@@ -26,6 +31,7 @@ const MobilePanelNav = () => {
       />
 
       <div
+        dir={direction}
         className={`fixed bottom-24 left-4 right-4 z-50 rounded-2xl bg-header-background p-4 shadow-2xl transition-all duration-300 ease-out ${
           isMenuOpen
             ? "translate-y-0 opacity-100 visible"
@@ -38,7 +44,7 @@ const MobilePanelNav = () => {
             onClick={closeMenu}
             className="rounded-xl p-3 text-text-form hover:bg-light-gray"
           >
-            علاقه‌مندی دوره‌ها
+            {t("favoriteCourses")}
           </NavLink>
 
           <NavLink
@@ -46,7 +52,7 @@ const MobilePanelNav = () => {
             onClick={closeMenu}
             className="rounded-xl p-3 text-text-form hover:bg-light-gray"
           >
-            علاقه‌مندی مقالات
+            {t("favoriteArticles")}
           </NavLink>
 
           <NavLink
@@ -54,19 +60,22 @@ const MobilePanelNav = () => {
             onClick={closeMenu}
             className="rounded-xl p-3 text-text-form hover:bg-light-gray"
           >
-            پرداختی‌های من
+            {t("myPayments")}
           </NavLink>
 
           <button
             onClick={handleLogout}
-            className="rounded-xl p-3 text-right text-danger-default hover:bg-light-gray"
+            className="rounded-xl p-3 text-start text-danger-default hover:bg-light-gray"
           >
-            خروج از حساب
+            {t("logout")}
           </button>
         </div>
       </div>
 
-      <div className="fixed bottom-3 left-3 right-3 z-50 flex h-20 items-center justify-around rounded-[30px] bg-header-background shadow-2xl">
+      <div
+        dir={direction}
+        className="fixed bottom-3 left-3 right-3 z-50 flex h-20 items-center justify-around rounded-[30px] bg-header-background shadow-2xl"
+      >
         <button
           onClick={() => setIsMenuOpen((prev) => !prev)}
           className={`flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-300 ${

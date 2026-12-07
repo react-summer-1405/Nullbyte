@@ -1,0 +1,41 @@
+
+{
+  "logoAlt": "Logo",
+  "mobileLogoAlt": "Mobile logo",
+  "enableLightTheme": "Enable light theme",
+  "enableDarkTheme": "Enable dark theme",
+  "changeTheme": "Change theme",
+  "notifications": "Notifications",
+  "userProfile": "User profile",
+  "login": "Log in or sign up",
+  "menu": "Menu",
+  "nav": {
+    "home": "Home",
+    "courses": "Courses",
+    "teachers": "Teachers",
+    "news": "News and Articles",
+    "contact": "Contact Us"
+  },
+  "mobileNav": {
+    "home": {
+      "title": "Home",
+      "description": "Main page"
+    },
+    "courses": {
+      "title": "Courses",
+      "description": "Our courses"
+    },
+    "teachers": {
+      "title": "Teachers",
+      "description": "Our top instructors"
+    },
+    "news": {
+      "title": "News and Articles",
+      "description": "News and articles"
+    },
+    "contact": {
+      "title": "Contact Us",
+      "description": "Get in touch with us"
+    }
+  }
+}

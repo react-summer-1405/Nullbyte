@@ -1,6 +1,11 @@
+
 import { Form, Formik } from "formik";
 import InputAtom from "../../../../../../atom/codeInput/InputAtom";
+import { useTranslation } from "react-i18next";
+
 const CourseSearch = ({ onChange }) => {
+  const { t } = useTranslation("courseSearch");
+
   return (
     <div className="w-full">
       <Formik initialValues={{ values: null }}>
@@ -9,9 +14,9 @@ const CourseSearch = ({ onChange }) => {
             <InputAtom
               onChange={(text) => onChange(text.target.value)}
               name={"values"}
-              placeholder={"جستجو دوره ها"}
+              placeholder={t("placeholder")}
               className={
-                "h-12 rounded-xl flex flex-row gap-10 outline-none text-form-text-timer placeholder-form-text-timer text-[16px] "
+                "h-12 px-5 rounded-xl flex flex-row gap-10 outline-none text-form-text-timer placeholder-form-text-timer text-[16px] "
               }
             >
               <svg

@@ -1,3 +1,4 @@
+
 import PanelSearch from "../../../../molecule/panelSearch/PanelSearch";
 import Range from "../../../courses/content/courseFilter/range/Range";
 import { useState } from "react";
@@ -8,15 +9,24 @@ import { useUserCourseReserved } from "../../../courses/content/hooks/Usecourses
 import toast from "react-hot-toast";
 import { DeleteUserCourseReserved } from "../../../../../core/service/Delete";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+
 const UserReserved = () => {
   const navigate = useNavigate();
+
+  const { t, i18n } = useTranslation("panelContent");
+  const direction = i18n.dir(i18n.language);
+
   const min = 0;
   const max = 10000000;
   const step = 100000;
+
   const [minPrice, setminPrice] = useState(0);
   const [maxPrice, setmaxPrice] = useState(10000000);
+
   const minPercent = ((minPrice - min) / (max - min)) * 100;
   const maxPercent = ((maxPrice - min) / (max - min)) * 100;
+
   const handleMin = (price) => {
     setminPrice(Math.min(Number(price.target.value), maxPrice - step));
   };
@@ -24,6 +34,7 @@ const UserReserved = () => {
   const handleMax = (price) => {
     setmaxPrice(Math.max(Number(price.target.value), minPrice + step));
   };
+
   const queryClient = useQueryClient();
 
   const { data, isLoading } = useUserCourseReserved();
@@ -41,7 +52,7 @@ const UserReserved = () => {
       { id },
       {
         onSuccess: () => {
-          toast.success("دوره مورد نظر با موفقیت حذف شد");
+          toast.success(t("content.userReserved.success"));
           queryClient.invalidateQueries({ queryKey: ["courseReserved"] });
         },
         onError: () => {
@@ -50,12 +61,17 @@ const UserReserved = () => {
       },
     );
   };
+
   return (
-    <div className="w-full  flex flex-col gap-6">
-      <h1 className="font-bold text-[32px] text-text-form ">رزرو های من</h1>
-      <div className="w-full h-auto flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-2 ">
+    <div className="w-full flex flex-col gap-6" dir={direction}>
+      <h1 className="font-bold text-[32px] text-text-form">
+        {t("content.userReserved.title")}
+      </h1>
+
+      <div className="w-full h-auto flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-2">
         <div className="flex justify-between max-[500px]:flex-col items-center gap-30 max-[500px]:gap-5 m-5">
           <PanelSearch />
+
           <Range
             min={min}
             max={max}
@@ -68,6 +84,7 @@ const UserReserved = () => {
             handleMin={handleMin}
           />
         </div>
+
         <div>
           {showSkeleton ? (
             <div className="flex flex-col gap-4">
@@ -77,7 +94,6 @@ const UserReserved = () => {
                   className="flex h-[70px] w-full items-center justify-between"
                 >
                   <div className="flex items-center gap-4">
-
                     <div className="h-[60px] w-[90px] shrink-0 animate-pulse rounded-xl bg-[#E4E4E4]" />
 
                     <div className="flex flex-col gap-3">
@@ -87,38 +103,40 @@ const UserReserved = () => {
                     </div>
                   </div>
 
-          
                   <div className="h-10 w-[72px] shrink-0 animate-pulse rounded-full bg-[#E4E4E4]" />
                 </div>
               ))}
             </div>
           ) : response.length === 0 ? (
             <div className="flex flex-col justify-center items-center gap-15 relative top-20">
-              <p className="text-[32px] font-bold text-text-form ">
-                شما دوره ای ندارید
+              <p className="text-[32px] font-bold text-text-form">
+                {t("content.userReserved.empty")}
               </p>
+
               <Button
                 onClick={() => navigate("/courses")}
-                className={
-                  "text-[20px] text-white bg-primary-default rounded-full  "
-                }
+                className="text-[20px] text-white bg-primary-default rounded-full"
               >
-                <p>مشاهده لیست دوره ها</p>
+                <p>{t("content.userReserved.viewCourses")}</p>
               </Button>
             </div>
           ) : (
             <div className="flex flex-col gap-4">
               {response.map((value) => {
                 return (
-                  <div className="flex  justify-between  items-center gap-2 p-5  shadow-[0px_4px_20px_0px_#00000030] rounded-[20px]">
+                  <div
+                    key={value.id}
+                    className="flex justify-between items-center gap-2 p-5 shadow-[0px_4px_20px_0px_#00000030] rounded-[20px]"
+                  >
                     <PanelCard
                       title={value.courseName}
                       miniDescribe={value.miniDescribe}
                       teacherName={value.teacher}
-                      text={"شروع یادگیری"}
+                      text={t("content.userReserved.startLearning")}
                       imgUrl={value.image}
                     />
-                    <div className=" flex max-[500px]:flex-col gap-2    p-2  justify-center items-center  bg-header-background border border-neutral-300 rounded-full">
+
+                    <div className="flex max-[500px]:flex-col gap-2 p-2 justify-center items-center bg-header-background border border-neutral-300 rounded-full">
                       <div>
                         <svg
                           width="24"
@@ -129,16 +147,17 @@ const UserReserved = () => {
                         >
                           <path
                             d="M21.544 11.045C21.848 11.4713 22 11.6845 22 12C22 12.3155 21.848 12.5287 21.544 12.955C20.1779 14.8706 16.6892 19 12 19C7.31078 19 3.8221 14.8706 2.45604 12.955C2.15201 12.5287 2 12.3155 2 12C2 11.6845 2.15201 11.4713 2.45604 11.045C3.8221 9.12944 7.31078 5 12 5C16.6892 5 20.1779 9.12944 21.544 11.045Z"
-                            stroke-width="1.5"
+                            strokeWidth="1.5"
                             stroke="#909090 "
                           />
                           <path
                             d="M15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12Z"
-                            stroke-width="1.5"
+                            strokeWidth="1.5"
                             stroke="#909090"
                           />
                         </svg>
                       </div>
+
                       <div
                         className="cursor-pointer"
                         onClick={() => {
@@ -156,12 +175,12 @@ const UserReserved = () => {
                         >
                           <path
                             d="M19 5L5 19M5 5L19 19"
-                            stroke-width="1.5"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
                             stroke="currentColor"
                           />
-                        </svg>{" "}
+                        </svg>
                       </div>
                     </div>
                   </div>

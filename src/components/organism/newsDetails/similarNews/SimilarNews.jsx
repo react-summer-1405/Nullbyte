@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import LastedNewsCard from "../../../molecule/lastedNewsCards/lastedNewsCard";
 import SectionHeader from "../../landing/SectionHeader";
 import useNews from "../../../../core/hooks/useNews";
@@ -7,6 +9,7 @@ import useNewsDetails from "../../../../core/hooks/useNewsDetail/useNewsDetails"
 import LastedNewsSectionSkeleton from "../../../organism/landing/latestNews/LastedNewsSectionSkeleton";
 
 export default function SimilarNews() {
+  const { t } = useTranslation("newsDetails");
   const { newsId } = useParams();
 
   const {
@@ -64,7 +67,7 @@ export default function SimilarNews() {
       <div className="flex w-full flex-col items-center">
         <div className="mx-auto w-full max-w-141 px-6">
           <SectionHeader
-            title="اخبار مشابه"
+            title={t("similarNews.title")}
             description=""
             img={true}
           />
@@ -73,7 +76,7 @@ export default function SimilarNews() {
         <div className=" flex w-full flex-wrap h-[650px] items-center justify-center gap-5  mb-20 overflow-hidden">
           {similarNews.length === 0 ? (
             <p className="text-text">
-              خبر مشابهی از این نویسنده پیدا نشد.
+              {t("similarNews.empty")}
             </p>
           ) : (
             similarNews.map((news) => (

@@ -16,7 +16,7 @@ const MainSub = () => {
     <div className="w-[93%] relative justify-center gap-15 flex items-center">
       <div className="flex w-[clamp(600px,90vw,567px)] flex-col justify-center items-center gap-4">
         <h1 className="text-[clamp(10px,3vw,32px)] text-text-form font-bold z-1000 text-center">
-          آموزش برنامه‌نویسی با بهترین‌ها
+           برنامه‌نویسی با بهترین‌ها
         </h1>
 
         <svg

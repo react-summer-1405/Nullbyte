@@ -1,0 +1,31 @@
+
+{
+  "searchPlaceholder": "جستجوی دوره‌ها",
+  "teachers": {
+    "title": "اساتید",
+    "searchPlaceholder": "جستجوی استاد"
+  },
+  "price": {
+  "title": "قیمت",
+  "all": "همه",
+  "from": "از",
+  "to": "تا",
+  "currency": "تومان"
+  },
+  "courseLevel": {
+  "title": "سطح دوره",
+  "searchPlaceholder": "جستجو سطح دوره",
+  "showLess": "نمایش کمتر",
+  "showMore": "نمایش بیشتر"
+},
+"category": {
+  "title": "دسته بندی",
+  "searchPlaceholder": "جستجوی تکنولوژی",
+  "showLess": "نمایش کمتر",
+  "showMore": "نمایش بیشتر"
+},
+"courseHolding": {
+  "title": "نحوه برگزاری",
+  "searchPlaceholder": "جستجو نحوه برگزاری"
+}
+}

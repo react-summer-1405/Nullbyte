@@ -1,30 +1,33 @@
+
+import { useTranslation } from "react-i18next";
 import Button from "../../../atom/button/Button";
 import HeroImage from "./HeroImage";
 import HeroInfo from "./HeroInfo";
 import { Link } from "react-router-dom";
 
 const HeroSection = () => {
+  const { t } = useTranslation("heroSection");
+
   return (
     <section className="w-full bg-background-default py-20 sm:py-22 lg:py-24">
       <div className="flex w-full flex-col items-center px-4 sm:px-4 lg:px-0">
         <div className="flex w-full flex-col items-center text-center">
           <h1 className="text-2xl font-bold leading-9 text-landing-title-text-heading [word-spacing:4px] sm:text-4xl sm:leading-13 sm:[word-spacing:10px] lg:text-5xl lg:leading-18">
-            <span>آموزش </span>
+            <span>{t("titlePrefix")}</span>
+
             <span className="inline-block w-fit rounded-[40px] bg-landing-hero-highlight px-2 py-2 text-white lg:px-2 mx-5">
-              برنامه‌نویسی
+              {t("highlightedTitle")}
             </span>
-            <span> آنلاین آسان</span>
+
+            <span>{t("titleSuffix")}</span>
           </h1>
 
           <h2 className="mt-2 text-2xl font-semibold leading-20 text-landing-title-text-heading sm:text-3xl sm:leading-22 lg:text-4xl lg:font-bold lg:leading-24">
-            سریع و همیشه همراه شما
+            {t("subtitle")}
           </h2>
 
-          <p className="mt-4 w-[99%] max-w-175 text-landing-hero-text text-normal lg:text-lg">
-            در وب‌سایت ما می‌توانید دوره‌ها و کلاس‌هایی را پیدا کنید که به شما
-            کمک می‌کنند مهارت بیاموزید
-            <br />
-            پیشرفت کنید و در مسیر رشد شخصی و حرفه‌ای سرزنده بمانید.
+          <p className="mt-4 w-[99%] max-w-175 whitespace-pre-line text-landing-hero-text text-normal lg:text-lg">
+            {t("description")}
           </p>
 
           <Link to="/courses">
@@ -32,7 +35,7 @@ const HeroSection = () => {
               theme="light_default_primary"
               className="mt-9 mb-5 h-auto w-auto rounded-4xl px-9 py-3 text-base font-semibold text-[20px] lg:mt-8"
             >
-              آموزش رو شروع کنیم
+              {t("startButton")}
             </Button>
           </Link>
         </div>
@@ -47,10 +50,9 @@ const HeroSection = () => {
             <span dir="ltr" className="font-sans text-3xl font-bold">
               +1000
             </span>
-            <p className="mt-5 text-lg font-extrabold leading-7">
-              دانشجوی فعال و شاغل
-              <br />
-              در سراسر جهان
+
+            <p className="mt-5 text-lg font-extrabold leading-7 whitespace-pre-line">
+              {t("activeStudents")}
             </p>
           </HeroInfo>
 
@@ -63,10 +65,9 @@ const HeroSection = () => {
             <span dir="ltr" className="font-sans text-3xl font-bold">
               +20
             </span>
-            <p className="mt-5 text-lg font-extrabold leading-7">
-              سال سابقه آموزش
-              <br />
-              در برنامه نویسان
+
+            <p className="mt-5 text-lg font-extrabold leading-7 whitespace-pre-line">
+              {t("teachingExperience")}
             </p>
           </HeroInfo>
 
