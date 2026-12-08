@@ -16,8 +16,16 @@ const MobilePanelNav = () => {
 
   const handleLogout = () => {
     localStorage.removeItem("token");
+    closeMenu();
     navigate("/");
   };
+
+  const menuLinkClass = ({ isActive }) =>
+    `flex items-center rounded-xl p-3 transition-colors ${
+      isActive
+        ? "bg-primary-default text-white"
+        : "text-text-form hover:bg-light-gray"
+    }`;
 
   return (
     <>
@@ -32,17 +40,17 @@ const MobilePanelNav = () => {
 
       <div
         dir={direction}
-        className={`fixed bottom-24 left-4 right-4 z-50 rounded-2xl bg-header-background p-4 shadow-2xl transition-all duration-300 ease-out ${
+        className={`fixed bottom-24 left-4 right-4 z-50 max-h-[65vh] overflow-y-auto rounded-2xl bg-header-background p-4 shadow-2xl transition-all duration-300 ease-out ${
           isMenuOpen
             ? "translate-y-0 opacity-100 visible"
             : "translate-y-8 opacity-0 invisible pointer-events-none"
         }`}
       >
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           <NavLink
             to="/userfavoritecourses"
             onClick={closeMenu}
-            className="rounded-xl p-3 text-text-form hover:bg-light-gray"
+            className={menuLinkClass}
           >
             {t("favoriteCourses")}
           </NavLink>
@@ -50,7 +58,7 @@ const MobilePanelNav = () => {
           <NavLink
             to="/userfavoritenews"
             onClick={closeMenu}
-            className="rounded-xl p-3 text-text-form hover:bg-light-gray"
+            className={menuLinkClass}
           >
             {t("favoriteArticles")}
           </NavLink>
@@ -58,14 +66,47 @@ const MobilePanelNav = () => {
           <NavLink
             to="/payment"
             onClick={closeMenu}
-            className="rounded-xl p-3 text-text-form hover:bg-light-gray"
+            className={menuLinkClass}
           >
             {t("myPayments")}
           </NavLink>
 
+          <NavLink
+            to="/usercomments"
+            onClick={closeMenu}
+            className={menuLinkClass}
+          >
+            {t("myComments")}
+          </NavLink>
+
+          <NavLink
+            to="/assignments"
+            onClick={closeMenu}
+            className="rounded-xl p-3 text-text-form hover:bg-light-gray"
+          >
+            {t("assignments")}
+          </NavLink>
+
+
+          <NavLink
+            to="/multiaccount"
+            onClick={closeMenu}
+            className={menuLinkClass}
+          >
+            {t("multiAccount")}
+          </NavLink>
+
+          <NavLink
+            to="/twostepverify"
+            onClick={closeMenu}
+            className={menuLinkClass}
+          >
+            {t("securitySettings")}
+          </NavLink>
+
           <button
             onClick={handleLogout}
-            className="rounded-xl p-3 text-start text-danger-default hover:bg-light-gray"
+            className="rounded-xl p-3 text-start text-danger-default transition-colors hover:bg-light-gray"
           >
             {t("logout")}
           </button>

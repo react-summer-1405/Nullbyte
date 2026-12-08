@@ -11,17 +11,21 @@ import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 
 const TwoStepVertification = () => {
-  const { t, i18n } = useTranslation("panelContent");
+  const { t, i18n } = useTranslation("panelContent", {
+    keyPrefix: "content",
+  });
+
   const direction = i18n.dir(i18n.language);
 
   const [twoStepAuth, settwoStepAuth] = useState(false);
 
   const validation = Yup.object({
     recoveryEmail: Yup.string()
-      .email(t("content.twoStepVerification.validation.email"))
-      .required(t("content.twoStepVerification.validation.required")),
+      .email(t("twoStepVerification.validation.email"))
+      .required(t("twoStepVerification.validation.required")),
+
     telegramUsername: Yup.string().required(
-      t("content.twoStepVerification.validation.required")
+      t("twoStepVerification.validation.required")
     ),
   });
 
@@ -43,7 +47,7 @@ const TwoStepVertification = () => {
         onError: (error) => {
           toast.error(
             error?.response?.data?.message ||
-              t("content.twoStepVerification.error")
+              t("twoStepVerification.error")
           );
         },
       }
@@ -54,7 +58,10 @@ const TwoStepVertification = () => {
     <div dir={direction}>
       <Formik
         validationSchema={validation}
-        initialValues={{ recoveryEmail: "", telegramUsername: "" }}
+        initialValues={{
+          recoveryEmail: "",
+          telegramUsername: "",
+        }}
         onSubmit={(values) => {
           handleDataSubmit(values);
         }}
@@ -64,19 +71,19 @@ const TwoStepVertification = () => {
             <div className="flex max-[700px]:flex-col gap-15">
               <div className="w-110 max-[700px]:w-90 flex flex-col gap-3">
                 <label className="text-text-form text-[16px]">
-                  {t("content.twoStepVerification.recoveryEmail")}
+                  {t("twoStepVerification.recoveryEmail")}
                 </label>
 
                 <InputAtom
-                  name={"recoveryEmail"}
-                  placeholder={t("content.twoStepVerification.recoveryEmailPlaceholder")}
-                  className={
-                    "outline-none rounded-xl text-text-form p-3 placeholder:text-text-caption h-12"
-                  }
+                  name="recoveryEmail"
+                  placeholder={t(
+                    "twoStepVerification.recoveryEmailPlaceholder"
+                  )}
+                  className="outline-none rounded-xl text-text-form p-3 placeholder:text-text-caption h-12"
                 />
 
                 <ErrorMessage
-                  component={"div"}
+                  component="div"
                   className="text-danger-neutral p-1"
                   name="recoveryEmail"
                 />
@@ -85,19 +92,19 @@ const TwoStepVertification = () => {
               <div>
                 <div className="w-110 max-[700px]:w-90 flex flex-col gap-3">
                   <label className="text-text-form text-[16px]">
-                    {t("content.twoStepVerification.telegramUsername")}
+                    {t("twoStepVerification.telegramUsername")}
                   </label>
 
                   <InputAtom
-                    name={"telegramUsername"}
-                    placeholder={t("content.twoStepVerification.telegramPlaceholder")}
-                    className={
-                      "outline-none rounded-xl text-text-form p-3 placeholder:text-text-caption h-12"
-                    }
+                    name="telegramUsername"
+                    placeholder={t(
+                      "twoStepVerification.telegramPlaceholder"
+                    )}
+                    className="outline-none rounded-xl text-text-form p-3 placeholder:text-text-caption h-12"
                   />
 
                   <ErrorMessage
-                    component={"div"}
+                    component="div"
                     className="text-danger-neutral p-1"
                     name="telegramUsername"
                   />
@@ -108,19 +115,17 @@ const TwoStepVertification = () => {
             <CheckBox
               setrememberMe={settwoStepAuth}
               rememberMe={twoStepAuth}
-              className={"text-text-form relative p-0"}
-              text={t("content.twoStepVerification.enable")}
+              className="text-text-form relative p-0"
+              text={t("twoStepVerification.enable")}
             />
 
             <Button
-              theme={"light_default_primary"}
-              type={"submit"}
+              theme="light_default_primary"
+              type="submit"
               disabled={isPending}
-              className={
-                "bg-primary-default w-50 disabled:cursor-not-allowed text-white rounded-2xl"
-              }
+              className="bg-primary-default w-50 disabled:cursor-not-allowed text-white rounded-2xl"
             >
-              {t("content.twoStepVerification.submit")}
+              {t("twoStepVerification.submit")}
             </Button>
           </div>
         </Form>

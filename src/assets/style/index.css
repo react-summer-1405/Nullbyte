@@ -781,14 +781,14 @@ html:not(.dark)::view-transition-new(root) {
 
 
 
-/* دکمه شناور مترجم */
+
 .gtranslate_wrapper .gt_float_switcher {
   background: transparent !important;
   box-shadow: none !important;
   border: none !important;
 }
 
-/* آیکون اختصاصی */
+
 .gtranslate_wrapper .gt_float_switcher .gt-selected {
   background-image: url("/LayeredTranslateStyleIcon.png") !important;
   background-repeat: no-repeat !important;
@@ -799,17 +799,17 @@ html:not(.dark)::view-transition-new(root) {
   height: 60px;
   cursor: pointer;
 }
-/* مخفی کردن پرچم */
+
 .gtranslate_wrapper .gt_float_switcher .gt-selected img {
   display: none !important;
 }
 
-/* مخفی کردن متن زبان */
+
 .gtranslate_wrapper .gt_float_switcher .gt-selected .gt-lang-code {
   display: none !important;
 }
 
-/* مخفی کردن فلش */
+
 .gtranslate_wrapper .gt_float_switcher .gt-selected .gt_float_switcher-arrow {
   display: none !important;
 }

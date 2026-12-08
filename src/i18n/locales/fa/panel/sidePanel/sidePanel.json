@@ -7,5 +7,10 @@
   "favoriteArticles": "مقالات مورد علاقه",
   "securitySettings": "تنظیمات امنیتی",
   "profile": "پروفایل",
-  "logout": "خروج از حساب"
+  "logout": "خروج از حساب",
+  "myComments":"نظرات من",
+  "multiAccount": "مدیریت حساب‌ها",
+  "assignments": "تکالیف"
+
+
 }

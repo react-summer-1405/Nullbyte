@@ -12,8 +12,7 @@ const SidePanel = () => {
   const direction = i18n.dir(i18n.language);
 
   const navLinkClass = ({ isActive }) =>
-    `w-57 h-14 rounded-full ${
-      isActive ? "bg-primary-default text-white" : ""
+    `w-57 h-14 rounded-full ${isActive ? "bg-primary-default text-white" : ""
     } justify-start px-5 items-center`;
 
   const iconClass = (isActive) =>
@@ -116,7 +115,39 @@ const SidePanel = () => {
               </Button>
             )}
           </NavLink>
-
+          <NavLink to="/usercomments" className={navLinkClass}>
+            {({ isActive }) => (
+              <Button>
+                <span>
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className={iconClass(isActive)}
+                  >
+                    <path
+                      d="M8 10H16M8 14H13"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M12 21C17.2467 21 21.5 16.7467 21.5 11.5C21.5 6.25329 17.2467 2 12 2C6.75329 2 2.5 6.25329 2.5 11.5C2.5 13.18 2.936 14.758 3.7 16.125L2.5 21.5L7.875 20.3C9.242 21.064 10.82 21.5 12 21.5"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <p className="focus:text-white text-[17px]">
+                  {t("myComments")}
+                </p>
+              </Button>
+            )}
+          </NavLink>
           <NavLink to="/userfavoritecourses" className={navLinkClass}>
             {({ isActive }) => (
               <Button>
@@ -135,7 +166,7 @@ const SidePanel = () => {
                     <path d="M20.5 17C19.1193 17 18 18.1193 18 19.5C18 20.8807 19.1193 22 20.5 22" strokeWidth="1.5" strokeLinecap="round" stroke="currentColor" />
                   </svg>
                 </span>
-                <p className="focus:text-white w-[140px] text-[17px]">{t("favoriteCourses")}</p>
+                <p className="focus:text-white w-[150px] text-[17px]">{t("favoriteCourses")}</p>
               </Button>
             )}
           </NavLink>
@@ -163,6 +194,74 @@ const SidePanel = () => {
             )}
           </NavLink>
 
+          
+          <NavLink to="/assignments" className={navLinkClass}>
+            {({ isActive }) => (
+              <Button>
+                <span>
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className={iconClass(isActive)}
+                  >
+                    <path d="M9 5h10a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2V5" />
+                    <path d="M5 5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2" />
+                    <path d="M9 9h8M9 13h8M9 17h5" />
+                  </svg>
+                </span>
+                <p className="focus:text-white text-[17px]">
+                  {t("assignments")}
+                </p>
+              </Button>
+            )}
+          </NavLink>
+
+          <NavLink to="/multiaccount" className={navLinkClass}>
+            {({ isActive }) => (
+              <Button>
+                <span>
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className={iconClass(isActive)}
+                  >
+                    <path
+                      d="M16 21V19C16 16.7909 14.2091 15 12 15H6C3.79086 15 2 16.7909 2 19V21"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    />
+                    <circle
+                      cx="9"
+                      cy="7"
+                      r="4"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                    />
+                    <path
+                      d="M19 8V14M16 11H22"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+
+                <p className="focus:text-white w-[170px] flex justify-start  text-[17px]">
+                  {t("multiAccount")}
+                </p>
+              </Button>
+            )}
+          </NavLink>
           <NavLink to="/twostepverify" className={navLinkClass}>
             {({ isActive }) => (
               <Button>

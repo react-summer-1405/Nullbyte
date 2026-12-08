@@ -58,7 +58,7 @@ function ChatBot() {
   return (
     <div className="fixed bottom-40 right-0 z-5000">
       {isOpen && (
-        <div className="mb-4 flex h-[450px] w-[400px] flex-col overflow-hidden rounded-2xl border border-neutral-stroke bg-background-carts shadow-2xl">
+        <div className="mb-4 flex h-[600px] w-[500px] flex-col overflow-hidden rounded-2xl border border-neutral-stroke bg-background-carts shadow-2xl">
           <div className="flex items-center justify-between bg-primary-default p-4 text-white">
             <div>
               <h3 className="font-semibold">
@@ -87,11 +87,10 @@ function ChatBot() {
             {messages.map((item, index) => (
               <div
                 key={index}
-                className={`max-w-[85%] rounded-xl p-3 ${
-                  item.sender === "user"
+                className={`max-w-[85%] rounded-xl p-3 ${item.sender === "user"
                     ? "self-start bg-primary-default text-white"
                     : "self-end bg-background-carts text-text shadow-sm"
-                }`}
+                  }`}
               >
                 {item.text}
               </div>

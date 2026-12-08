@@ -27,6 +27,9 @@ import UserFavoriteNews from "../../components/organism/panel/content/userFavori
 import UserReserved from "../../components/organism/panel/content/userReserved/UserReserved";
 import TwoStepVerify from "../../components/organism/panel/content/twiStepVerify/TwoStepVerify";
 import Payment from "../../components/organism/panel/content/payment/Payment";
+import MyComments from "../../components/organism/panel/content/myComments/MyComments";
+import MultiAccount from "../../components/organism/panel/content/multiAccount/MultiAccount";
+import Assignments from "../../components/organism/panel/content/assignments/Assignments";
 const Router = createBrowserRouter([
   { element: <Login />, path: "/login" },
   { element: <SignUp />, path: "/sendverifymessage" },
@@ -60,7 +63,9 @@ const Router = createBrowserRouter([
       { element: <TwoStepVerify />, path: "/twostepverify" },
       { element: <UserReserved />, path: "/userreserved" },
       { element: <Payment />, path: "/payment" },
-      // { element: <Profile />, path: "/profile" },
+      { element: <MyComments />, path: "/usercomments" },
+      { element: <MultiAccount />, path: "/multiaccount" },
+      { element: <Assignments />, path: "/assignments" },
     ],
   },
 
