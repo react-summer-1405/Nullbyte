@@ -226,3 +226,14 @@ export const getMyAccounts = async () => {
 
   return response.data;
 };
+
+
+
+export const getStudentHomeworkList = async () => {
+  const response = await apiClient.get(
+    "/Session/StudentHomeworkList"
+  );
+
+  return response.data;
+};
+
