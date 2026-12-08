@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import { Ticket } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const MobilePanelNav = () => {
@@ -78,7 +79,18 @@ const MobilePanelNav = () => {
           >
             {t("myComments")}
           </NavLink>
-
+<NavLink
+  to="/usertickets"
+  onClick={closeMenu}
+  className={({ isActive }) =>
+    `flex items-center gap-2 rounded-xl p-3 text-text-form hover:bg-light-gray ${
+      isActive ? "bg-primary-default text-white" : ""
+    }`
+  }
+>
+  <Ticket size={20} strokeWidth={1.5} />
+  تیکت‌های من
+</NavLink>
           <NavLink
             to="/assignments"
             onClick={closeMenu}

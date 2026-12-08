@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import Button from "../../../atom/button/Button";
 import Logo from "../../../atom/logo/logo";
+import { Ticket } from "lucide-react";
 
 const SidePanel = () => {
   const navigate = useNavigate();
@@ -221,7 +222,22 @@ const SidePanel = () => {
               </Button>
             )}
           </NavLink>
-
+<NavLink to="/usertickets" className={navLinkClass}>
+  {({ isActive }) => (
+    <Button>
+      <span>
+        <Ticket
+          size={24}
+          strokeWidth={1.5}
+          className={iconClass(isActive)}
+        />
+      </span>
+      <p className="focus:text-white text-[17px]">
+        تیکت‌های من
+      </p>
+    </Button>
+  )}
+</NavLink>
           <NavLink to="/multiaccount" className={navLinkClass}>
             {({ isActive }) => (
               <Button>
