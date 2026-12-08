@@ -224,3 +224,35 @@ export const deleteCourseFavorite = async (favoriteId) => {
   });
   return response.data;
 };
+
+export const addAccount = async (values) => {
+  const response = await apiClient.post(
+    "/v2/multiAccount/addAccount",
+    values
+  );
+
+  if (response.data?.success && response.data?.token) {
+    localStorage.setItem(
+      "token",
+      JSON.stringify(response.data.token)
+    );
+  }
+
+  return response.data;
+};
+
+
+export const activeAccount = async (id) => {
+  const response = await apiClient.patch(
+    `/v2/multiAccount/activeAccount/${id}`
+  );
+
+  if (response.data?.success && response.data?.token) {
+    localStorage.setItem(
+      "token",
+      JSON.stringify(response.data.token)
+    );
+  }
+
+  return response.data;
+};

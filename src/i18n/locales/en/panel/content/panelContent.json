@@ -124,17 +124,82 @@
       }
     },
     "twoStepVerification": {
-  "recoveryEmail": "Recovery Email",
-  "recoveryEmailPlaceholder": "Enter your recovery email",
-  "telegramUsername": "Telegram Username",
-  "telegramPlaceholder": "Enter your Telegram username",
-  "enable": "I want to enable two-step verification",
-  "submit": "Save Security Changes",
-  "error": "An error occurred. Please try again.",
-  "validation": {
-    "required": "This field is required",
-    "email": "Please enter a valid email address"
+      "recoveryEmail": "Recovery Email",
+      "recoveryEmailPlaceholder": "Enter your recovery email",
+      "telegramUsername": "Telegram Username",
+      "telegramPlaceholder": "Enter your Telegram username",
+      "enable": "I want to enable two-step verification",
+      "submit": "Save Security Changes",
+      "error": "An error occurred. Please try again.",
+      "validation": {
+        "required": "This field is required",
+        "email": "Please enter a valid email address"
+      }
+    },
+
+
+
+
+  "myComments": {
+    "title": "My Comments",
+    "loadError": "Failed to load comments.",
+    "retry": "Try Again",
+    "searchLabel": "Search Comments",
+    "searchPlaceholder": "Search...",
+    "contentType": "Content Type:",
+    "courses": "Courses",
+    "news": "News",
+    "deleteError": "Failed to delete the comment. Please try again.",
+    "columns": {
+      "title": "Title",
+      "details": "Details",
+      "status": "Status",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "noTitle": "Untitled",
+    "noDescription": "No description provided.",
+    "approved": "Approved",
+    "notApproved": "Not Approved",
+    "registered": "Submitted",
+    "viewCourse": "View Course",
+    "viewNews": "View News",
+    "delete": "Delete Comment",
+    "newsDeleteUnavailable": "Deleting news comments is not available yet.",
+    "empty": {
+      "title": "No comments found",
+      "search": "Try changing your search term.",
+      "courses": "You haven't posted any course comments yet.",
+      "news": "You haven't posted any news comments yet."
+    }
+  },
+    "assignments": {
+    "title": "Assignments",
+    "search": "Search assignments...",
+    "allGroups": "All groups",
+    "allStatuses": "All statuses",
+    "columns": {
+      "title": "Title",
+      "description": "Description",
+      "group": "Group",
+      "dueDate": "Due date",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "pending": "Pending",
+      "submitted": "Submitted",
+      "approved": "Approved"
+    },
+    "view": "View",
+    "close": "Close",
+    "empty": "No assignments found.",
+    "total": "Total assignments",
+    "clearFilters": "Clear filters"
   }
-}
+
+
+
+
   }
 }

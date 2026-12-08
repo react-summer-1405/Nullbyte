@@ -7,5 +7,9 @@
   "favoriteArticles": "Favorite Articles",
   "securitySettings": "Security Settings",
   "profile": "Profile",
-  "logout": "Log Out"
+  "logout": "Log Out",
+  "myComments":"myComments",
+  "multiAccount": "Account Management",
+  "assignments": "Assignments"
+
 }

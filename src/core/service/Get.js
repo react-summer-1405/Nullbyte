@@ -201,3 +201,28 @@ export const getUserPaylist = async (values) => {
   const response = apiClient.get("/CoursePayment/StudentUserPayList", values);
   return response.data;
 };
+
+
+
+export const getMyCoursesComments = async () => {
+  const response = await apiClient.get(
+    "/SharePanel/GetMyCoursesComments"
+  );
+
+  return response.data;
+};
+
+export const getMyNewsComments = async () => {
+  const response = await apiClient.get(
+    "/SharePanel/GetMyNewsComments"
+  );
+
+  return response.data;
+};
+
+
+export const getMyAccounts = async () => {
+  const response = await apiClient.get("/v2/multiAccount/myAccounts");
+
+  return response.data;
+};
