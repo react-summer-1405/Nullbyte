@@ -1,3 +1,4 @@
+
 import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "../../layouts/MainLayout";
 import Login from "../../pages/authentication/login/Login";
@@ -15,9 +16,7 @@ import ContractUs from "../../pages/contractUs/ContractUs";
 import Skeleton from "../../components/organism/courses/skeleton/Skeleton";
 import TeachersList from "../../pages/teachersList/TeachersList";
 import NewsDetail from "../../pages/NewsDetail";
-
 import Profile from "../../components/organism/profile/Profile";
-
 import TeacherDetails from "../../pages/teacherDetails/TeacherDetails";
 import PanelLayout from "../../layouts/panel/PanelLayout";
 import Dashboard from "../../components/organism/panel/content/dashboard/Dashboard";
@@ -27,6 +26,11 @@ import UserFavoriteNews from "../../components/organism/panel/content/userFavori
 import UserReserved from "../../components/organism/panel/content/userReserved/UserReserved";
 import TwoStepVerify from "../../components/organism/panel/content/twiStepVerify/TwoStepVerify";
 import Payment from "../../components/organism/panel/content/payment/Payment";
+
+import UserTickets from "../../pages/panelTickets/UserTickets";
+import CreateTicket from "../../pages/panelTickets/CreateTicket";
+import TicketChat from "../../pages/panelTickets/TicketChat";
+
 const Router = createBrowserRouter([
   { element: <Login />, path: "/login" },
   { element: <SignUp />, path: "/sendverifymessage" },
@@ -50,7 +54,6 @@ const Router = createBrowserRouter([
   },
   {
     element: <PanelLayout />,
-
     children: [
       { element: <Dashboard />, path: "/dashboard" },
       { element: <UserCourses />, path: "/usercourses" },
@@ -60,10 +63,11 @@ const Router = createBrowserRouter([
       { element: <TwoStepVerify />, path: "/twostepverify" },
       { element: <UserReserved />, path: "/userreserved" },
       { element: <Payment />, path: "/payment" },
-      // { element: <Profile />, path: "/profile" },
+      { element: <UserTickets />, path: "/usertickets" },
+      { element: <CreateTicket />, path: "/createticket" },
+      { element: <TicketChat />, path: "/userticket/:id" },
     ],
   },
-
   { element: <ErrorPage />, path: "*" },
   { element: <CoursesList />, path: "/courses" },
   { element: <ContractUs />, path: "/contractus" },

@@ -1,6 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import Button from "../../../atom/button/Button";
 import Logo from "../../../atom/logo/logo";
+import { Ticket } from "lucide-react";
 
 const SidePanel = () => {
   const navigate = useNavigate();
@@ -265,6 +266,19 @@ const SidePanel = () => {
                 </svg>
               </span>
               <p className="focus:text-white  text-[18px]">علاقه مندی مقالات</p>
+            </Button>
+          </NavLink>
+          <NavLink
+            to="/usertickets"
+            className={({ isActive }) =>
+              `w-57 h-14 rounded-full ${isActive ? "bg-primary-default text-white" : ""} justify-start px-5 items-center`
+            }
+          >
+            <Button>
+              <span>
+                <Ticket size={24} strokeWidth={1.5} />
+              </span>
+              <p className="focus:text-white text-[18px]">تیکت‌های من</p>
             </Button>
           </NavLink>
           <NavLink
