@@ -1,0 +1,20 @@
+{
+  "teacherBio": {
+    "title": "Biography",
+    "paragraph1": "I am a front-end developer and a template designer for RTL websites. I have a strong passion for UI effects, animations, and creating visually engaging and dynamic user experiences.",
+    "paragraph2": "I am a front-end developer and a template designer for RTL websites. I have a strong passion for UI effects, animations, and creating visually engaging and dynamic user experiences. I enjoy working with user interfaces, animations, and building interactive and visually appealing experiences."
+  },
+  "teacherBioCard": {
+  "teacherImage": "Teacher Image",
+  "courseCount": "Number of Courses",
+  "experience": "Experience",
+  "experienceValue": "15+ Years",
+  "favoriteLanguage": "Favorite Language",
+  "socialNetworks": "Social Networks"
+},
+
+  "teacherContent": {
+    "title": "Teacher's Courses"
+  }
+
+}

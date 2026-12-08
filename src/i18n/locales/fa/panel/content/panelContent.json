@@ -1,0 +1,205 @@
+
+{
+  "content": {
+    "greeting": "سلام",
+    "newUser": "کاربر جدید",
+    "stats": {
+      "myCourses": "دوره‌های من",
+      "reserved": "دوره‌های رزرو شده",
+      "watchTime": "زمان تماشا"
+    },
+    "latestNews": "آخرین اخبار و مقالات",
+    "profileCompletion": "تکمیل پروفایل",
+    "price": "قیمت",
+    "currency": "تومان",
+    "payment": {
+      "title": "پرداخت‌های من",
+      "notFound": "موردی یافت نشد",
+      "courseName": "نام دوره",
+      "approved": "تأیید شده",
+      "notApproved": "تأیید نشده",
+      "pay": "پرداخت"
+    },
+    "userCourses": {
+      "title": "دوره‌های من",
+      "empty": "شما هنوز دوره‌ای ندارید",
+      "viewCourses": "مشاهده لیست دوره‌ها",
+      "view": "مشاهده"
+    },
+    "favoriteCourses": {
+      "title": "دوره‌های مورد علاقه",
+      "empty": "دوره‌ای یافت نشد",
+      "viewCourses": "مشاهده لیست دوره‌ها",
+      "startLearning": "شروع یادگیری",
+      "success": "دوره با موفقیت از علاقه‌مندی‌ها حذف شد. ✅",
+      "error": "خطایی هنگام حذف دوره از علاقه‌مندی‌ها رخ داد. ❌",
+      "loading": "در حال ارسال..."
+    },
+    "favoriteNews": {
+      "title": "مقالات مورد علاقه",
+      "empty": "مقاله‌ای یافت نشد",
+      "viewNews": "مشاهده لیست مقالات",
+      "success": "مقاله با موفقیت از علاقه‌مندی‌ها حذف شد. ✅",
+      "error": "خطایی هنگام حذف مقاله از علاقه‌مندی‌ها رخ داد. ❌",
+      "loading": "در حال ارسال..."
+    },
+    "profile": {
+      "tabs": {
+        "personalInfo": "اطلاعات شخصی",
+        "profileImage": "تصویر پروفایل",
+        "address": "آدرس محل سکونت",
+        "links": "لینک‌ها"
+      },
+      "imageAlt": "تصویر پروفایل",
+      "userName": "نام کاربر",
+      "student": "دانشجو",
+      "notRegistered": "ثبت نشده",
+      "aboutMe": "درباره من",
+      "noDescription": "هنوز توضیحاتی ثبت نشده است.",
+      "fields": {
+        "firstName": "نام",
+        "lastName": "نام خانوادگی",
+        "phoneNumber": "شماره تلفن",
+        "nationalCode": "کد ملی",
+        "email": "ایمیل",
+        "birthDay": "تاریخ تولد",
+        "homeAddress": "آدرس محل سکونت",
+        "gender": "جنسیت",
+        "residenceAddress": "آدرس منزل",
+        "linkedin": "لینک لینکدین",
+        "telegram": "لینک تلگرام"
+      },
+      "placeholders": {
+        "firstName": "نام خود را وارد کنید",
+        "lastName": "نام خانوادگی خود را وارد کنید",
+        "aboutMe": "درباره خودتان بنویسید",
+        "phoneNumber": "شماره تلفن خود را وارد کنید",
+        "nationalCode": "کد ملی خود را وارد کنید",
+        "email": "ایمیل خود را وارد کنید",
+        "homeAddress": "آدرس محل سکونت خود را وارد کنید",
+        "mapAddress": "موقعیت مکانی خود را روی نقشه انتخاب کنید",
+        "linkedin": "لینک لینکدین",
+        "telegram": "لینک تلگرام"
+      },
+      "gender": {
+        "female": "زن",
+        "male": "مرد"
+      },
+      "selectImage": "تصویر مورد نظر خود را انتخاب کنید",
+      "addImage": "افزودن تصویر",
+      "deleteImage": "حذف تصویر",
+      "selectingImage": "در حال انتخاب تصویر...",
+      "uploadingImage": "در حال بارگذاری تصویر...",
+      "uploadError": "خطایی هنگام بارگذاری تصویر رخ داد.",
+      "selectError": "خطایی هنگام انتخاب تصویر رخ داد.",
+      "selectSuccess": "تصویر پروفایل با موفقیت تغییر کرد.",
+      "selectedAddress": "آدرس انتخاب‌شده",
+      "submitting": "در حال ذخیره...",
+      "submit": "اعمال تغییرات",
+      "completionTitle": "تکمیل پروفایل",
+      "loading": "در حال دریافت اطلاعات قبلی...",
+      "loadError": "دریافت اطلاعات قبلی امکان‌پذیر نیست."
+    },
+    "userReserved": {
+      "title": "رزروهای من",
+      "empty": "شما هنوز دوره‌ای ندارید",
+      "viewCourses": "مشاهده لیست دوره‌ها",
+      "startLearning": "شروع یادگیری",
+      "success": "دوره انتخاب‌شده با موفقیت حذف شد."
+    },
+    "changePassword": {
+      "oldPassword": "رمز عبور فعلی",
+      "oldPasswordPlaceholder": "رمز عبور فعلی خود را وارد کنید",
+      "newPassword": "رمز عبور جدید",
+      "newPasswordPlaceholder": "رمز عبور جدید خود را وارد کنید",
+      "repeatPassword": "تکرار رمز عبور جدید",
+      "repeatPasswordPlaceholder": "رمز عبور جدید خود را مجدداً وارد کنید",
+      "submit": "تغییر رمز عبور",
+      "pleaseWait": "لطفاً صبر کنید...",
+      "validation": {
+        "required": "وارد کردن این فیلد الزامی است",
+        "min": "رمز عبور باید حداقل ۸ کاراکتر باشد",
+        "english": "لطفاً از حروف انگلیسی استفاده کنید",
+        "match": "رمزهای عبور با یکدیگر مطابقت ندارند"
+      }
+    },
+    "twoStepVerification": {
+      "recoveryEmail": "ایمیل بازیابی",
+      "recoveryEmailPlaceholder": "ایمیل بازیابی خود را وارد کنید",
+      "telegramUsername": "نام کاربری تلگرام",
+      "telegramPlaceholder": "نام کاربری تلگرام خود را وارد کنید",
+      "enable": "می‌خواهم تأیید دو مرحله‌ای را فعال کنم",
+      "submit": "ذخیره تغییرات امنیتی",
+      "error": "خطایی رخ داد. لطفاً دوباره تلاش کنید.",
+      "validation": {
+        "required": "وارد کردن این فیلد الزامی است",
+        "email": "لطفاً یک آدرس ایمیل معتبر وارد کنید"
+      }
+    },
+
+
+  
+
+  "myComments": {
+    "title": "نظرات من",
+    "loadError": "دریافت نظرات با مشکل مواجه شد.",
+    "retry": "تلاش مجدد",
+    "searchLabel": "جستجو در دیدگاه‌ها",
+    "searchPlaceholder": "جستجو کنید...",
+    "contentType": "نوع محتوا:",
+    "courses": "دوره‌ها",
+    "news": "اخبار",
+    "deleteError": "حذف نظر با مشکل مواجه شد. لطفاً دوباره تلاش کنید.",
+    "columns": {
+      "title": "عنوان",
+      "details": "جزئیات",
+      "status": "وضعیت",
+      "date": "تاریخ",
+      "actions": "عملیات"
+    },
+    "noTitle": "بدون عنوان",
+    "noDescription": "توضیحاتی ثبت نشده است.",
+    "approved": "تأیید شده",
+    "notApproved": "تأیید نشده",
+    "registered": "ثبت شده",
+    "viewCourse": "مشاهده دوره",
+    "viewNews": "مشاهده خبر",
+    "delete": "حذف نظر",
+    "newsDeleteUnavailable": "حذف نظر اخبار هنوز متصل نشده است",
+    "empty": {
+      "title": "نظری پیدا نشد",
+      "search": "عبارت جستجو را تغییر دهید.",
+      "courses": "هنوز نظری برای دوره‌ها ثبت نکرده‌اید.",
+      "news": "هنوز نظری برای اخبار ثبت نکرده‌اید."
+    }
+  },
+    "assignments": {
+    "title": "تکالیف",
+    "search": "جستجوی تکالیف...",
+    "allGroups": "همه گروه‌ها",
+    "allStatuses": "همه وضعیت‌ها",
+    "columns": {
+      "title": "عنوان",
+      "description": "توضیحات",
+      "group": "گروه",
+      "dueDate": "تاریخ تحویل",
+      "status": "وضعیت",
+      "actions": "عملیات"
+    },
+    "status": {
+      "pending": "در انتظار انجام",
+      "submitted": "ارسال شده",
+      "approved": "تأیید شده"
+    },
+    "view": "مشاهده",
+    "close": "بستن",
+    "empty": "تکلیفی با این مشخصات پیدا نشد.",
+    "total": "تعداد تکالیف",
+    "clearFilters": "پاک کردن فیلترها"
+  }
+
+
+
+
+  }
+}

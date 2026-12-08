@@ -1,0 +1,15 @@
+{
+  "dashboard": "Dashboard",
+  "myCourses": "My Courses",
+  "myReservations": "My Reservations",
+  "myPayments": "My Payments",
+  "favoriteCourses": "Favorite Courses",
+  "favoriteArticles": "Favorite Articles",
+  "securitySettings": "Security Settings",
+  "profile": "Profile",
+  "logout": "Log Out",
+  "myComments":"myComments",
+  "multiAccount": "Account Management",
+  "assignments": "Assignments"
+
+}

@@ -1,28 +1,56 @@
+
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+
 import useCourses from "../../../../core/hooks/useCourses";
 import ItemCardSkeleton from "../../../molecule/courseCards/ItemCardSkeleton";
 import SliderCardSkeleton from "../../../molecule/courseCards/SliderCardSkeleton";
 import CourseCard from "../../../molecule/courseCards/CourseCard";
 import CoursesItemsCard from "../../../molecule/courseCards/CoursesItemsCard";
 import SectionHeader from "../SectionHeader";
+
 import { Link } from "react-router-dom";
 
 import "swiper/css";
 import "swiper/css/pagination";
+
 import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 export default function NewCoursesSection() {
+  const { t } = useTranslation("newCoursesSection");
+
   const { data, isPending, isError } = useCourses();
 
+  const [sliderKey, setSliderKey] = useState(0);
+
   const courses = data?.courseFilterDtos ?? [];
+
+  useEffect(() => {
+    const refreshSlider = () => {
+      setSliderKey((prev) => prev + 1);
+    };
+
+    window.addEventListener(
+      "refresh-courses-slider",
+      refreshSlider
+    );
+
+    return () => {
+      window.removeEventListener(
+        "refresh-courses-slider",
+        refreshSlider
+      );
+    };
+  }, []);
 
   return (
     <section className="w-full bg-background-default px-5 pt-15 sm:pt-10 lg:pt-10">
       <div className="flex w-full flex-col items-center gap-4">
         <div className="h-[103px] w-full max-w-141">
           <SectionHeader
-            title="جدیدترین دوره های آنلاین"
-            description="محبوب ترین دوره های آموزشی نویسندگان متخصص ما را بررسی کنید."
+            title={t("title")}
+            description={t("description")}
           />
         </div>
 
@@ -31,11 +59,11 @@ export default function NewCoursesSection() {
             <SliderCardSkeleton />
           ) : (
             <Swiper
+              key={sliderKey}
               modules={[Autoplay, Pagination]}
               slidesPerView={1}
               spaceBetween={20}
               loop={true}
-              key={courses.length}
               speed={800}
               autoplay={{
                 delay: 2500,
@@ -55,7 +83,9 @@ export default function NewCoursesSection() {
                   >
                     <CourseCard
                       title={course.title}
-                      description={course.miniDescribe || course.describe}
+                      description={
+                        course.miniDescribe || course.describe
+                      }
                       price={course.cost}
                       newPrice={course.cost}
                       image={
@@ -71,7 +101,7 @@ export default function NewCoursesSection() {
           )}
         </div>
 
-        <div className="mt-12 hidden w-[95%] grid-cols-1 justify-items-center gap-8 gap-y-14 max-[600px]:grid lg:grid-cols-3 sm:grid-cols-1">
+        <div className="mt-12 p-5 hidden w-[95%] grid-cols-1 justify-items-center gap-8 gap-y-14 max-[600px]:grid lg:grid-cols-3 sm:grid-cols-1">
           {isPending || isError
             ? Array.from({ length: 3 }).map((_, index) => (
                 <ItemCardSkeleton key={index} />
@@ -88,7 +118,8 @@ export default function NewCoursesSection() {
                     description={course.describe}
                     teacher={course.teacherName}
                     image={
-                      course.tumbImageAddress || course.imageAddress
+                      course.tumbImageAddress ||
+                      course.imageAddress
                     }
                     views={course.currentRegistrants}
                     price={course.cost}

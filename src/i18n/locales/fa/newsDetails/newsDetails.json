@@ -1,0 +1,82 @@
+
+{
+  "aboutNews": {
+    "imageAlt": "تصویر خبر",
+    "addToFavorite": "افزودن به علاقه‌مندی‌ها",
+    "removeFromFavorite": "حذف از علاقه‌مندی‌ها",
+    "like": "لایک",
+    "dislike": "دیسلایک",
+    "loading": "در حال ارسال...",
+    "likeSuccess": "لایک با موفقیت ثبت شد.",
+    "dislikeSuccess": "دیسلایک با موفقیت ثبت شد.",
+    "favoriteAdded": "خبر به علاقه‌مندی‌ها اضافه شد.",
+    "favoriteRemoved": "خبر از علاقه‌مندی‌ها حذف شد.",
+    "likeError": "ثبت لایک با خطا مواجه شد.",
+    "dislikeError": "ثبت دیسلایک با خطا مواجه شد.",
+    "favoriteError": "عملیات علاقه‌مندی با خطا مواجه شد.",
+    "loadError": "دریافت اطلاعات خبر با خطا مواجه شد."
+  },
+  "comments": {
+    "title": "نظرات",
+    "sendNewComment": "ارسال دیدگاه جدید",
+    "commentTitle": "عنوان دیدگاه",
+    "commentText": "متن دیدگاه خود را بنویسید...",
+    "cancel": "انصراف",
+    "submitComment": "ثبت دیدگاه",
+    "sending": "در حال ارسال...",
+    "noComments": "هنوز نظری ثبت نشده است.",
+    "commentRequired": "لطفاً عنوان و متن دیدگاه را وارد کن.",
+    "commentSuccess": "دیدگاه با موفقیت ثبت شد.",
+    "commentError": "ثبت دیدگاه با خطا مواجه شد.",
+    "likeRemoved": "لایک کامنت برداشته شد.",
+    "likeSuccess": "لایک کامنت با موفقیت ثبت شد.",
+    "likeError": "ثبت لایک کامنت با خطا مواجه شد.",
+    "dislikeRemoved": "دیسلایک کامنت برداشته شد.",
+    "dislikeSuccess": "دیسلایک کامنت با موفقیت ثبت شد.",
+    "dislikeError": "ثبت دیسلایک کامنت با خطا مواجه شد.",
+    "reply": "پاسخ",
+    "replyText": "پاسخ خود را بنویسید...",
+    "submitReply": "ارسال پاسخ",
+    "replyRequired": "لطفاً متن پاسخ را بنویس.",
+    "replySuccess": "پاسخ با موفقیت ثبت شد.",
+    "replyError": "ثبت پاسخ با خطا مواجه شد.",
+    "loadingReplies": "در حال دریافت پاسخ‌ها...",
+    "repliesError": "دریافت پاسخ‌ها با خطا مواجه شد.",
+    "commentsError": "دریافت نظرات با خطا مواجه شد.",
+    "user": "کاربر",
+    "like": "لایک",
+    "dislike": "دیسلایک",
+    "showLess": "نمایش کمتر",
+    "showMore": "مشاهده بیشتر"
+  },
+
+"newsDescription": {
+  "title": "توضیحات",
+  "noDescription": "توضیحاتی برای این خبر ثبت نشده است.",
+  "showLess": "نمایش کمتر",
+  "showMore": "نمایش بیشتر"
+},
+"sideBar": {
+  "views": "بازدید",
+  "publishDate": "تاریخ انتشار",
+  "notSpecified": "مشخص نشده",
+  "authorImage": "تصویر نویسنده",
+  "newsAuthor": "نویسنده خبر",
+  "usersRating": "امتیاز کاربران به خبر",
+  "points": "امتیاز",
+  "yourRating": "امتیاز شما به این خبر",
+  "outOf5": "از 5",
+  "submitting": "در حال ثبت...",
+  "ratingSubmitted": "امتیاز شما ثبت شده",
+  "submitRating": "ثبت امتیاز",
+  "ratingSuccess": "امتیاز شما با موفقیت ثبت شد.",
+  "alreadyRated": "شما قبلاً برای این خبر امتیاز ثبت کرده‌اید.",
+  "ratingError": "ثبت امتیاز با خطا مواجه شد.",
+  "selectRating": "لطفاً ابتدا امتیاز خود را انتخاب کنید."
+},
+"similarNews": {
+  "title": "اخبار مشابه",
+  "empty": "خبر مشابهی از این نویسنده پیدا نشد."
+}
+
+}

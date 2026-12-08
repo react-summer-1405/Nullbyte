@@ -1,9 +1,16 @@
+
+import { useTranslation } from "react-i18next";
+
 const Sub = () => {
+  const { t } = useTranslation("teachersSub");
+
   return (
     <div className="flex gap-4 items-center max-sm:hidden flex-col w-141 h-44">
       <div className="flex flex-col justify-center">
         <div className="relative">
-          <p className="text-[32px] text-text-header font-bold">رهبری ما</p>
+          <p className="text-[32px] text-text-header font-bold">
+            {t("title")}
+          </p>
         </div>
 
         <div>
@@ -27,10 +34,7 @@ const Sub = () => {
 
       <div className="relative w-full h-24">
         <p className="w-full h-24 text-text-neutral dark:text-white">
-          مدیران ما با الگو گرفتن و راهنمایی ما را برای انجام کارهای بزرگ هر روز
-          راهنمایی می کنند. با تجربه در سراسر صنایع، وسعت و عمق تخصص آنها ما را
-          قادر می سازد تا مشکلات را حل کنیم، چشم انداز خود را درک کنیم و به
-          مشتریان خود و یکدیگر خدمات بهتری ارائه دهیم.
+          {t("description")}
         </p>
       </div>
     </div>

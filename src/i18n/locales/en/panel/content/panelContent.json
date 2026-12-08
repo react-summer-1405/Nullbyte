@@ -1,0 +1,205 @@
+
+{
+  "content": {
+    "greeting": "Hello",
+    "newUser": "New User",
+    "stats": {
+      "myCourses": "My Courses",
+      "reserved": "Reserved",
+      "watchTime": "Watch Time"
+    },
+    "latestNews": "Latest News & Articles",
+    "profileCompletion": "Profile Completion",
+    "price": "Price",
+    "currency": "Toman",
+    "payment": {
+      "title": "My Payments",
+      "notFound": "No items found",
+      "courseName": "Course Name",
+      "approved": "Approved",
+      "notApproved": "Not Approved",
+      "pay": "Pay"
+    },
+    "userCourses": {
+      "title": "My Courses",
+      "empty": "You don't have any courses",
+      "viewCourses": "View Course List",
+      "view": "View"
+    },
+    "favoriteCourses": {
+      "title": "Favorite Courses",
+      "empty": "You don't have any courses",
+      "viewCourses": "View Course List",
+      "startLearning": "Start Learning",
+      "success": "Course successfully removed from favorites. ✅",
+      "error": "An error occurred while removing the course from favorites. ❌",
+      "loading": "Sending..."
+    },
+    "favoriteNews": {
+      "title": "Favorite Articles",
+      "empty": "No articles found",
+      "viewNews": "View Articles List",
+      "success": "Article successfully removed from favorites. ✅",
+      "error": "An error occurred while removing the article from favorites. ❌",
+      "loading": "Sending..."
+    },
+    "profile": {
+      "tabs": {
+        "personalInfo": "Personal Information",
+        "profileImage": "Profile Picture",
+        "address": "Residential Address",
+        "links": "Links"
+      },
+      "imageAlt": "Profile picture",
+      "userName": "User Name",
+      "student": "Student",
+      "notRegistered": "Not registered",
+      "aboutMe": "About Me",
+      "noDescription": "No description has been added yet.",
+      "fields": {
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "phoneNumber": "Phone Number",
+        "nationalCode": "National Code",
+        "email": "Email",
+        "birthDay": "Date of Birth",
+        "homeAddress": "Residential Address",
+        "gender": "Gender",
+        "residenceAddress": "Home Address",
+        "linkedin": "LinkedIn Link",
+        "telegram": "Telegram Link"
+      },
+      "placeholders": {
+        "firstName": "Enter your first name",
+        "lastName": "Enter your last name",
+        "aboutMe": "Write something about yourself",
+        "phoneNumber": "Enter your phone number",
+        "nationalCode": "Enter your national code",
+        "email": "Enter your email",
+        "homeAddress": "Enter your residential address",
+        "mapAddress": "Select your location on the map",
+        "linkedin": "LinkedIn link",
+        "telegram": "Telegram link"
+      },
+      "gender": {
+        "female": "Female",
+        "male": "Male"
+      },
+      "selectImage": "Select your desired picture",
+      "addImage": "Add Picture",
+      "deleteImage": "Delete Picture",
+      "selectingImage": "Selecting picture...",
+      "uploadingImage": "Uploading picture...",
+      "uploadError": "An error occurred while uploading the picture.",
+      "selectError": "An error occurred while selecting the picture.",
+      "selectSuccess": "Profile picture changed successfully.",
+      "selectedAddress": "Selected Address",
+      "submitting": "Saving...",
+      "submit": "Apply Changes",
+      "completionTitle": "Profile Completion",
+      "loading": "Loading previous information...",
+      "loadError": "Unable to retrieve previous information."
+    },
+    "userReserved": {
+      "title": "My Reservations",
+      "empty": "You don't have any courses",
+      "viewCourses": "View Course List",
+      "startLearning": "Start Learning",
+      "success": "The selected course was successfully removed."
+    },
+    "changePassword": {
+      "oldPassword": "Current Password",
+      "oldPasswordPlaceholder": "Enter your current password",
+      "newPassword": "New Password",
+      "newPasswordPlaceholder": "Enter your new password",
+      "repeatPassword": "Repeat New Password",
+      "repeatPasswordPlaceholder": "Enter your new password again",
+      "submit": "Change Password",
+      "pleaseWait": "Please wait...",
+      "validation": {
+        "required": "This field is required",
+        "min": "Password must be at least 8 characters",
+        "english": "Please use English characters",
+        "match": "Passwords do not match"
+      }
+    },
+    "twoStepVerification": {
+      "recoveryEmail": "Recovery Email",
+      "recoveryEmailPlaceholder": "Enter your recovery email",
+      "telegramUsername": "Telegram Username",
+      "telegramPlaceholder": "Enter your Telegram username",
+      "enable": "I want to enable two-step verification",
+      "submit": "Save Security Changes",
+      "error": "An error occurred. Please try again.",
+      "validation": {
+        "required": "This field is required",
+        "email": "Please enter a valid email address"
+      }
+    },
+
+
+
+
+  "myComments": {
+    "title": "My Comments",
+    "loadError": "Failed to load comments.",
+    "retry": "Try Again",
+    "searchLabel": "Search Comments",
+    "searchPlaceholder": "Search...",
+    "contentType": "Content Type:",
+    "courses": "Courses",
+    "news": "News",
+    "deleteError": "Failed to delete the comment. Please try again.",
+    "columns": {
+      "title": "Title",
+      "details": "Details",
+      "status": "Status",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "noTitle": "Untitled",
+    "noDescription": "No description provided.",
+    "approved": "Approved",
+    "notApproved": "Not Approved",
+    "registered": "Submitted",
+    "viewCourse": "View Course",
+    "viewNews": "View News",
+    "delete": "Delete Comment",
+    "newsDeleteUnavailable": "Deleting news comments is not available yet.",
+    "empty": {
+      "title": "No comments found",
+      "search": "Try changing your search term.",
+      "courses": "You haven't posted any course comments yet.",
+      "news": "You haven't posted any news comments yet."
+    }
+  },
+    "assignments": {
+    "title": "Assignments",
+    "search": "Search assignments...",
+    "allGroups": "All groups",
+    "allStatuses": "All statuses",
+    "columns": {
+      "title": "Title",
+      "description": "Description",
+      "group": "Group",
+      "dueDate": "Due date",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "pending": "Pending",
+      "submitted": "Submitted",
+      "approved": "Approved"
+    },
+    "view": "View",
+    "close": "Close",
+    "empty": "No assignments found.",
+    "total": "Total assignments",
+    "clearFilters": "Clear filters"
+  }
+
+
+
+
+  }
+}

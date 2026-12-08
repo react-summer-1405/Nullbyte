@@ -1,13 +1,17 @@
+
 import SectionHeader from "../SectionHeader";
+import { useTranslation } from "react-i18next";
 
 export default function YourRoadmap() {
+  const { t } = useTranslation("yourRoadmap");
+
   return (
     <section className="pt-5 pb-10 sm:pt-3 lg:pt-5">
       <div className="mx-auto mt-10 flex w-full max-w-328 flex-col items-center justify-center">
         <div className="mx-auto w-full max-w-141 px-6">
           <SectionHeader
-            title="نقشه راه شما"
-            description="ما اینجا هستیم تا به شما کمک کنیم راه خود را پیدا کنید"
+            title={t("title")}
+            description={t("description")}
             img={true}
           />
         </div>
@@ -27,7 +31,7 @@ export default function YourRoadmap() {
             </div>
 
             <p className="text-center text-[12px] text-[#909090]">
-              برای شروع باید از زبان های مارکاپ استفاده کرد و بعد وارده استایل دهی شد
+              {t("descriptionText")}
             </p>
           </div>
 
@@ -39,7 +43,7 @@ export default function YourRoadmap() {
             </div>
 
             <p className="text-center text-[12px] text-[#909090]">
-              برای شروع باید از زبان های مارکاپ استفاده کرد و بعد وارده استایل دهی شد
+              {t("descriptionText")}
             </p>
           </div>
 
@@ -54,7 +58,7 @@ export default function YourRoadmap() {
             </div>
 
             <p className="w-full text-center text-[12px] text-[#909090]">
-              برای شروع باید از زبان های مارکاپ استفاده کرد و بعد وارده استایل دهی شد
+              {t("descriptionText")}
             </p>
           </div>
 
@@ -72,7 +76,7 @@ export default function YourRoadmap() {
             </div>
 
             <p className="w-full text-center text-[12px] text-[#909090]">
-              برای شروع باید از زبان های مارکاپ استفاده کرد و بعد وارده استایل دهی شد
+              {t("descriptionText")}
             </p>
           </div>
         </div>

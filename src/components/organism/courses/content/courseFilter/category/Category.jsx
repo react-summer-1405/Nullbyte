@@ -1,3 +1,4 @@
+
 import useTechnologies from "../../../../../../core/hooks/useTechnologies";
 import CheckBox from "../../../../../atom/codeInput/CheckBox";
 import FilterHeader from "../../../../../molecule/filterHeaderSection/FilterHeader";
@@ -6,8 +7,11 @@ import SearchBar from "../searchBar/SearchBar";
 import { useDispatch } from "react-redux";
 import { setRowsOfPage } from "../../../../../store/courses/CoursesStateManagment";
 import Button from "../../../../../atom/button/Button";
+import { useTranslation } from "react-i18next";
 
 const Category = () => {
+  const { t } = useTranslation("courseFilters");
+
   const [open, setopen] = useState(true);
   const [checkedIds, setCheckedIds] = useState([]);
   const [open2, setopen2] = useState(false);
@@ -49,8 +53,8 @@ const Category = () => {
           console.log("open2 is:", open2);
         }}
       >
-        <FilterHeader open={open} text={"دسته بندی"} />
-        <SearchBar text={"جستجوی تکنولوژی"} />
+        <FilterHeader open={open} text={t("category.title")} />
+        <SearchBar text={t("category.searchPlaceholder")} />
       </div>
 
       <div className={`${open2 ? "max-h-500" : ""} max-h-35 overflow-hidden`}>
@@ -88,7 +92,9 @@ const Category = () => {
         className={"cursor-pointer duration-500"}
       >
         <p className="text-primary-default">
-          {open2 ? "نمایش کمتر" : "نمایش بیشتر"}
+          {open2
+            ? t("category.showLess")
+            : t("category.showMore")}
         </p>
       </Button>
     </div>

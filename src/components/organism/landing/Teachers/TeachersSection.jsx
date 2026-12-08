@@ -1,3 +1,6 @@
+
+import { useTranslation } from "react-i18next";
+
 import useTeachers from "../../../../core/hooks/useTeachers";
 import Button from "../../../atom/button/Button";
 import TeacherCard from "../../../molecule/teacherCard/TeacherCard";
@@ -6,6 +9,8 @@ import SectionHeader from "../SectionHeader";
 import { Link } from "react-router-dom";
 
 export default function TeachersSection() {
+  const { t } = useTranslation("teachersSection");
+
   const { data, isPending, isError, error } = useTeachers();
 
   const teachers = Array.isArray(data) ? data : [];
@@ -16,7 +21,7 @@ export default function TeachersSection() {
     return (
       <section className="w-full bg-background-default px-5 pt-20 lg:px-16">
         <p className="text-center">
-          دریافت اطلاعات اساتید با خطا مواجه شد.
+          {t("error")}
         </p>
       </section>
     );
@@ -27,8 +32,8 @@ export default function TeachersSection() {
       <div className="mx-auto mt-5 flex w-full max-w-328 flex-col items-center bg-background-default">
         <div className="mx-auto w-full max-w-141 px-6">
           <SectionHeader
-            title="اساتید برتر"
-            description="کلاس های مسترلایف توسط رهبران صنعت آموزش داده می شود که هیجان زده هستند ابزارها، تکنیک ها و سفرهای حرفه ای خود را با شما به اشتراک بگذارند."
+            title={t("title")}
+            description={t("description")}
             img={false}
           />
         </div>
@@ -54,7 +59,7 @@ export default function TeachersSection() {
             theme="light_default_primary"
             className="!mx-0 !mb-0 mt-16 rounded-4xl px-4 py-4 text-base font-semibold hover:bg-primary-hover lg:mt-10"
           >
-            دوست داری بیشتر ببینی
+            {t("button")}
           </Button>
         </Link>
       </div>

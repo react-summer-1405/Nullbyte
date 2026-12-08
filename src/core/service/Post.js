@@ -224,3 +224,85 @@ export const deleteCourseFavorite = async (favoriteId) => {
   });
   return response.data;
 };
+
+export const addAccount = async (values) => {
+  const response = await apiClient.post(
+    "/v2/multiAccount/addAccount",
+    values
+  );
+
+  if (response.data?.success && response.data?.token) {
+    localStorage.setItem(
+      "token",
+      JSON.stringify(response.data.token)
+    );
+  }
+
+  return response.data;
+};
+
+
+export const activeAccount = async (id) => {
+  const response = await apiClient.patch(
+    `/v2/multiAccount/activeAccount/${id}`
+  );
+
+  if (response.data?.success && response.data?.token) {
+    localStorage.setItem(
+      "token",
+      JSON.stringify(response.data.token)
+    );
+  }
+
+  return response.data;
+};
+
+
+
+
+
+export const addSessionFile = async (sessionId, files) => {
+  try {
+    if (!sessionId) {
+      throw new Error("شناسه تکلیف معتبر نیست.");
+    }
+
+    if (!files || files.length === 0) {
+      throw new Error("لطفاً حداقل یک فایل انتخاب کنید.");
+    }
+
+    const formData = new FormData();
+
+    formData.append("SessionId", sessionId);
+
+    Array.from(files).forEach((file) => {
+      formData.append("SessionFiles", file);
+    });
+
+    const response = await apiClient.post(
+      "/Session/AddSessionFile",
+      formData
+    );
+
+    return response.data;
+
+} catch (error) {
+  console.error("UPLOAD ERROR DETAILS:", {
+    status: error.response?.status,
+    response: error.response?.data,
+    prismaCode: error.response?.data?.code,
+    prismaMeta: error.response?.data?.meta,
+    sessionId,
+    files: Array.from(files).map((file) => ({
+      name: file.name,
+      size: file.size,
+      type: file.type,
+    })),
+  });
+
+  throw error;
+}
+
+};
+
+

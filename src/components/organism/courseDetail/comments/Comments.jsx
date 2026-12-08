@@ -1,6 +1,8 @@
+
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import CommentDetailCard from "../../../molecule/commentCourseDetail/CommentDetailCard";
 import Button from "../../../atom/button/Button";
 import useCourseComments from "../../../../core/hooks/useCourseDetail/useCourseComments";
@@ -13,6 +15,8 @@ import {
 } from "../../../../core/service/Post";
 
 export default function Comments() {
+  const { t } = useTranslation("courseDetails");
+
   const { courseId } = useParams();
   const queryClient = useQueryClient();
 
@@ -34,7 +38,8 @@ export default function Comments() {
     isLoading,
     isError,
   } = useCourseComments(courseId);
-  const showSkeleton = isLoading ;
+
+  const showSkeleton = isLoading;
 
   const mainComments = comments.filter((comment) => !comment.parentId);
 
@@ -99,10 +104,11 @@ export default function Comments() {
   }, [message]);
 
   const handleLike = async (comment) => {
-     setMessage("در حال ارسال  ...");
+    setMessage(t("comments.sending"));
+
     try {
       await addCourseCommentLike(comment.id);
-      setMessage("✅ لایک کامنت با موفقیت ثبت شد.");
+      setMessage(t("comments.likeSuccess"));
 
       setLikedComments((prev) => ({
         ...prev,
@@ -118,17 +124,17 @@ export default function Comments() {
         queryKey: ["courseComments", courseId],
       });
     } catch (error) {
-      setMessage("ثبت لایک کامنت با خطا مواجه شد. ❌");
+      setMessage(t("comments.likeError"));
       console.log("خطا در لایک کامنت:", error);
     }
   };
 
   const handleDislike = async (comment) => {
-    setMessage("در حال ارسال  ...");
+    setMessage(t("comments.sending"));
 
     try {
       await addCourseCommentDissLike(comment.id);
-      setMessage("✅ دیسلایک کامنت با موفقیت ثبت شد.");
+      setMessage(t("comments.dislikeSuccess"));
 
       setDislikedComments((prev) => ({
         ...prev,
@@ -144,7 +150,7 @@ export default function Comments() {
         queryKey: ["courseComments", courseId],
       });
     } catch (error) {
-      setMessage("ثبت دیسلایک کامنت با خطا مواجه شد. ❌");
+      setMessage(t("comments.dislikeError"));
       console.log("خطا در دیسلایک کامنت:", error);
     }
   };
@@ -153,7 +159,7 @@ export default function Comments() {
     event.preventDefault();
 
     if (!commentTitle.trim() || !commentText.trim()) {
-      setMessage("لطفاً عنوان و متن دیدگاه را وارد کن.");
+      setMessage(t("comments.commentRequired"));
       return;
     }
 
@@ -171,13 +177,13 @@ export default function Comments() {
       setCommentTitle("");
       setCommentText("");
       setShowCommentForm(false);
-      setMessage("✅ دیدگاه با موفقیت ثبت شد.");
+      setMessage(t("comments.commentSuccess"));
 
       await queryClient.invalidateQueries({
         queryKey: ["courseComments", courseId],
       });
     } catch (error) {
-      setMessage("ثبت دیدگاه با خطا مواجه شد. ❌");
+      setMessage(t("comments.commentError"));
       console.log("خطا در ثبت دیدگاه:", error);
     } finally {
       setIsSendingComment(false);
@@ -188,7 +194,7 @@ export default function Comments() {
     event.preventDefault();
 
     if (!replyText.trim()) {
-      setMessage("لطفاً متن پاسخ را بنویس.");
+      setMessage(t("comments.replyRequired"));
       return;
     }
 
@@ -199,13 +205,13 @@ export default function Comments() {
 
       setReplyText("");
       setReplyingTo(null);
-      setMessage("✅ پاسخ کامنت با موفقیت ثبت شد.");
+      setMessage(t("comments.replySuccess"));
 
       await queryClient.invalidateQueries({
         queryKey: ["courseReplies", courseId],
       });
     } catch (error) {
-      setMessage("ثبت پاسخ کامنت با خطا مواجه شد. ❌");
+      setMessage(t("comments.replyError"));
       console.log("خطا در ثبت پاسخ:", error);
     } finally {
       setIsSendingReply(false);
@@ -213,11 +219,11 @@ export default function Comments() {
   };
 
   if (!showSkeleton && isError) {
-    return <p>دریافت نظرات با خطا مواجه شد.</p>;
+    return <p>{t("comments.commentsError")}</p>;
   }
 
   return (
-    <section dir="rtl" className="relative  pb-10">
+    <section dir="rtl" className="relative pb-10">
       {message && (
         <p
           role="status"
@@ -232,7 +238,7 @@ export default function Comments() {
           <span className="mb-6 h-8 w-28 rounded-lg bg-[#E4E4E4] animate-pulse" />
         ) : (
           <h2 className="mb-6 text-[22px] font-bold text-text min-[640px]:text-[24px] min-[1024px]:text-[32px]">
-            نظرات
+            {t("comments.title")}
           </h2>
         )}
 
@@ -254,7 +260,7 @@ export default function Comments() {
           {showSkeleton ? (
             <span className="h-4 w-28 rounded-md bg-[#E4E4E4] animate-pulse" />
           ) : (
-            "ارسال دیدگاه جدید"
+            t("comments.sendNewComment")
           )}
         </Button>
       </div>
@@ -267,7 +273,7 @@ export default function Comments() {
           <input
             value={commentTitle}
             onChange={(event) => setCommentTitle(event.target.value)}
-            placeholder="عنوان دیدگاه"
+            placeholder={t("comments.commentTitle")}
             className="w-full rounded-xl bg-comment-reply-background p-3 text-sm text-text outline-none"
           />
 
@@ -278,7 +284,7 @@ export default function Comments() {
               event.target.style.height = "auto";
               event.target.style.height = event.target.scrollHeight + "px";
             }}
-            placeholder="متن دیدگاه خود را بنویسید..."
+            placeholder={t("comments.commentText")}
             rows={2}
             className="w-full resize-none rounded-xl bg-comment-reply-background p-3 text-sm text-text outline-none"
           />
@@ -293,7 +299,7 @@ export default function Comments() {
               }}
               className="rounded-xl px-4 py-2 text-sm text-text"
             >
-              انصراف
+              {t("comments.cancel")}
             </button>
 
             <button
@@ -301,7 +307,9 @@ export default function Comments() {
               disabled={isSendingComment}
               className="rounded-xl bg-primary-default px-4 py-2 text-sm text-white disabled:opacity-50"
             >
-              {isSendingComment ? "در حال ارسال..." : "ثبت دیدگاه"}
+              {isSendingComment
+                ? t("comments.sending")
+                : t("comments.submitComment")}
             </button>
           </div>
         </form>
@@ -358,7 +366,7 @@ export default function Comments() {
           </div>
         ) : mainComments.length === 0 ? (
           <p className="py-4 text-center text-form-text-caption">
-            هنوز نظری ثبت نشده است.
+            {t("comments.noComments")}
           </p>
         ) : (
           mainComments
@@ -377,7 +385,9 @@ export default function Comments() {
                     comment={{
                       id: comment.id,
                       fullName: comment.author,
-                      username: `کاربر ${comment.userId}`,
+                      username: t("comments.user", {
+                        id: comment.userId,
+                      }),
                       message: comment.describe,
                       title: comment.title,
                       avatar: comment.pictureAddress,
@@ -398,7 +408,7 @@ export default function Comments() {
                               ? "/CourseDetail/like-active.png"
                               : "/CourseDetail/like.png"
                           }
-                          alt="لایک"
+                          alt={t("comments.like")}
                         />
                         <img
                           className="hidden h-6 w-6 dark:block cursor-pointer"
@@ -407,7 +417,7 @@ export default function Comments() {
                               ? "/CourseDetail/like-dark-active.png"
                               : "/CourseDetail/like-dark.png"
                           }
-                          alt="لایک"
+                          alt={t("comments.like")}
                         />
                         <span className="text-sm text-text">
                           {comment.likeCount ?? 0}
@@ -426,7 +436,7 @@ export default function Comments() {
                               ? "/CourseDetail/dislike-active.png"
                               : "/CourseDetail/dislike.png"
                           }
-                          alt="دیسلایک"
+                          alt={t("comments.dislike")}
                         />
                         <img
                           className="hidden h-6 w-6 dark:block cursor-pointer"
@@ -435,7 +445,7 @@ export default function Comments() {
                               ? "/CourseDetail/dislike-dark-active.png"
                               : "/CourseDetail/dislike-dark.png"
                           }
-                          alt="دیسلایک"
+                          alt={t("comments.dislike")}
                         />
                         <span className="text-sm text-text">
                           {comment.disslikeCount ?? 0}
@@ -451,23 +461,24 @@ export default function Comments() {
                         );
                         setReplyText("");
                       }}
-                      aria-label="پاسخ به کامنت"
+                      aria-label={t("comments.reply")}
                       aria-expanded={replyingTo === comment.id}
                       className="flex items-center gap-2 text-sm text-text cursor-pointer"
                     >
                       <img
                         className="h-6 w-6 dark:hidden"
                         src="/CourseDetail/reply.png"
-                        alt="پاسخ"
+                        alt={t("comments.reply")}
                       />
                       <img
                         className="hidden h-6 w-6 dark:block"
                         src="/CourseDetail/reply-dark.png"
-                        alt="پاسخ"
+                        alt={t("comments.reply")}
                       />
-                      پاسخ
+                      {t("comments.reply")}
                     </button>
                   </div>
+
                   {replyingTo === comment.id && (
                     <form
                       onSubmit={(event) => handleSubmitReply(event, comment)}
@@ -476,7 +487,7 @@ export default function Comments() {
                       <textarea
                         value={replyText}
                         onChange={(event) => setReplyText(event.target.value)}
-                        placeholder="پاسخ خود را بنویسید..."
+                        placeholder={t("comments.replyText")}
                         rows={3}
                         className="w-full resize-none rounded-2xl border border-light-gray bg-form-background p-4 text-sm text-text outline-none focus:border-primary-default"
                       />
@@ -487,7 +498,9 @@ export default function Comments() {
                           disabled={isSendingReply}
                           className="rounded-xl bg-primary-default px-5 py-2 text-white disabled:opacity-50 cursor-pointer"
                         >
-                          {isSendingReply ? "در حال ارسال..." : "ارسال پاسخ"}
+                          {isSendingReply
+                            ? t("comments.sending")
+                            : t("comments.submitReply")}
                         </button>
 
                         <button
@@ -498,7 +511,7 @@ export default function Comments() {
                           }}
                           className="rounded-xl border border-light-gray px-5 py-2 text-text cursor-pointer"
                         >
-                          انصراف
+                          {t("comments.cancel")}
                         </button>
                       </div>
                     </form>
@@ -513,7 +526,9 @@ export default function Comments() {
                         comment={{
                           id: reply.id,
                           fullName: reply.author,
-                          username: `کاربر ${reply.userId}`,
+                          username: t("comments.user", {
+                            id: reply.userId,
+                          }),
                           message: reply.describe,
                           title: reply.title,
                           avatar: reply.pictureAddress,
@@ -534,7 +549,9 @@ export default function Comments() {
             theme="light_default_bordered"
             className="!mx-0 !mb-0 !mt-0 !px-10 rounded-2xl border border-[1.5px] text-base"
           >
-            {showAll ? "نمایش کمتر" : "مشاهده بیشتر"}
+            {showAll
+              ? t("comments.showLess")
+              : t("comments.showMore")}
           </Button>
         </div>
       )}

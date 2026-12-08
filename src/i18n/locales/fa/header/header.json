@@ -1,0 +1,41 @@
+
+{
+  "logoAlt": "لوگو",
+  "mobileLogoAlt": "لوگوی موبایل",
+  "enableLightTheme": "فعال کردن تم روشن",
+  "enableDarkTheme": "فعال کردن تم تاریک",
+  "changeTheme": "تغییر تم",
+  "notifications": "اعلانات",
+  "userProfile": "پروفایل کاربر",
+  "login": "ورود یا ثبت‌ نام",
+  "menu": "منو",
+  "nav": {
+    "home": "خانه",
+    "courses": "دوره‌ها",
+    "teachers": "اساتید",
+    "news": "اخبار و مقالات",
+    "contact": "ارتباط با ما"
+  },
+  "mobileNav": {
+    "home": {
+      "title": "خانه",
+      "description": "صفحه اصلی"
+    },
+    "courses": {
+      "title": "دوره‌ها",
+      "description": "دوره‌های ما"
+    },
+    "teachers": {
+      "title": "اساتید",
+      "description": "اساتید برتر ما"
+    },
+    "news": {
+      "title": "اخبار و مقالات",
+      "description": "اخبار و مقالات"
+    },
+    "contact": {
+      "title": "ارتباط با ما",
+      "description": "با ما در ارتباط باشید"
+    }
+  }
+}

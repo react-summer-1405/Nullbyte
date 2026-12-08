@@ -31,6 +31,9 @@ import UserTickets from "../../pages/panelTickets/UserTickets";
 import CreateTicket from "../../pages/panelTickets/CreateTicket";
 import TicketChat from "../../pages/panelTickets/TicketChat";
 
+import MyComments from "../../components/organism/panel/content/myComments/MyComments";
+import MultiAccount from "../../components/organism/panel/content/multiAccount/MultiAccount";
+import Assignments from "../../components/organism/panel/content/assignments/Assignments";
 const Router = createBrowserRouter([
   { element: <Login />, path: "/login" },
   { element: <SignUp />, path: "/sendverifymessage" },
@@ -66,6 +69,9 @@ const Router = createBrowserRouter([
       { element: <UserTickets />, path: "/usertickets" },
       { element: <CreateTicket />, path: "/createticket" },
       { element: <TicketChat />, path: "/userticket/:id" },
+      { element: <MyComments />, path: "/usercomments" },
+      { element: <MultiAccount />, path: "/multiaccount" },
+      { element: <Assignments />, path: "/assignments" },
     ],
   },
   { element: <ErrorPage />, path: "*" },

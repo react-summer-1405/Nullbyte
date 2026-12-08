@@ -35,9 +35,9 @@ const CourseCard = ({
       }, [image]);
   return (
     <div className="w-full   h-75 mb-[40px] flex justify-center ">
-      <div className= " flex justify-center items-center h-75 min-h-[200px] min-w-[150px]  max-w-[300px] ">
+      <div  className= " flex mx-10 justify-center items-center h-75 min-h-[200px] min-w-[150px]  max-w-[300px]  ">
         <div className="flex justify-center items-center  min-h-[200px] min-[1220px]:h-[270px]  w-[300px]  min-w-[100px] 
-          bg-cover bg-no-repeat  bg-size-[100%_100%] rounded-[100px] ml-[30px]"
+          bg-cover bg-no-repeat  bg-size-[100%_100%] rounded-[100px] "
           style={{ backgroundImage: `url("${cardImage}")` }}
           >
           
@@ -45,8 +45,8 @@ const CourseCard = ({
        
       </div>
 
-      <div className="w-[671px] h-auto relative text-landing-title-text-heading">
-        <h3 className=" min-[700px]:text-[20px] min-[600px]:text-[17px] min-[400px]:text-[15px]  font-bold  leading-28 text-right "> {title} </h3>
+      <div className="w-[671px]  h-auto relative text-landing-title-text-heading">
+        <h3 className=" min-[700px]:text-[20px] min-[600px]:text-[17px] min-[400px]:text-[15px]  font-bold  leading-28  "> {title} </h3>
 
         <p className="max-[378px]:mt-26 line-clamp-3 w-fill  min-[700px]:text-[15px] min-[600px]:text-[13px] min-[400px]:text-[10px] font-bold ">
           {description}

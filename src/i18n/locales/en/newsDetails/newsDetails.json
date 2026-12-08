@@ -1,0 +1,82 @@
+
+{
+  "aboutNews": {
+    "imageAlt": "News image",
+    "addToFavorite": "Add to favorites",
+    "removeFromFavorite": "Remove from favorites",
+    "like": "Like",
+    "dislike": "Dislike",
+    "loading": "Sending...",
+    "likeSuccess": "Like added successfully.",
+    "dislikeSuccess": "Dislike added successfully.",
+    "favoriteAdded": "News added to favorites.",
+    "favoriteRemoved": "News removed from favorites.",
+    "likeError": "Failed to add like.",
+    "dislikeError": "Failed to add dislike.",
+    "favoriteError": "Favorite operation failed.",
+    "loadError": "Failed to load news details."
+  },
+  "comments": {
+    "title": "Comments",
+    "sendNewComment": "Add a New Comment",
+    "commentTitle": "Comment Title",
+    "commentText": "Write your comment...",
+    "cancel": "Cancel",
+    "submitComment": "Submit Comment",
+    "sending": "Sending...",
+    "noComments": "No comments yet.",
+    "commentRequired": "Please enter a comment title and text.",
+    "commentSuccess": "Comment submitted successfully.",
+    "commentError": "Failed to submit comment.",
+    "likeRemoved": "Comment like removed.",
+    "likeSuccess": "Comment liked successfully.",
+    "likeError": "Failed to like comment.",
+    "dislikeRemoved": "Comment dislike removed.",
+    "dislikeSuccess": "Comment disliked successfully.",
+    "dislikeError": "Failed to dislike comment.",
+    "reply": "Reply",
+    "replyText": "Write your reply...",
+    "submitReply": "Send Reply",
+    "replyRequired": "Please write your reply.",
+    "replySuccess": "Reply submitted successfully.",
+    "replyError": "Failed to submit reply.",
+    "loadingReplies": "Loading replies...",
+    "repliesError": "Failed to load replies.",
+    "commentsError": "Failed to load comments.",
+    "user": "User",
+    "like": "Like",
+    "dislike": "Dislike",
+    "showLess": "Show Less",
+    "showMore": "Show More"
+  },
+
+"newsDescription": {
+  "title": "Description",
+  "noDescription": "No description has been provided for this news.",
+  "showLess": "Show Less",
+  "showMore": "Show More"
+},
+"sideBar": {
+  "views": "Views",
+  "publishDate": "Publication Date",
+  "notSpecified": "Not specified",
+  "authorImage": "Author image",
+  "newsAuthor": "News Author",
+  "usersRating": "User Rating",
+  "points": "Points",
+  "yourRating": "Your Rating for This News",
+  "outOf5": "out of 5",
+  "submitting": "Submitting...",
+  "ratingSubmitted": "Your rating has been submitted",
+  "submitRating": "Submit Rating",
+  "ratingSuccess": "Your rating has been submitted successfully.",
+  "alreadyRated": "You have already rated this news.",
+  "ratingError": "Failed to submit rating.",
+  "selectRating": "Please select a rating first."
+},
+"similarNews": {
+  "title": "Similar News",
+  "empty": "No similar news from this author was found."
+}
+
+}

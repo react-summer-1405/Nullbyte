@@ -1,0 +1,18 @@
+
+{
+  "imageAlt": "A community of learners and programmers",
+  "experience": "Years of teaching experience\nin programming",
+  "heading": "Why do we need a lifelong learning community?",
+  "description": "Learning is not limited to the classroom. To improve our skills, grow professionally, and build valuable connections, we need a dynamic community.",
+  "features": {
+    "leader": {
+      "title": "Become an effective leader of the future",
+      "description": "Our programming community is designed to help you improve your skills at any level and connect with experienced professionals."
+    },
+    "progress": {
+      "title": "A clear and measurable path to progress",
+      "description": "At every stage, you can track your growth, receive valuable feedback, and plan your journey toward your professional goals."
+    }
+  },
+  "button": "Learn more about our journey"
+}

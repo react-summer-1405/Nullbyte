@@ -1,0 +1,26 @@
+
+{
+  "header": {
+    "title": "Contact Us",
+    "description": "Get support and stay in touch with Bahr Academy"
+  },
+  "subSection": {
+    "title": "Bahr Academy is always by your side",
+    "description": "Explore a technological stack of programming languages with a practical approach designed to inspire creative thinking throughout the learning process."
+  },
+  "sendMessage": {
+    "title": "Send Us a Message",
+    "description": "Your email address will not be published. Required fields are marked *",
+    "message": "Message",
+    "name": "Name*",
+    "email": "Email Address*",
+    "website": "Website*"
+  },
+  "map": {
+  "website": "Website",
+  "phone": "Phone Number",
+  "telegram": "Telegram Address",
+  "instagram": "Instagram Address",
+  "mapTitle": "Our Location on the Map"
+}
+}
