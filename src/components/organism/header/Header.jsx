@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import Button from "../../atom/button/Button.jsx";
 import useProfile from "../../../core/hooks/useProfile";
+import NotificationBell from "../../notifications/NotificationBell";
 
 const Header = () => {
   const { t, i18n } = useTranslation("header");
@@ -272,25 +273,7 @@ const Header = () => {
 
             {isLoggedIn ? (
               <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  aria-label={t("notifications")}
-                  className="flex h-8 w-8 min-[1800px]:w-12 min-[1800px]:h-12 items-center justify-center rounded-full transition-colors hover:opacity-70"
-                >
-                  {isDark ? (
-                    <img
-                      src="/Notification-dark.png"
-                      alt=""
-                      className="h-full w-full"
-                    />
-                  ) : (
-                    <img
-                      src="/Notification.png"
-                      alt=""
-                      className="h-full w-full"
-                    />
-                  )}
-                </button>
+                <NotificationBell isDark={isDark} />
 
                 <Link to="/profile">
                   <img
