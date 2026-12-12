@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  RowsOfPage: 9,
+  RowsOfPage: 6,
   PageNumber: 1,
   SortingCol: "cost",
   SortType: "asc",

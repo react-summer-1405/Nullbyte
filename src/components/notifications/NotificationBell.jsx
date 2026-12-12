@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { Bell, Check, ChevronDown, ChevronUp, Loader, X } from "react-feather";
+import {
+  Bell,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Loader,
+  X,
+} from "react-feather";
 import {
   useNotifications,
   useSeeNotification,
@@ -215,7 +222,7 @@ useEffect(() => {
         >
           <div className="flex items-start gap-3">
             <span className="rounded-full bg-primary-default/10 p-2 text-primary-default">
-              <Bell size={20} />
+              <Bell size={20} strokeWidth={0.75} className="text-text" />
             </span>
             <div className="min-w-0 flex-1 text-right">
               <p className="text-sm font-bold">

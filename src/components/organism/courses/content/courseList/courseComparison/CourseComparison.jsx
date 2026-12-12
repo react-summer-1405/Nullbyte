@@ -353,8 +353,16 @@ const CourseComparison = ({ courseIds, onClose }) => {
           </button>
         </div>
 
-        {/* Scrollable Content */}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-form-background px-4 py-5 sm:px-8 sm:py-7">
+       
+<div
+  className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-form-background px-4 py-5 sm:px-8 sm:py-7
+  [&::-webkit-scrollbar]:w-2
+  [&::-webkit-scrollbar-track]:bg-[#242424]
+  [&::-webkit-scrollbar-thumb]:rounded-full
+  [&::-webkit-scrollbar-thumb]:bg-[#111111]
+  [&::-webkit-scrollbar-thumb]:hover:bg-black"
+>
+
           <div className="grid grid-cols-2 gap-4 sm:gap-8">
             <CourseHeader
               course={firstCourse}

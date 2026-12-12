@@ -30,10 +30,18 @@ const CourseMain = () => {
 
   const showSkeleton = isLoading || isFetching;
   const courses = data?.courseFilterDtos ?? [];
+  const totalCount = data?.totalCount ?? 0;
+const totalPages = Math.ceil(totalCount / Number(params.RowsOfPage || 6));
 
   const filteredCourses = courses.filter((course) =>
     (course.title ?? "").toLowerCase().includes(text.toLowerCase()),
+  
   );
+  console.log("RowsOfPage:", params.RowsOfPage);
+console.log("PageNumber:", params.PageNumber);
+console.log("API Courses:", courses.length);
+console.log("Filtered Courses:", filteredCourses.length);
+console.log("Total Count:", data?.totalCount);
 
   // انتخاب یا حذف دوره برای مقایسه
   const handleCompare = (courseId) => {
@@ -58,8 +66,6 @@ const CourseMain = () => {
     const updatedCourses = [...selectedCourseIds, courseId];
 
     setSelectedCourseIds(updatedCourses);
-
-    // با انتخاب دوره دوم، مقایسه باز می‌شود
     if (updatedCourses.length === 2) {
       setIsComparisonOpen(true);
     }
@@ -81,16 +87,25 @@ const CourseMain = () => {
   };
 
   const handleSearch = (value) => {
-    dispatch(setRowsOfPage({ key: "RowsOfPage", value: "5" }));
-    setText(value);
-    dispatch(setRowsOfPage({ key: "Query", value }));
-  };
+  setText(value);
+
+  dispatch(setRowsOfPage({ key: "RowsOfPage", value: 6 }));
+  dispatch(setRowsOfPage({ key: "PageNumber", value: 1 }));
+  dispatch(setRowsOfPage({ key: "Query", value }));
+  setCurrentPage(1);
+};
 
   return (
     <div className="w-full flex items-center flex-col gap-10">
       <CourseListHeader onChange={handleSearch} />
 
-      <div className="flex flex-wrap items-center lg:justify-between justify-center gap-3 w-full max-h-1000 scrollbar-none">
+     <div
+  className={`w-full gap-3 max-h-1000 scrollbar-none ${
+    view === "grid"
+      ? "flex flex-wrap items-center justify-center lg:justify-between"
+      : "flex flex-col items-stretch"
+  }`}
+>
         {showSkeleton
           ? Array.from({ length: 6 }).map((_, index) =>
               view === "grid" ? (
@@ -98,7 +113,7 @@ const CourseMain = () => {
               ) : (
                 <div
                   key={index}
-                  className="border max-w-240 max-sm:hidden h-[320px] rounded-2xl bg-form-background drop-shadow-xl flex items-center justify-center overflow-hidden [&>div]:!w-full [&>div]:!h-full [&>div]:!mb-0 [&>div]:!justify-center [&>div>div:first-child]:!h-[300px] [&>div>div:first-child]:!min-h-[200px] [&>div>div:first-child]:!min-w-[150px] [&>div>div:first-child]:!max-w-[400px] [&>div>div:first-child>div]:!w-[400px] [&>div>div:first-child>div]:!h-[250px] [&>div>div:first-child>div]:!min-h-[250px] [&>div>div:first-child>div]:!ml-0 [&>div>div:nth-child(2)]:!w-lg [&>div>div:nth-child(2)]:!max-h-73 [&>div>div:nth-child(2)]:!h-auto [&>div>div:nth-child(2)]:!gap-4 [&>div>div:nth-child(2)]:!justify-center"
+                  className="w-full min-w-0 max-sm:hidden h-[360px] rounded-2xl bg-form-background drop-shadow-xl flex items-center justify-center overflow-hidden [&>div]:!w-full [&>div]:!h-full [&>div]:!mb-0 [&>div]:!justify-center [&>div>div:first-child]:!h-[300px] [&>div>div:first-child]:!min-h-[200px] [&>div>div:first-child]:!min-w-[150px] [&>div>div:first-child]:!max-w-[400px] [&>div>div:first-child>div]:!w-[400px] [&>div>div:first-child>div]:!h-[250px] [&>div>div:first-child>div]:!min-h-[250px] [&>div>div:first-child>div]:!ml-0 [&>div>div:nth-child(2)]:!w-lg [&>div>div:nth-child(2)]:!max-h-73 [&>div>div:nth-child(2)]:!h-auto [&>div>div:nth-child(2)]:!gap-4 [&>div>div:nth-child(2)]:!justify-center"
                 >
                   <SliderCardSkeleton />
                 </div>
@@ -138,19 +153,23 @@ const CourseMain = () => {
                 />
               ),
             )}
+            
       </div>
 
-      <Pagination
-        totalPages={2}
-        currentPage={currentPage}
-        onPageChange={(page) => {
-          handleChange(page);
-          window.scrollTo({
-            top: 0,
-            behavior: "smooth",
-          });
-        }}
-      />
+      
+<Pagination
+  totalPages={totalPages}
+  currentPage={currentPage}
+  onPageChange={(page) => {
+    handleChange(page);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }}
+/>
+
 
 
       {isComparisonOpen && selectedCourseIds.length === 2 && (

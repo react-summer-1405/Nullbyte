@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { ChevronDown, Filter, Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -12,6 +13,7 @@ export default function NewsFilter({
 }) {
   const [categoriesOpen, setCategoriesOpen] = useState(true);
   const [categorySearch, setCategorySearch] = useState("");
+  const [showAllCategories, setShowAllCategories] = useState(false);
 
   const {
     data: categories = [],
@@ -25,14 +27,20 @@ export default function NewsFilter({
   const filteredCategories = categories.filter((category) =>
     (category.categoryName ?? "")
       .toLowerCase()
-      .includes(categorySearch.trim().toLowerCase()),
+      .includes(categorySearch.trim().toLowerCase())
   );
+
+  const visibleCategories =
+    showAllCategories || categorySearch.trim()
+      ? filteredCategories
+      : filteredCategories.slice(0, 5);
+
   const toggleCategory = (id) => {
     onCategoriesChange(selectedCategory === id ? null : id);
   };
 
   return (
-    <div className="w-full rounded-2xl bg-background-carts p-5 text-text shadow-2xl">
+    <div className="sticky top-7 self-start w-full rounded-2xl bg-background-carts p-5 text-text shadow-2xl">
       {showSearch && (
         <div className="flex items-center gap-3 rounded-xl bg-input-background px-3 py-2">
           <Filter className="h-5 w-5 shrink-0 text-input-text" />
@@ -41,13 +49,12 @@ export default function NewsFilter({
             type="text"
             placeholder="جستجوی دسته‌بندی‌ها"
             value={categorySearch}
-            onChange={(e) => {
-              setCategorySearch(e.target.value);
-            }}
+            onChange={(e) => setCategorySearch(e.target.value)}
             className="w-full min-w-0 bg-transparent text-base outline-none placeholder-text"
           />
         </div>
       )}
+
       <div className="mt-7">
         <button
           type="button"
@@ -79,7 +86,7 @@ export default function NewsFilter({
                   Array.from({ length: 4 }).map((_, index) => (
                     <div
                       key={index}
-                      className="flex items-center gap-3 animate-pulse"
+                      className="flex animate-pulse items-center gap-3"
                     >
                       <div className="h-5 w-5 shrink-0 rounded-md bg-news-skeleton" />
                       <div className="h-4 w-28 rounded-full bg-news-skeleton" />
@@ -94,7 +101,7 @@ export default function NewsFilter({
                     دسته‌بندی موردنظر پیدا نشد.
                   </p>
                 ) : (
-                  filteredCategories.map((category) => {
+                  visibleCategories.map((category) => {
                     const checked = selectedCategory === category.id;
 
                     return (
@@ -117,7 +124,10 @@ export default function NewsFilter({
                           }`}
                         >
                           {checked && (
-                            <Check size={18} className="text-primary-default" />
+                            <Check
+                              size={18}
+                              className="text-primary-default"
+                            />
                           )}
                         </span>
 
@@ -129,6 +139,23 @@ export default function NewsFilter({
                   })
                 )}
               </div>
+
+              {!isLoading &&
+                !isError &&
+                !categorySearch.trim() &&
+                filteredCategories.length > 5 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setShowAllCategories((prev) => !prev)
+                    }
+                    className="mt-6 w-full text-center text-base text-primary-default hover:opacity-80"
+                  >
+                    {showAllCategories
+                      ? "نمایش کمتر"
+                      : "نمایش بیشتر"}
+                  </button>
+                )}
             </motion.div>
           )}
         </AnimatePresence>
