@@ -1,6 +1,7 @@
 
 import { useTranslation } from "react-i18next";
 import Button from "../../../atom/button/Button";
+import { useNavigate } from "react-router-dom";
 
 const features = [
   {
@@ -19,6 +20,8 @@ const features = [
 
 export default function LearningCommunitySection() {
   const { t } = useTranslation("learningCommunity");
+  const navigate = useNavigate();
+
 
   return (
     <section className="w-full px-[5%] py-16 lg:py-24">
@@ -79,13 +82,17 @@ export default function LearningCommunitySection() {
           </div>
 
           <div className="mt-5 flex w-full justify-center">
-            <Button
-              theme="light_default_primary"
-              className="!mx-10 !mb-0 rounded-4xl px-4 py-2 text-md text-base font-semibold hover:bg-primary-hover"
-            >
-              {t("button")}
-            </Button>
-          </div>
+  <Button
+    theme="light_default_primary"
+    onClick={() => {
+      navigate("/contractus");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }}
+    className="!mx-10 !mb-0 rounded-4xl px-4 py-2 text-md text-base font-semibold hover:bg-primary-hover"
+  >
+    {t("button")}
+  </Button>
+</div>
         </div>
       </div>
     </section>
