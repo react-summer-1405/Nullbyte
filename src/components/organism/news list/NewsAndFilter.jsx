@@ -8,6 +8,7 @@ import useNews from "../../../core/hooks/useNews";
 import Pagination from "../../molecule/Pagination/Pagination";
 import { useNavigate } from "react-router-dom";
 import LastedNewsCardSkeleton from "../../molecule/lastedNewsCards/LastedNewsCardSkeleton";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function NewsAndFilter() {
   const [viewMode, setViewMode] = useState("grid");
