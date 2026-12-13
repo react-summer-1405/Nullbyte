@@ -5,9 +5,11 @@ import TopCoursesCardSkeleton from "../../../molecule/topCoursesCards/TopCourses
 import SectionHeader from "../SectionHeader";
 import useTopCourses from "../../../../core/hooks/useTopCourses";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 export default function TopCoursesSection() {
   const { t } = useTranslation("topCoursesSection");
+  const navigate = useNavigate();
 
   const { data, isPending, isError, error } = useTopCourses();
 
@@ -34,33 +36,44 @@ export default function TopCoursesSection() {
               ? Array.from({ length: 3 }).map((_, index) => (
                   <TopCoursesCardSkeleton key={index} />
                 ))
-              : courses
-                  .slice(3, 9)
-                  .map((course) => (
-                    <TopCoursesCard
-                      key={course.courseId}
-                      title={course.title}
-                      rating={course.courseRate?.avg ?? course.courseRate ?? 0}
-                      status={course.statusName}
-                      teacher={course.teacherName}
-                      image={
-                        course.imageAddress ||
-                        course.tumbImageAddress ||
-                        "/Css3.jpg"
-                      }
-                      views={course.currentRegistrants}
-                      price={course.cost}
-                    />
-                  ))}
+              : 
+courses.slice(3, 9).map((course) => (
+  <TopCoursesCard
+    key={course.courseId}
+    courseId={course.courseId}
+    onClick={() => {
+      navigate(`/course/${course.courseId}`);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }}
+    title={course.title}
+    rating={course.courseRate?.avg ?? course.courseRate ?? 0}
+    status={course.statusName}
+    teacher={course.teacherName}
+    image={
+      course.imageAddress ||
+      course.tumbImageAddress ||
+      "/Css3.jpg"
+    }
+    views={course.currentRegistrants}
+    price={course.cost}
+  />
+))
+}
           </div>
 
           <div className="ml-[50%] mt-10 ">
-            <Button
-              theme="light_default_primary"
-              className="!mx-0 !mb-0 rounded-4xl px-4 py-4 text-base font-semibold hover:bg-primary-hover max-[500px]:text-[12px]"
-            >
-              {t("button")}
-            </Button>
+            
+<Button
+  theme="light_default_primary"
+  onClick={() => {
+    navigate("/courses");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }}
+  className="!mx-0 !mb-0 rounded-4xl px-4 py-4 text-base font-semibold hover:bg-primary-hover max-[500px]:text-[12px]"
+>
+  {t("button")}
+</Button>
+
           </div>
         </div>
       </div>

@@ -97,14 +97,24 @@ export default function LastedNewsSection() {
             ))}
         </div>
 
-        <Link to="/newsList">
-          <Button
-            theme="light_default_primary"
-            className="!mx-0 !mb-0 mt-16 rounded-4xl px-4 py-4 text-base font-semibold hover:bg-primary-hover lg:mt-10"
-          >
-            {t("button")}
-          </Button>
-        </Link>
+        
+<Link
+  to="/newsList"
+  onClick={() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "instant",
+    });
+  }}
+>
+  <Button
+    theme="light_default_primary"
+    className="!mx-0 !mb-0 mt-16 rounded-4xl px-4 py-4 text-base font-semibold hover:bg-primary-hover lg:mt-10"
+  >
+    {t("button")}
+  </Button>
+</Link>
+
       </div>
     </section>
   );

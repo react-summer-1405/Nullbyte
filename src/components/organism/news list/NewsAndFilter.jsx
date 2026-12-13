@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion, LayoutGroup } from "motion/react";
 
 import NewsFilter from "./NewsFilter";
 import SortingHeader from "../../molecule/sorting header/SortingHeader";
@@ -8,6 +7,7 @@ import useNews from "../../../core/hooks/useNews";
 import Pagination from "../../molecule/Pagination/Pagination";
 import { useNavigate } from "react-router-dom";
 import LastedNewsCardSkeleton from "../../molecule/lastedNewsCards/LastedNewsCardSkeleton";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function NewsAndFilter() {
   const [viewMode, setViewMode] = useState("grid");
@@ -17,7 +17,7 @@ export default function NewsAndFilter() {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const navigate = useNavigate();
 
-  const { data, isLoading, isFetching } = useNews(
+  const { data, isLoading } = useNews(
     currentPage,
     searchQuery,
     selectedCategory,
@@ -122,7 +122,6 @@ export default function NewsAndFilter() {
             </div>
           </div>
 
-          {/* Pagination */}
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}

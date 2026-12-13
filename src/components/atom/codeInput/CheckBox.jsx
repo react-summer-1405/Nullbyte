@@ -1,26 +1,42 @@
+
 import Check from "../../../assets/icon/check.png";
-const CheckBox = ({ rememberMe, setrememberMe, text, children, className }) => {
+
+const CheckBox = ({
+  rememberMe,
+  setrememberMe,
+  text,
+  children,
+  className = "",
+  gapClass = "gap-2",
+  fullWidth = false,
+}) => {
   return (
-    <div className="flex w-[clamp(90px,70vw,370px)]  @max-[350px]:w-70 justify-between">
-      <div className="flex gap-2">
+    <div
+      className={`flex justify-between ${
+        fullWidth
+          ? "w-full"
+          : "w-[clamp(90px,70vw,370px)] @max-[350px]:w-70"
+      }`}
+    >
+      <div className={`flex min-w-0 items-center gap-3`}>
         <div
-          onClick={() => {
-            setrememberMe((prev) => !prev);
-            console.log(rememberMe);
-          }}
-          className="relative "
+          onClick={() => setrememberMe((prev) => !prev)}
+          className="relative shrink-0 cursor-pointer"
         >
-          <span className="inline-block rounded-md w-5 h-5 border border-neutral-stroke  appearance-auto bg-primary-check " />
+          <span className="inline-block h-5 w-5 rounded-md border border-neutral-stroke bg-primary-check" />
+
           {rememberMe && (
             <span className="absolute top-1 right-0.5">
-              <img className="w-4 h-3.5" src={Check} />{" "}
+              <img className="h-3.5 w-4" src={Check} alt="" />
             </span>
           )}
         </div>
-        <label className={`text-[16px] text-text-remember ${className}`}>
-          {text}
-        </label>
+
+        <label className={`text-[16px] leading-5 text-text-remember ${className}`}>
+  {text}
+</label>
       </div>
+
       {children}
     </div>
   );
