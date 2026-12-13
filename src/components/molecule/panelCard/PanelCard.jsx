@@ -39,35 +39,38 @@ const PanelCard = ({
   teacherName,
   text,
   isButton = true,
+  customButton,
 }) => {
   return (
-    <div className="w-[90%] flex justify-between gap-2 items-center  ">
+    <div className="w-[90%] flex  gap-2 items-center  ">
       {" "}
       <div className="w-full flex justify-start gap-5 items-center  ">
-        <div className="w-[100px]  h-[100px] shrink-0 " >
+        <div className="w-[100px]  h-[100px] shrink-0 ">
           <img className="w-[100%] h-[100%]" src={Course1} />
         </div>
         <div className="flex max-[500px]:flex-col items-start gap-3 max-[500px]:w-[150px] w-full shrink-0">
           <p className=" w-full  text-right  line-clamp-2 max-[500px]:line-clamp-1 text-[20px] max-[500px]:text-[12px] font-bold  text-text-form  ">
             {title}
           </p>
-          <p className="  w-full   line-clamp-3 max-[500px]:line-clamp-2  text-[16px] max-[500px]:text-[11px] text-text-describe ">
+          <p className="  w-full over   line-clamp-3 max-[500px]:line-clamp-2  text-[16px] max-[500px]:text-[11px] text-text-describe ">
             {getDescriptionText(miniDescribe)}
           </p>
-          <p className="  w-full   text-[18px] max-[500px]:text-[12px] font-bold  text-text-form ">
+          <p className="  w-120 line-clamp-1  text-right ml-30     text-[18px] max-[500px]:text-[12px] font-bold  text-text-form ">
             {teacherName}
-          </p>        
-        </div>        
+          </p>
+        </div>
       </div>
-      {isButton && (
+      {isButton ? (
         <Button
-          theme={"default"}
+          theme={"light_primary"}
           className={
-            "w-[143px] flex justify-center items-center bg-primary-default h-10 rounded-full  max-[500px]:hidden "
+            "w-[143px]    flex justify-center items-center bg-primary-default h-10 rounded-full  max-[500px]:hidden "
           }
         >
           <p className="text-[16px] text-white font-bold ">{text}</p>{" "}
         </Button>
+      ) : (
+        customButton
       )}
     </div>
   );

@@ -1,4 +1,3 @@
-
 import PanelSearch from "../../../../molecule/panelSearch/PanelSearch";
 import Range from "../../../courses/content/courseFilter/range/Range";
 import { useState } from "react";
@@ -10,9 +9,25 @@ import toast from "react-hot-toast";
 import { DeleteUserCourseReserved } from "../../../../../core/service/Delete";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import Pagination from "../../../../molecule/Pagination/Pagination";
+
+const CustomButton = ({ accept }) => {
+  return (
+    <Button
+      theme={"light_default_primary"}
+      className={
+        "w-36 flex justify-center text-header-background font-bold items-center bg-primary-default h-11 rounded-full  max-[500px]:hidden "
+      }
+      disabled={!accept}
+    >
+      {accept ? "پرداخت دوره" : "در انتظار تائید"}
+    </Button>
+  );
+};
 
 const UserReserved = () => {
   const navigate = useNavigate();
+  const [currentPage, setCurrentPage] = useState(1);
 
   const { t, i18n } = useTranslation("panelContent");
   const direction = i18n.dir(i18n.language);
@@ -42,33 +57,40 @@ const UserReserved = () => {
   const showSkeleton = isLoading;
   const response = data ?? [];
 
+  console.log("responseReserved:", response);
   const { mutate } = useMutation({
     mutationKey: ["deleteReserved"],
     mutationFn: (id) => DeleteUserCourseReserved(id),
   });
 
   const handleDelete = (id) => {
+    const loading = toast.loading("درحال حذف دوره مورد نظر");
     mutate(
       { id },
       {
-        onSuccess: () => {
-          toast.success(t("content.userReserved.success"));
+        onSuccess: (response) => {
+          toast.dismiss(loading);
+          toast.success(
+            t("content.userReserved.success"),
+            response.data.message,
+          );
           queryClient.invalidateQueries({ queryKey: ["courseReserved"] });
         },
-        onError: () => {
-          console.log(id);
+        onError: (error) => {
+          toast.dismiss(loading);
+          toast.error(error.response.data.message);
         },
       },
     );
   };
 
   return (
-    <div className="w-full flex flex-col gap-6" dir={direction}>
+    <div className="w-full  flex flex-col gap-6" dir={direction}>
       <h1 className="font-bold text-[32px] text-text-form">
         {t("content.userReserved.title")}
       </h1>
 
-      <div className="w-full h-auto flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-2">
+      <div className="w-full  h-240 flex flex-col gap-4 rounded-2xl bg-header-background drop-shadow-2xl rounde-2xl p-2">
         <div className="flex justify-between max-[500px]:flex-col items-center gap-30 max-[500px]:gap-5 m-5">
           <PanelSearch />
 
@@ -134,10 +156,17 @@ const UserReserved = () => {
                       teacherName={value.teacher}
                       text={t("content.userReserved.startLearning")}
                       imgUrl={value.image}
+                      isButton={false}
+                      customButton={<CustomButton accept={value.accept} />}
                     />
 
                     <div className="flex max-[500px]:flex-col gap-2 p-2 justify-center items-center bg-header-background border border-neutral-300 rounded-full">
-                      <div>
+                      <div
+                        className="cursor-pointer"
+                        onClick={() => {
+                          navigate(`/course/${value.courseId}`);
+                        }}
+                      >
                         <svg
                           width="24"
                           height="24"
@@ -188,6 +217,21 @@ const UserReserved = () => {
               })}
             </div>
           )}
+        </div>
+      </div>
+      <div>
+        <div>
+          <Pagination
+            currentPage={currentPage}
+            totalPages={1}
+            onPageChange={(page) => {
+              setCurrentPage(page);
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              });
+            }}
+          />
         </div>
       </div>
     </div>

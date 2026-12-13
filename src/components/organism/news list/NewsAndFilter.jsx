@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion, LayoutGroup } from "motion/react";
 
 import NewsFilter from "./NewsFilter";
 import SortingHeader from "../../molecule/sorting header/SortingHeader";
@@ -18,7 +17,7 @@ export default function NewsAndFilter() {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const navigate = useNavigate();
 
-  const { data, isLoading, isFetching } = useNews(
+  const { data, isLoading } = useNews(
     currentPage,
     searchQuery,
     selectedCategory,
@@ -123,7 +122,6 @@ export default function NewsAndFilter() {
             </div>
           </div>
 
-          {/* Pagination */}
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
