@@ -1,11 +1,13 @@
 
+import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import CourseListHeader from "./HeaderSection/CourseListHeader";
 import CardDefault from "./courseCard/CardDefault";
 import CardList from "./courseCard/CardList";
 import CourseComparison from "./courseComparison/CourseComparison";
+import AICourseFinder from "./AICourseFinder";
 
 import { useCourses } from "../hooks/Usecourses";
 import { setRowsOfPage } from "../../../../store/courses/CoursesStateManagment";
@@ -14,21 +16,42 @@ import SliderCardSkeleton from "../../../../molecule/courseCards/SliderCardSkele
 import CardDefaultSkeleton from "./courseCard/CardDefaultSkeleton";
 import Pagination from "../../../../molecule/Pagination/Pagination";
 
-const CourseMain = () => {
+const CourseMain = ({ isAIFinderOpen, onCloseAIFinder }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const view = useSelector((state) => state.view.view);
   const params = useSelector((state) => state.params);
 
   const [text, setText] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(
+    Number(params.PageNumber) || 1,
+  );
 
   const [selectedCourseIds, setSelectedCourseIds] = useState([]);
   const [isComparisonOpen, setIsComparisonOpen] = useState(false);
 
   const { data, isLoading, isFetching } = useCourses(params);
 
-  const showSkeleton = isLoading || isFetching;
+  const {
+    data: allCoursesData,
+    isLoading: isAllCoursesLoading,
+  } = useCourses({
+    ...params,
+    RowsOfPage: 111,
+    PageNumber: 1,
+    Query: null,
+    CostDown: null,
+    CostUp: null,
+    CourseTypeId: null,
+    EndDate: null,
+    ListTech: null,
+    StartDate: null,
+    TeacheId: null,
+    TechCount: null,
+    courseLevelId: null,
+  });
+
   const courses = data?.courseFilterDtos ?? [];
   const totalCount = data?.totalCount ?? 0;
 const totalPages = Math.ceil(totalCount / Number(params.RowsOfPage || 6));
@@ -43,27 +66,40 @@ console.log("API Courses:", courses.length);
 console.log("Filtered Courses:", filteredCourses.length);
 console.log("Total Count:", data?.totalCount);
 
-  // انتخاب یا حذف دوره برای مقایسه
-  const handleCompare = (courseId) => {
-    const isSelected = selectedCourseIds.includes(courseId);
+  useEffect(() => {
+    setCurrentPage(Number(params.PageNumber) || 1);
+  }, [params.PageNumber]);
 
-    if (isSelected) {
-      const updatedCourses = selectedCourseIds.filter(
-        (id) => id !== courseId,
-      );
+  const handleSearch = (value) => {
+    setText(value);
 
-      setSelectedCourseIds(updatedCourses);
+    setCurrentPage(1);
 
-      if (updatedCourses.length < 2) {
-        setIsComparisonOpen(false);
-      }
+    dispatch(
+      setRowsOfPage({
+        key: "PageNumber",
+        value: 1,
+      }),
+    );
 
-      return;
-    }
+    dispatch(
+      setRowsOfPage({
+        key: "Query",
+        value,
+      }),
+    );
+  };
 
-    if (selectedCourseIds.length >= 2) return;
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
 
-    const updatedCourses = [...selectedCourseIds, courseId];
+    dispatch(
+      setRowsOfPage({
+        key: "PageNumber",
+        value: page,
+      }),
+    );
+  };
 
     setSelectedCourseIds(updatedCourses);
     if (updatedCourses.length === 2) {
@@ -73,18 +109,23 @@ console.log("Total Count:", data?.totalCount);
 
   const handleCloseComparison = () => {
     setIsComparisonOpen(false);
+    setSelectedCourseIds([]);
   };
 
-  const handleChange = (page) => {
-    setCurrentPage(page);
+  const handleCourseClick = (courseId) => {
+    navigate(`/course/${courseId}`);
+  };
 
-    if (page == 2) {
-      dispatch(setRowsOfPage({ key: "PageNumber", value: 2 }));
-      console.log(page);
-    } else {
-      dispatch(setRowsOfPage({ key: "PageNumber", value: 1 }));
+  const renderSkeletons = () => {
+    if (view === "list") {
+      return (
+        <div className="flex flex-col gap-4">
+          {Array.from({ length: 5 }).map((_, index) => (
+            <SliderCardSkeleton key={index} />
+          ))}
+        </div>
+      );
     }
-  };
 
   const handleSearch = (value) => {
   setText(value);
@@ -137,19 +178,22 @@ console.log("Total Count:", data?.totalCount);
                 />
               ) : (
                 <CardList
-                  key={value.courseId}
-                  title={value.title}
-                  teacherName={value.teacherName}
-                  describe={value.miniDescribe}
-                  costPrice={value.cost}
-                  capacity={value.capacity}
-                  star={value.courseRate?.avg ?? 0}
-                  price={value.cost}
-                  rating={Number(value.courseRate?.avg ?? 0)}
-                  courseId={value.courseId}
-                  isCompared={selectedCourseIds.includes(value.courseId)}
-                  onCompare={handleCompare}
-                  compareDisabled={selectedCourseIds.length === 2}
+                  key={course.courseId}
+                  title={course.title}
+                  describe={course.miniDescribe}
+                  teacherName={course.teacherName}
+                  price={course.cost}
+                  costPrice={course.cost}
+                  capacity={course.capacity}
+                  rating={course.courseRate?.avg}
+                  star={course.courseRate?.avg}
+                  courseId={course.courseId}
+                  onClick={() => handleCourseClick(course.courseId)}
+                  isCompared={isCompared}
+                  onCompare={() => handleCompare(course.courseId)}
+                  compareDisabled={
+                    selectedCourseIds.length >= 2 && !isCompared
+                  }
                 />
               ),
             )}
@@ -171,13 +215,30 @@ console.log("Total Count:", data?.totalCount);
 />
 
 
+      {!showSkeleton && filteredCourses.length > 0 && (
+        <div className="mt-8 flex justify-center">
+          <Pagination
+            totalPages={totalPages}
+            currentPage={currentPage}
+            onPageChange={handlePageChange}
+          />
+        </div>
+      )}
 
-      {isComparisonOpen && selectedCourseIds.length === 2 && (
+      {isComparisonOpen && selectedCourses.length === 2 && (
         <CourseComparison
-          courseIds={selectedCourseIds}
+          firstCourse={selectedCourses[0]}
+          secondCourse={selectedCourses[1]}
           onClose={handleCloseComparison}
         />
       )}
+
+      <AICourseFinder
+        isOpen={isAIFinderOpen}
+        onClose={onCloseAIFinder}
+        courses={allCourses}
+        isLoading={isAllCoursesLoading}
+      />
     </div>
   );
 };
