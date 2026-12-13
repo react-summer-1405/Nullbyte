@@ -1,7 +1,12 @@
+
 import { useTranslation } from "react-i18next";
 import SectionHeader from "../landing/SectionHeader";
+import { Sparkles } from "lucide-react";
 
-export default function HeroSection() {
+export default function HeroSection({
+  showButton = false,
+  onOpenAIFinder,
+}) {
   const { t } = useTranslation("newsHero");
 
   return (
@@ -14,6 +19,24 @@ export default function HeroSection() {
             lightImgClassName="max-[1235px]:hidden right-27 lg:right-28"
             darkImgClassName="max-[1235px]:hidden right-27 lg:right-28"
           />
+
+          {showButton && (
+            <button
+              type="button"
+              onClick={onOpenAIFinder}
+              onClick={() => {
+  console.log("AI BUTTON CLICKED");
+  onOpenAIFinder?.();
+}}
+              className="mt-20 self-center inline-flex items-center justify-center gap-2 rounded-xl bg-primary-default px-7 py-3 text-white font-medium shadow-sm transition-all duration-200 hover:bg-primary-hover hover:shadow-md"
+            >
+              <Sparkles size={19} />
+              {t("buttonText")}
+              <span className="rounded-md bg-white/20 px-2 py-0.5 text-xs font-semibold">
+                AI
+              </span>
+            </button>
+          )}
         </div>
 
         <div className="mx-auto w-full max-w-[611px] relative row-start-1 lg:col-start-2 lg:row-start-1">

@@ -1,7 +1,11 @@
-
+import { useState } from "react";
 import i18n from "../../i18n/i18n";
 
 const LanguageToggle = () => {
+  const [isEnglish, setIsEnglish] = useState(
+    i18n.language.startsWith("en")
+  );
+
   const handleLanguageChange = async () => {
     console.log("LanguageToggle clicked");
 
@@ -10,6 +14,8 @@ const LanguageToggle = () => {
       : "fa";
 
     await i18n.changeLanguage(nextLanguage);
+
+    setIsEnglish(nextLanguage === "en");
 
     console.log("i18next language changed:", nextLanguage);
 
@@ -35,17 +41,18 @@ const LanguageToggle = () => {
       title="تغییر زبان"
       style={{
         position: "fixed",
-        bottom: "100px",
-        right: "0px",
+        bottom: "95px",
+        right: isEnglish ? "auto" : "0px",
+        left: isEnglish ? "16px" : "auto",
         zIndex: 9999,
-        width: "45px",
-        height: "45px",
+        width: "53px",
+        height: "53px",
         padding: "10px",
         border: "none",
         borderRadius: "50%",
         backgroundColor: "var(--default-primary-default)",
         cursor: "pointer",
-        transition: "transform 0.2s ease",
+        transition: "transform 0.2s ease, left 0.3s ease, right 0.3s ease",
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.transform = "scale(1.05)";

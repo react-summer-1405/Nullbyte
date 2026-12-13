@@ -1,7 +1,7 @@
 
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-
+import {Video } from "lucide-react";
 import Button from "../../../atom/button/Button";
 import Logo from "../../../atom/logo/logo";
 import { Ticket } from "lucide-react";
@@ -218,6 +218,23 @@ const SidePanel = () => {
                 </span>
                 <p className="focus:text-white text-[17px]">
                   {t("assignments")}
+                </p>
+              </Button>
+            )}
+          </NavLink>
+          <NavLink to="/usermeetings" className={navLinkClass}>
+            {({ isActive }) => (
+              <Button>
+                <span>
+                  <Video
+                    size={24}
+                    strokeWidth={1.5}
+                    className={iconClass(isActive)}
+                  />
+                </span>
+
+                <p className="focus:text-white text-[17px]">
+                  کلاس‌های آنلاین
                 </p>
               </Button>
             )}

@@ -2,9 +2,38 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-import useCourseDetails from "../../../../../../core/hooks/useCourseDetail/useCourseDetails";
+import {
+  X,
+  Sparkles,
+  BookOpen,
+  UserRound,
+  Wallet,
+  Users,
+  Star,
+  CalendarDays,
+  Code2,
+  CheckCircle2,
+  Lightbulb,
+  Trophy,
+  ArrowLeftRight,
+  GraduationCap,
+  Clock3,
+  AlertCircle,
+} from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/course-comparison";
+const API_URL = "http://localhost:5000/api/chat/course-comparison";
+
+
+const FIRST_COURSE_IMAGE = "/images/course-1.jpg";
+const SECOND_COURSE_IMAGE = "/images/course-2.jpg";
+
+const formatValue = (value) => {
+  if (value === null || value === undefined || value === "") {
+    return "نامشخص";
+  }
+
+  return value;
+};
 
 const formatPrice = (price) => {
   if (price === null || price === undefined || price === "") {
@@ -14,36 +43,33 @@ const formatPrice = (price) => {
   return `${Number(price).toLocaleString("fa-IR")} تومان`;
 };
 
-const formatDate = (date) => {
+
+const formatGregorianDate = (date) => {
   if (!date) return "نامشخص";
 
   const parsedDate = new Date(date);
 
-  if (Number.isNaN(parsedDate.getTime())) return "نامشخص";
-
-  return new Intl.DateTimeFormat("fa-IR", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(parsedDate);
-};
-
-const getValue = (value) => {
-  if (value === null || value === undefined || value === "") {
+  if (Number.isNaN(parsedDate.getTime())) {
     return "نامشخص";
   }
 
-  return value;
+  return new Intl.DateTimeFormat("en-GB", {
+    calendar: "gregory",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(parsedDate);
 };
 
-const getRate = (course) => {
-  const rate = course?.courseRate ?? course?.currentRate;
-
-  if (typeof rate === "object" && rate !== null) {
-    return getValue(rate.avg ?? rate.average);
+const getCourseTech = (course) => {
+  if (!Array.isArray(course?.courseTech) || !course.courseTech.length) {
+    return "نامشخص";
   }
 
-  return getValue(rate);
+  return course.courseTech
+    .map((item) => item.techName || item.title || item.name)
+    .filter(Boolean)
+    .join("، ");
 };
 
 const fetchCourseAnalysis = async (firstCourse, secondCourse, signal) => {
@@ -72,123 +98,121 @@ const fetchCourseAnalysis = async (firstCourse, secondCourse, signal) => {
   return data.analysis;
 };
 
-const CourseHeader = ({ course, title, isLoading, isError }) => {
-  if (isLoading) {
-    return (
-      <div className="min-w-0 animate-pulse">
-        <div className="mb-3 h-5 w-24 rounded bg-[#e5e7eb] dark:bg-[#3c3c3c]" />
-        <div className="aspect-[16/9] rounded-xl bg-[#e5e7eb] dark:bg-[#3c3c3c]" />
-        <div className="mt-4 h-5 w-3/4 rounded bg-[#e5e7eb] dark:bg-[#3c3c3c]" />
-      </div>
-    );
-  }
+const CourseImage = ({ src, title }) => {
+  const [imageError, setImageError] = useState(false);
 
-  if (isError || !course) {
-    return (
-      <div className="min-w-0">
-        <p className="mb-3 text-sm font-semibold text-primary-default">
-          {title}
-        </p>
-
-        <div className="flex aspect-[16/9] items-center justify-center rounded-xl bg-layout-background px-2 text-center text-sm text-form-text-caption">
-          دریافت اطلاعات دوره ناموفق بود
+  return (
+    <div className="h-60 overflow-hidden rounded-2xl bg-gray-100 shadow-[0_4px_18px_rgba(0,0,0,0.07)] dark:bg-gray-800">
+      {src && !imageError ? (
+        <img
+          src={src}
+          alt={title}
+          className="h-full w-full object-cover"
+          onError={() => setImageError(true)}
+        />
+      ) : (
+        <div className="flex h-full flex-col items-center justify-center gap-2 text-gray-400">
+          <BookOpen size={35} />
+          <span className="text-xs">تصویر دوره</span>
         </div>
+      )}
+    </div>
+  );
+};
+
+const ComparisonRow = ({
+  icon: Icon,
+  title,
+  firstValue,
+  secondValue,
+}) => (
+  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl bg-white p-4 shadow-[0_4px_18px_rgba(0,0,0,0.06)] dark:bg-gray-800 dark:shadow-[0_3px_18px_rgba(255,255,255,0.04)]">
+    <div className="text-right text-sm font-medium leading-7 text-gray-700 dark:text-gray-200">
+      {firstValue}
+    </div>
+
+    <div className="flex min-w-[95px] flex-col items-center gap-1 text-center">
+      <Icon size={17} className="text-primary" />
+
+      <span className="text-xs font-semibold text-gray-500 dark:text-gray-400">
+        {title}
+      </span>
+    </div>
+
+    <div className="text-left text-sm font-medium leading-7 text-gray-700 dark:text-gray-200">
+      {secondValue}
+    </div>
+  </div>
+);
+
+const AnalysisSection = ({
+  icon: Icon,
+  title,
+  children,
+}) => (
+  <div className="rounded-2xl bg-white p-5 shadow-[0_4px_18px_rgba(0,0,0,0.06)] dark:bg-gray-800 dark:shadow-[0_3px_18px_rgba(255,255,255,0.04)]">
+    <div className="mb-4 flex items-center gap-3">
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+        <Icon size={20} />
       </div>
+
+      <h4 className="font-bold text-gray-800 dark:text-white">
+        {title}
+      </h4>
+    </div>
+
+    {children}
+  </div>
+);
+
+const AnalysisList = ({ items }) => {
+  if (!Array.isArray(items) || !items.length) {
+    return (
+      <p className="text-sm text-gray-400">
+        اطلاعاتی برای نمایش وجود ندارد.
+      </p>
     );
   }
 
   return (
-    <div className="min-w-0">
-      <p className="mb-3 text-sm font-semibold text-primary-default">
-        {title}
-      </p>
+    <ul className="space-y-3">
+      {items.map((item, index) => (
+        <li
+          key={index}
+          className="flex items-start gap-2 text-sm leading-8 text-gray-600 dark:text-gray-300"
+        >
+          <CheckCircle2
+            size={17}
+            className="mt-1.5 shrink-0 text-primary"
+          />
 
-      <img
-        src={
-          course.imageAddress ||
-          course.tumbImageAddress ||
-          "/images/1001Rec.png"
-        }
-        alt={course.title || "تصویر دوره"}
-        className="aspect-[16/9] w-full rounded-xl object-cover"
-      />
-
-      <h3 className="mt-4 text-base font-bold leading-7 text-text sm:text-lg">
-        {getValue(course.title)}
-      </h3>
-
-      <p className="mt-2 text-sm font-bold text-primary-default sm:text-base">
-        {formatPrice(course.cost)}
-      </p>
-    </div>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
   );
 };
 
-const ComparisonRow = ({ label, firstValue, secondValue, index }) => {
-  return (
-    <div
-      className={`grid grid-cols-[minmax(0,1fr)_90px_minmax(0,1fr)] items-stretch gap-2 rounded-lg px-2 py-3 sm:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)] sm:gap-4 sm:px-4 ${
-        index % 2 === 0
-          ? "bg-layout-background"
-          : "bg-form-background"
-      }`}
-    >
-      <div className="flex min-w-0 items-center justify-center text-center text-sm leading-6 text-text">
-        {firstValue}
-      </div>
-
-      <div className="flex items-center justify-center text-center text-xs font-semibold text-form-text-caption sm:text-sm">
-        {label}
-      </div>
-
-      <div className="flex min-w-0 items-center justify-center text-center text-sm leading-6 text-text">
-        {secondValue}
-      </div>
-    </div>
-  );
-};
-
-const CourseComparison = ({ courseIds, onClose }) => {
-  const {
-    data: firstCourse,
-    isLoading: firstLoading,
-    isError: firstError,
-  } = useCourseDetails(courseIds[0]);
-
-  const {
-    data: secondCourse,
-    isLoading: secondLoading,
-    isError: secondError,
-  } = useCourseDetails(courseIds[1]);
-
+const CourseComparison = ({
+  firstCourse,
+  secondCourse,
+  onClose,
+}) => {
   const [analysis, setAnalysis] = useState(null);
   const [analysisLoading, setAnalysisLoading] = useState(false);
-  const [analysisError, setAnalysisError] = useState(false);
+  const [analysisError, setAnalysisError] = useState("");
 
   useEffect(() => {
-    if (
-      firstLoading ||
-      secondLoading ||
-      firstError ||
-      secondError ||
-      !firstCourse ||
-      !secondCourse
-    ) {
-      return;
-    }
+    if (!firstCourse || !secondCourse) return;
 
     const controller = new AbortController();
 
     const getAnalysis = async () => {
-      setAnalysis(null);
-      setAnalysisError(false);
       setAnalysisLoading(true);
+      setAnalysisError("");
+      setAnalysis(null);
 
       try {
-        // بررسی اطلاعات واقعی دو دوره
-        console.log("First Course:", firstCourse);
-        console.log("Second Course:", secondCourse);
-
         const result = await fetchCourseAnalysis(
           firstCourse,
           secondCourse,
@@ -198,8 +222,9 @@ const CourseComparison = ({ courseIds, onClose }) => {
         setAnalysis(result);
       } catch (error) {
         if (error.name !== "AbortError") {
-          console.error("Course comparison analysis:", error);
-          setAnalysisError(true);
+          setAnalysisError(
+            error.message || "دریافت تحلیل با خطا مواجه شد."
+          );
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -210,370 +235,246 @@ const CourseComparison = ({ courseIds, onClose }) => {
 
     getAnalysis();
 
-    return () => {
-      controller.abort();
-    };
-  }, [
-    firstCourse,
-    secondCourse,
-    firstLoading,
-    secondLoading,
-    firstError,
-    secondError,
-  ]);
+    return () => controller.abort();
+  }, [firstCourse, secondCourse]);
 
-  const handleRetry = async () => {
-    if (!firstCourse || !secondCourse || analysisLoading) return;
+  if (!firstCourse || !secondCourse) return null;
 
-    setAnalysis(null);
-    setAnalysisError(false);
-    setAnalysisLoading(true);
+  const firstTitle =
+    firstCourse.title || firstCourse.courseTitle || "دوره اول";
 
-    try {
-      const result = await fetchCourseAnalysis(
-        firstCourse,
-        secondCourse
-      );
+  const secondTitle =
+    secondCourse.title || secondCourse.courseTitle || "دوره دوم";
 
-      setAnalysis(result);
-    } catch (error) {
-      console.error("Course comparison analysis:", error);
-      setAnalysisError(true);
-    } finally {
-      setAnalysisLoading(false);
-    }
-  };
-
-  const firstTech = firstCourse?.courseTech
-    ?.map((item) => item.tech?.techName)
-    .filter(Boolean)
-    .join("، ");
-
-  const secondTech = secondCourse?.courseTech
-    ?.map((item) => item.tech?.techName)
-    .filter(Boolean)
-    .join("، ");
-
-  const rows = [
+  const comparisonItems = [
     {
-      label: "قیمت",
-      first: formatPrice(firstCourse?.cost),
-      second: formatPrice(secondCourse?.cost),
+      title: "قیمت دوره",
+      icon: Wallet,
+      first: formatPrice(firstCourse.cost),
+      second: formatPrice(secondCourse.cost),
     },
     {
-      label: "مدرس",
-      first: getValue(firstCourse?.teacherName),
-      second: getValue(secondCourse?.teacherName),
+      title: "مدرس",
+      icon: UserRound,
+      first: formatValue(firstCourse.teacherName),
+      second: formatValue(secondCourse.teacherName),
     },
     {
-      label: "سطح دوره",
-      first: getValue(firstCourse?.courseLevelName),
-      second: getValue(secondCourse?.courseLevelName),
+      title: "ظرفیت",
+      icon: Users,
+      first: formatValue(firstCourse.capacity),
+      second: formatValue(secondCourse.capacity),
     },
     {
-      label: "وضعیت دوره",
-      first: getValue(
-        firstCourse?.courseStatusName || firstCourse?.statusName
+      title: "دانشجویان",
+      icon: GraduationCap,
+      first: formatValue(firstCourse.studentCount),
+      second: formatValue(secondCourse.studentCount),
+    },
+    {
+      title: "امتیاز دوره",
+      icon: Star,
+      first: formatValue(
+        firstCourse.courseRate?.avg ?? firstCourse.courseRate
       ),
-      second: getValue(
-        secondCourse?.courseStatusName || secondCourse?.statusName
+      second: formatValue(
+        secondCourse.courseRate?.avg ?? secondCourse.courseRate
       ),
     },
     {
-      label: "ظرفیت",
-      first: getValue(firstCourse?.capacity),
-      second: getValue(secondCourse?.capacity),
+      title: "تاریخ شروع",
+      icon: CalendarDays,
+      first: formatGregorianDate(firstCourse.startTime),
+      second: formatGregorianDate(secondCourse.startTime),
     },
     {
-      label: "تعداد دانشجو",
-      first: getValue(firstCourse?.studentCount),
-      second: getValue(secondCourse?.studentCount),
+      title: "تاریخ پایان",
+      icon: Clock3,
+      first: formatGregorianDate(firstCourse.endTime),
+      second: formatGregorianDate(secondCourse.endTime),
     },
     {
-      label: "امتیاز",
-      first: getRate(firstCourse),
-      second: getRate(secondCourse),
-    },
-    {
-      label: "تاریخ شروع",
-      first: formatDate(firstCourse?.startTime),
-      second: formatDate(secondCourse?.startTime),
-    },
-    {
-      label: "تاریخ پایان",
-      first: formatDate(firstCourse?.endTime),
-      second: formatDate(secondCourse?.endTime),
-    },
-    {
-      label: "تکنولوژی‌ها",
-      first: getValue(firstTech),
-      second: getValue(secondTech),
-    },
-    {
-      label: "پسندیدن",
-      first: getValue(firstCourse?.likeCount),
-      second: getValue(secondCourse?.likeCount),
-    },
-    {
-      label: "نپسندیدن",
-      first: getValue(firstCourse?.dissLikeCount),
-      second: getValue(secondCourse?.dissLikeCount),
+      title: "فناوری‌ها",
+      icon: Code2,
+      first: getCourseTech(firstCourse),
+      second: getCourseTech(secondCourse),
     },
   ];
 
   return createPortal(
     <div
-      dir="rtl"
-      className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/50 p-3 sm:p-6"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-3 sm:p-5"
       onClick={onClose}
     >
       <div
+        className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-2xl bg-gray-50 p-4 shadow-2xl sm:p-6 dark:bg-gray-900"
         onClick={(event) => event.stopPropagation()}
-        className="flex max-h-[80vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-black/10 bg-form-background text-text shadow-2xl dark:border-white/10"
       >
-        {/* Header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-black/10 bg-form-background px-5 py-4 dark:border-white/10 sm:px-8">
-          <div>
-            <h2 className="text-lg font-bold text-text sm:text-xl">
-              مقایسه دوره‌ها
-            </h2>
 
-            <p className="mt-1 text-xs text-form-text-caption sm:text-sm">
-              مشخصات دو دوره را در کنار هم بررسی کنید.
-            </p>
+        <div className="mb-6 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <ArrowLeftRight size={22} />
+            </div>
+
+            <div>
+              <h2 className="font-bold text-gray-800 dark:text-white">
+                مقایسه دوره‌ها
+              </h2>
+
+              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                بررسی و مقایسه مشخصات دو دوره
+              </p>
+            </div>
           </div>
 
           <button
-            type="button"
             onClick={onClose}
-            aria-label="بستن پنجره"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-2xl text-form-text-caption transition-colors hover:bg-primary-default/10 hover:text-primary-default"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-gray-500 shadow-sm transition hover:text-red-500 dark:bg-gray-800"
           >
-            ×
+            <X size={20} />
           </button>
         </div>
 
-        {/* Scrollable Content */}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-form-background px-4 py-5 sm:px-8 sm:py-7">
-          <div className="grid grid-cols-2 gap-4 sm:gap-8">
-            <CourseHeader
-              course={firstCourse}
-              title="دوره اول"
-              isLoading={firstLoading}
-              isError={firstError}
+
+        <div className="mb-7 grid grid-cols-2  gap-4">
+          <div className="min-w-0 space-y-3">
+            <CourseImage
+               src="/public/images/1001Rec.png"
+              title={firstTitle}
+              className="h-150"
             />
 
-            <CourseHeader
-              course={secondCourse}
-              title="دوره دوم"
-              isLoading={secondLoading}
-              isError={secondError}
-            />
-          </div>
-
-          {/* Comparison Table */}
-          <div className="mt-7 overflow-hidden rounded-xl border border-black/10 bg-form-background p-2 dark:border-white/10 sm:p-3">
-            <div className="mb-2 grid grid-cols-[minmax(0,1fr)_90px_minmax(0,1fr)] gap-2 rounded-lg bg-primary-default/10 px-2 py-3 sm:grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)] sm:gap-4 sm:px-4">
-              <p className="text-center text-sm font-bold text-primary-default">
-                دوره اول
-              </p>
-
-              <p className="text-center text-xs font-semibold text-text">
-                مشخصات
-              </p>
-
-              <p className="text-center text-sm font-bold text-primary-default">
-                دوره دوم
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-1">
-              {rows.map((row, index) => (
-                <ComparisonRow
-                  key={row.label}
-                  index={index}
-                  label={row.label}
-                  firstValue={
-                    firstLoading
-                      ? "..."
-                      : firstError
-                        ? "نامشخص"
-                        : row.first
-                  }
-                  secondValue={
-                    secondLoading
-                      ? "..."
-                      : secondError
-                        ? "نامشخص"
-                        : row.second
-                  }
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Descriptions */}
-          <div className="mt-6">
-            <h3 className="mb-3 text-base font-bold text-text">
-              توضیحات دوره
+            <h3 className="text-center text-sm font-bold leading-7 text-gray-800 dark:text-white">
+              {firstTitle}
             </h3>
-
-            <div className="grid grid-cols-2 gap-3 sm:gap-5">
-              <div className="rounded-lg border border-black/10 bg-layout-background p-3 dark:border-white/10 sm:p-4">
-                <p className="text-sm leading-7 text-text">
-                  {firstLoading
-                    ? "در حال دریافت اطلاعات..."
-                    : firstError
-                      ? "اطلاعات در دسترس نیست."
-                      : getValue(firstCourse?.describe)}
-                </p>
-              </div>
-
-              <div className="rounded-lg border border-black/10 bg-layout-background p-3 dark:border-white/10 sm:p-4">
-                <p className="text-sm leading-7 text-text">
-                  {secondLoading
-                    ? "در حال دریافت اطلاعات..."
-                    : secondError
-                      ? "اطلاعات در دسترس نیست."
-                      : getValue(secondCourse?.describe)}
-                </p>
-              </div>
-            </div>
           </div>
 
-          {/* Course Analysis */}
-          <div className="mt-7 rounded-xl border border-black/10 bg-layout-background p-4 dark:border-white/10 sm:p-6">
-            <div>
-              <h3 className="font-bold text-text">
-                تحلیل هوشمند مقایسه دوره‌ها
-              </h3>
+          <div className="min-w-0 space-y-3">
+            <CourseImage
+              src="/public/images/1001Rec.png"
+              title={secondTitle}
+            />
 
-              <p className="mt-1 text-xs text-form-text-caption">
-                بررسی تفاوت‌ها و نقاط قوت هر دوره
-              </p>
-            </div>
-
-            {analysisLoading && (
-              <div className="mt-5 rounded-lg border border-black/10 bg-form-background p-4 dark:border-white/10">
-                <div className="mb-3 h-1.5 w-full overflow-hidden rounded-full bg-layout-background">
-                  <div className="h-full w-1/3 animate-pulse rounded-full bg-primary-default" />
-                </div>
-
-                <p className="text-sm text-form-text-caption">
-                  در حال بررسی و تحلیل اطلاعات دو دوره...
-                </p>
-              </div>
-            )}
-
-            {analysisError && (
-              <div className="mt-5 rounded-lg border border-black/10 bg-form-background p-4 dark:border-white/10">
-                <p className="text-sm leading-7 text-text">
-                  دریافت تحلیل با مشکل مواجه شد. لطفاً دوباره تلاش کن.
-                </p>
-
-                <button
-                  type="button"
-                  onClick={handleRetry}
-                  disabled={analysisLoading}
-                  className="mt-3 rounded-lg bg-primary-default px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
-                >
-                  تلاش مجدد
-                </button>
-              </div>
-            )}
-
-            {analysis && (
-              <div className="mt-5 space-y-5">
-                <p className="text-sm font-semibold leading-7 text-text">
-                  {analysis.introduction}
-                </p>
-
-                {analysis.details?.length > 0 && (
-                  <div className="space-y-3">
-                    {analysis.details.map((detail, index) => (
-                      <p
-                        key={index}
-                        className="border-r-2 border-primary-default pr-3 text-sm leading-7 text-text"
-                      >
-                        {detail}
-                      </p>
-                    ))}
-                  </div>
-                )}
-
-                {(analysis.firstAdvantages?.length > 0 ||
-                  analysis.secondAdvantages?.length > 0) && (
-                  <div className="grid grid-cols-2 gap-3 sm:gap-5">
-                    <div className="rounded-lg border border-black/10 bg-form-background p-3 dark:border-white/10 sm:p-4">
-                      <p className="mb-3 text-sm font-bold text-text">
-                        نقاط قوت دوره اول
-                      </p>
-
-                      {analysis.firstAdvantages?.length > 0 ? (
-                        <ul className="space-y-2">
-                          {analysis.firstAdvantages.map((item, index) => (
-                            <li
-                              key={index}
-                              className="text-sm leading-7 text-text"
-                            >
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="text-xs leading-6 text-form-text-caption">
-                          برتری مشخصی در معیارهای بررسی‌شده ندارد.
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="rounded-lg border border-black/10 bg-form-background p-3 dark:border-white/10 sm:p-4">
-                      <p className="mb-3 text-sm font-bold text-text">
-                        نقاط قوت دوره دوم
-                      </p>
-
-                      {analysis.secondAdvantages?.length > 0 ? (
-                        <ul className="space-y-2">
-                          {analysis.secondAdvantages.map((item, index) => (
-                            <li
-                              key={index}
-                              className="text-sm leading-7 text-text"
-                            >
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="text-xs leading-6 text-form-text-caption">
-                          برتری مشخصی در معیارهای بررسی‌شده ندارد.
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                )}
-
-                {analysis.conclusion && (
-                  <div className="rounded-lg border border-primary-default/20 bg-primary-default/10 p-4">
-                    <p className="mb-2 text-sm font-bold text-primary-default">
-                      نتیجه‌گیری
-                    </p>
-
-                    <p className="text-sm leading-8 text-text">
-                      {analysis.conclusion}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
+            <h3 className="text-center text-sm font-bold leading-7 text-gray-800 dark:text-white">
+              {secondTitle}
+            </h3>
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="flex shrink-0 justify-end border-t border-black/10 bg-form-background px-5 py-3 dark:border-white/10 sm:px-8">
+
+        <div className="mb-8">
+          <div className="mb-4 flex items-center gap-2">
+            <BookOpen size={19} className="text-primary" />
+
+            <h3 className="font-bold text-gray-800 dark:text-white">
+              مقایسه مشخصات دوره‌ها
+            </h3>
+          </div>
+
+          <div className="space-y-3">
+            {comparisonItems.map((item, index) => (
+              <ComparisonRow
+                key={index}
+                icon={item.icon}
+                title={item.title}
+                firstValue={item.first}
+                secondValue={item.second}
+              />
+            ))}
+          </div>
+        </div>
+
+
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <Sparkles size={22} />
+            </div>
+
+            <div>
+              <h3 className="font-bold text-gray-800 dark:text-white">
+                تحلیل هوشمند دوره‌ها
+              </h3>
+
+              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                بررسی تفاوت‌ها و مزایای هر دوره
+              </p>
+            </div>
+          </div>
+
+          {analysisLoading && (
+            <div className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-white p-8 shadow-sm dark:bg-gray-800">
+              <Sparkles size={30} className="animate-pulse text-primary" />
+
+              <p className="text-sm text-gray-600 dark:text-gray-300">
+                هوش مصنوعی در حال بررسی و مقایسه دوره‌هاست...
+              </p>
+            </div>
+          )}
+
+          {analysisError && (
+            <div className="flex items-start gap-3 rounded-2xl bg-red-50 p-4 text-sm leading-7 text-red-600 dark:bg-red-950/30 dark:text-red-300">
+              <AlertCircle size={20} className="mt-1 shrink-0" />
+
+              <p>{analysisError}</p>
+            </div>
+          )}
+
+          {analysis && (
+            <div className="space-y-4">
+              {analysis.introduction && (
+                <AnalysisSection
+                  icon={Lightbulb}
+                  title="معرفی و بررسی کلی"
+                >
+                  <p className="text-sm leading-8 text-gray-600 dark:text-gray-300">
+                    {analysis.introduction}
+                  </p>
+                </AnalysisSection>
+              )}
+
+              <AnalysisSection
+                icon={ArrowLeftRight}
+                title="نکات مهم مقایسه"
+              >
+                <AnalysisList items={analysis.details} />
+              </AnalysisSection>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <AnalysisSection
+                  icon={CheckCircle2}
+                  title={`مزایای ${firstTitle}`}
+                >
+                  <AnalysisList items={analysis.firstAdvantages} />
+                </AnalysisSection>
+
+                <AnalysisSection
+                  icon={CheckCircle2}
+                  title={`مزایای ${secondTitle}`}
+                >
+                  <AnalysisList items={analysis.secondAdvantages} />
+                </AnalysisSection>
+              </div>
+
+              {analysis.conclusion && (
+                <AnalysisSection
+                  icon={Trophy}
+                  title="جمع‌بندی نهایی"
+                >
+                  <p className="text-sm leading-8 text-gray-600 dark:text-gray-300">
+                    {analysis.conclusion}
+                  </p>
+                </AnalysisSection>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className="mt-7 flex justify-end">
           <button
-            type="button"
             onClick={onClose}
-            className="rounded-lg bg-primary-default px-8 py-2.5 text-sm font-semibold text-white transition-colors hover:opacity-90"
+            className="rounded-xl bg-primary px-7 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
           >
             بستن مقایسه
           </button>

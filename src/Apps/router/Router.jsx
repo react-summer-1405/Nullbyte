@@ -1,24 +1,29 @@
 
 import { createBrowserRouter } from "react-router-dom";
+
 import MainLayout from "../../layouts/MainLayout";
+import PanelLayout from "../../layouts/panel/PanelLayout";
+
 import Login from "../../pages/authentication/login/Login";
 import SignUp from "../../pages/authentication/signUp/SignUp";
 import SignUpSetPassword from "../../pages/authentication/signUp/SignUpSetPassword";
 import SetNewPassword from "../../pages/authentication/resetPassword/SetNewPassword";
 import ResetPassword from "../../pages/authentication/resetPassword/ResetPassword";
 import VerifyMessage from "../../pages/authentication/signUp/VerifyMessage";
+
 import Landing from "../../pages/landing";
 import CourseDetail from "../../pages/CourseDetail";
 import ErrorPage from "../../pages/error/ErrorPage";
 import NewsList from "../../pages/NewsList";
 import CoursesList from "../../pages/coursesList/CoursesList";
 import ContractUs from "../../pages/contractUs/ContractUs";
+import NewsDetail from "../../pages/NewsDetail";
+
 import Skeleton from "../../components/organism/courses/skeleton/Skeleton";
 import TeachersList from "../../pages/teachersList/TeachersList";
-import NewsDetail from "../../pages/NewsDetail";
-import Profile from "../../components/organism/profile/Profile";
 import TeacherDetails from "../../pages/teacherDetails/TeacherDetails";
-import PanelLayout from "../../layouts/panel/PanelLayout";
+import Profile from "../../components/organism/profile/Profile";
+
 import Dashboard from "../../components/organism/panel/content/dashboard/Dashboard";
 import UserCourses from "../../components/organism/panel/content/userCourses/UserCourses";
 import UserFavoriteCourses from "../../components/organism/panel/content/userFavoriteCourses/UserFavoriteCourses";
@@ -34,14 +39,22 @@ import TicketChat from "../../pages/panelTickets/TicketChat";
 import MyComments from "../../components/organism/panel/content/myComments/MyComments";
 import MultiAccount from "../../components/organism/panel/content/multiAccount/MultiAccount";
 import Assignments from "../../components/organism/panel/content/assignments/Assignments";
+import UserMeetings from "../../components/organism/panel/content/userMeetings/UserMeetings";
+
+import MeetingRoom from "../../pages/meetingRoom/MeetingRoom";
+
 const Router = createBrowserRouter([
+
   { element: <Login />, path: "/login" },
   { element: <SignUp />, path: "/sendverifymessage" },
   { element: <SignUpSetPassword />, path: "/register" },
   { element: <ResetPassword />, path: "/forgetpassword" },
   { element: <VerifyMessage />, path: "/sendcode" },
   { element: <SetNewPassword />, path: "/resetpassword/:code" },
+
   { element: <Skeleton />, path: "/skeleton" },
+
+
   {
     element: <MainLayout />,
     children: [
@@ -52,9 +65,11 @@ const Router = createBrowserRouter([
       { element: <TeacherDetails />, path: "/teacherdetails/:teacherId" },
       { element: <CoursesList />, path: "/courses" },
       { element: <NewsList />, path: "/newsList" },
-      { element: <ErrorPage />, path: "*" },
+      { element: <ContractUs />, path: "/contractus" },
     ],
   },
+
+
   {
     element: <PanelLayout />,
     children: [
@@ -72,11 +87,15 @@ const Router = createBrowserRouter([
       { element: <MyComments />, path: "/usercomments" },
       { element: <MultiAccount />, path: "/multiaccount" },
       { element: <Assignments />, path: "/assignments" },
+      { element: <UserMeetings />, path: "/usermeetings" },
+
+
+      { element: <MeetingRoom />, path: "/meeting-room/:id" },
     ],
   },
+
+
   { element: <ErrorPage />, path: "*" },
-  { element: <CoursesList />, path: "/courses" },
-  { element: <ContractUs />, path: "/contractus" },
 ]);
 
 export default Router;
